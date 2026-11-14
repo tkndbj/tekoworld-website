@@ -4,17 +4,17 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.fr.mail;
 const label = gameTextFor("fr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of support/en.tsx. Button names are the game's own French labels. */
 const doc: LegalDoc = {
   title: "Aide",
-  description: `De l'aide pour ${game} et ${bb} : progression perdue, achats, indices, publicités et comptes.`,
+  description: `De l'aide pour ${game} et ${bb} : progression perdue, achats, synchro, publicités et comptes.`,
   intro: `Quelque chose ne marche pas dans ${game} ou ${bb} ? Écris-nous. Une vraie personne te lit.`,
   Body: () => (
     <>
@@ -164,12 +164,12 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb} : questions fréquentes</h2>
+      <h2 id="beat-bash">{bb} : questions fréquentes</h2>
 
       <div className="not-prose">
         <Question q="J'ai perdu ma progression après une réinstallation.">
           <p>
-            Ta progression est sauvegardée dans le cloud dès la première énigme, sous un compte
+            Ta progression est sauvegardée dans le cloud dès ta première partie, sous un compte
             anonyme propre à cet appareil. Une réinstallation en crée un nouveau. Pour garder ta
             progression d&rsquo;une installation ou d&rsquo;un téléphone à l&rsquo;autre, ouvre{" "}
             <strong>Settings</strong> et connecte-toi avec Google ou Apple. Connecte-toi avec le
@@ -187,24 +187,65 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="Comment marchent les indices ?">
+        <Question q="Mes tapes semblent en retard, ou les notes sonnent décalées.">
           <p>
-            Tu commences avec dix. En dessous de dix, un indice revient tout seul toutes les
-            quatre heures. Un indice montre un fantôme lumineux là où va le prochain buddy ; une
-            étape payée reste révélée gratuitement quand tu recommences et sur tes autres
-            appareils.
+            Les casques et enceintes Bluetooth ajoutent leur propre délai, souvent un
+            cinquième de seconde, que le jeu ne peut pas voir. Essaie le haut-parleur du
+            téléphone ou un casque filaire. Les modes d&rsquo;économie de batterie peuvent aussi
+            faire saccader un téléphone ; les couper le temps d&rsquo;une partie aide.
           </p>
           <p>
-            Tu peux aussi regarder une courte vidéo pour en gagner deux, ou acheter un pack dans
-            la boutique. Chaque énigme peut se résoudre sans.
+            Si ça te semble toujours décalé avec le haut-parleur, envoie-nous le modèle de ton
+            téléphone : nous nous en servons pour régler la synchro.
           </p>
         </Question>
 
-        <Question q="Pourquoi je vois des publicités entre les énigmes ?">
+        <Question q="Un niveau ne se télécharge pas.">
           <p>
-            Il n&rsquo;y en a aucune pendant tes huit premières énigmes, et jamais au milieu
-            d&rsquo;une énigme. Ensuite, une courte publicité peut passer toutes les deux
-            énigmes résolues ; c&rsquo;est ce qui garde le jeu gratuit. L&rsquo;abonnement{" "}
+            La plupart des niveaux se téléchargent la première fois que tu y joues, ils ont donc
+            besoin d&rsquo;une connexion une fois. Si la touche affiche{" "}
+            <strong>Try again</strong> (réessayer), le téléchargement a été interrompu : vérifie
+            ta connexion et touche-la. Si ton téléphone manque de stockage, libère de la place ;{" "}
+            <strong>Settings</strong> › <strong>Clear</strong> (effacer) à côté de{" "}
+            <strong>Downloaded levels</strong> supprime les niveaux déjà téléchargés (ils
+            reviennent quand tu y rejoues).
+          </p>
+        </Question>
+
+        <Question q="Pourquoi mon score n'est-il pas dans le classement ?">
+          <p>
+            Chaque partie est rejouée par notre serveur à partir de ses tapes avant d&rsquo;être
+            classée, ce qui demande une connexion. Une partie jouée hors ligne attend sur ton
+            téléphone et est envoyée quand tu es de nouveau en ligne, pendant 14 jours au plus.
+            Un classement n&rsquo;affiche que ta meilleure partie de la semaine ou de tous les
+            temps : une partie en dessous de ton record ne le change pas.
+          </p>
+        </Question>
+
+        <Question q="Comment changer mon pseudo ?">
+          <p>
+            Appuie sur la touche du profil dans le menu principal, tape un nouveau nom et touche{" "}
+            <strong>Save</strong> (enregistrer). Un pseudo fait de 3 à 16 lettres, chiffres,{" "}
+            <code>_</code> ou <code>-</code>, doit être unique et peut être changé une fois par
+            jour. Un nom injurieux ou qui usurpe l&rsquo;identité de quelqu&rsquo;un est refusé.
+          </p>
+        </Question>
+
+        <Question q="Comment marchent les gemmes et les skins ?">
+          <p>
+            Les gemmes viennent des packs de gemmes et du Starter Bundle de la boutique, ainsi
+            que des succès, des quêtes hebdomadaires et de la ligue. Dépense-les en skins de
+            cube dans <strong>Skins</strong> ; un skin que tu possèdes te suit sur chaque
+            appareil où tu te connectes, et fonctionne dans tous les niveaux. Les skins changent
+            seulement l&rsquo;apparence de ton cube, jamais ton score.
+          </p>
+        </Question>
+
+        <Question q="Pourquoi je vois des publicités ?">
+          <p>
+            Il n&rsquo;y en a aucune pendant tes premières parties, et jamais pendant une
+            partie. Ensuite, une courte publicité peut passer de temps en temps quand tu quittes
+            l&rsquo;écran des résultats ; c&rsquo;est ce qui garde le jeu gratuit. L&rsquo;abonnement{" "}
             <strong>No Ads</strong> de la boutique, ou les 30 jours sans publicité du Starter
             Bundle, les coupent.
           </p>
@@ -228,6 +269,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="Comment activer ou couper les rappels ?">
+          <p>
+            Touche la cloche dans <strong>Settings</strong>. Les rappels sont programmés par ton
+            téléphone lui-même, deux par jour au plus au début et moins ensuite ; les réglages de
+            notifications de ton téléphone peuvent aussi les couper.
+          </p>
+        </Question>
+
         <Question q="Comment changer mon choix publicitaire ?">
           <p>
             <strong>Settings</strong> › <strong>Ad privacy choices</strong>. Le bouton apparaît
@@ -239,7 +288,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> › <strong>Delete account</strong> (visible une fois
             connecté). Tous les détails sur{" "}
-            <Link href={localePath("fr", "/delete-account#balance-buddies")}>
+            <Link href={localePath("fr", "/delete-account#beat-bash")}>
               la suppression du compte et des données
             </Link>
             .
@@ -248,9 +297,11 @@ const doc: LegalDoc = {
 
         <Question q="Le jeu marche-t-il hors ligne ?">
           <p>
-            Oui. Chaque énigme tourne sur ton téléphone sans connexion, et ta progression est
-            envoyée dès que tu es de nouveau en ligne. Les publicités, la boutique et la
-            connexion à un compte ont besoin d&rsquo;internet.
+            Oui, une fois qu&rsquo;un niveau est sur ton téléphone. Les niveaux fournis avec
+            l&rsquo;appli se jouent sans connexion, tout comme ceux que tu as déjà téléchargés.
+            Ta progression et tes parties sont envoyées dès que tu es de nouveau en ligne. Les
+            nouveaux niveaux, les classements, la boutique, les publicités et la connexion à un
+            compte ont besoin d&rsquo;internet.
           </p>
         </Question>
       </div>
@@ -262,7 +313,8 @@ const doc: LegalDoc = {
       <h2>Signaler un problème de sécurité</h2>
       <p>
         Si tu as trouvé un moyen de casser l&rsquo;économie, de lire la sauvegarde d&rsquo;un
-        autre joueur ou d&rsquo;accéder d&rsquo;une autre façon à quelque chose qui ne devrait
+        autre joueur, de faire entrer dans les classements un score qui n&rsquo;a pas été joué,
+        ou d&rsquo;accéder d&rsquo;une autre façon à quelque chose qui ne devrait
         pas t&rsquo;être accessible, préviens-nous à{" "}
         <a href={mailto(mail.security)}>{site.email}</a> avant d&rsquo;en parler à qui que ce
         soit. Nous ne prendrons aucune mesure contre toi pour un signalement fait de bonne foi.

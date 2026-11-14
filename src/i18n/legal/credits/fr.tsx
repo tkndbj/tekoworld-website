@@ -1,10 +1,10 @@
 import { localePath } from "@/i18n/locales";
-import { Sources, buddiesSections, sections, type BuddiesUsed, type Used } from "@/i18n/legal/credits/sources";
+import { Sources, beatSections, sections, type BeatUsed, type Used } from "@/i18n/legal/credits/sources";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, site } from "@/lib/site";
+import { beatBash, gemfire, site } from "@/lib/site";
 
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 const used: Used = {
   craftpix:
@@ -21,12 +21,14 @@ const used: Used = {
     "Tous les mots du jeu sont écrits dans cette police. Publiée sous la SIL Open Font License ; la copie que nous livrons ajoute des lettres accentuées pour les noms turcs, polonais, tchèques et hongrois, et porte donc un autre nom.",
 };
 
-const buddiesUsed: BuddiesUsed = {
-  craftpix: "Les buddies eux-mêmes, tirés du kit de jeu Onet, et les boutons, panneaux et icônes autour d'eux.",
-  envato:
-    "Les pierres, planches, blocs de métal, balles et glaçons d'un kit de blocs pour jeux physiques : tout ce qui n'est pas un buddy et doit quand même tenir en équilibre.",
-  gameburp: "Le clic des boutons, l'éclatement des ballons et le rebond du ressort.",
-  lilita: "Chaque mot du jeu. Publiée sous la SIL Open Font License.",
+const beatUsed: BeatUsed = {
+  gabriel:
+    "Les éclats et les étincelles quand ton cube atterrit, et le bruit dont sont tirés le feu et la lumière des piliers.",
+  layerlab: "Les illustrations de gemmes dans la boutique et sur l'écran des skins.",
+  lilita: "Les grandes lettres des menus. Publiée sous la SIL Open Font License.",
+  unbounded: "Les scores, les jugements et le reste des textes des menus. Publiées sous la SIL Open Font License.",
+  levelFonts:
+    "La police de titre propre à chaque niveau : Audiowide, Cinzel, Almendra, Saira Stencil One, Orbitron, Bungee, Rubik Dirt, Iceberg, Creepster, Pirata One, Black Ops One et Shrikhand. Toutes publiées sous la SIL Open Font License.",
 };
 
 /** Translation of credits/en.tsx. */
@@ -62,28 +64,31 @@ const doc: LegalDoc = {
         <a href={localePath("fr", "/privacy")}>politique de confidentialité</a>.
       </p>
 
-      <h2 id="balance-buddies">{bb}</h2>
+      <h2 id="beat-bash">{bb}</h2>
 
       <h3>Art</h3>
-      <Sources ids={buddiesSections.art} used={buddiesUsed} />
-      <p>Le ciel, les collines, l&rsquo;eau, les mécanismes et l&rsquo;illustration principale ont été créés pour le jeu.</p>
+      <Sources ids={beatSections.art} used={beatUsed} />
+      <p>
+        Les tours, le cube, les ciels, les créatures, les skins et l&rsquo;illustration
+        principale ont été créés pour le jeu.
+      </p>
 
       <h3>Son et musique</h3>
-      <Sources ids={buddiesSections.sound} used={buddiesUsed} />
       <p>
-        Les autres sons, les doux carillons accordés sur une seule tonalité et la musique ont
-        été créés ou enregistrés pour le jeu.
+        Chaque morceau, chaque instrument joué à l&rsquo;atterrissage et chaque effet sonore de{" "}
+        {bb} a été créé pour le jeu.
       </p>
 
       <h3>Typographie</h3>
-      <Sources ids={buddiesSections.type} used={buddiesUsed} />
+      <Sources ids={beatSections.type} used={beatUsed} />
 
       <h3>Logiciels</h3>
       <p>
-        Fait avec <strong>Unity</strong>, sur <strong>Google Firebase</strong>. Les publicités
-        sont fournies par <strong>Google AdMob</strong>, et le consentement est recueilli via la
-        User Messaging Platform de Google. Voir la{" "}
-        <a href={localePath("fr", "/privacy#balance-buddies")}>politique de confidentialité</a>.
+        Fait avec <strong>Unity</strong>, sur <strong>Google Firebase</strong>, avec{" "}
+        <strong>Upstash</strong> pour les classements et <strong>Cloudflare</strong> pour les
+        téléchargements. Les publicités sont fournies par <strong>Google AdMob</strong>, et le
+        consentement est recueilli via la User Messaging Platform de Google. Voir la{" "}
+        <a href={localePath("fr", "/privacy#beat-bash")}>politique de confidentialité</a>.
       </p>
 
       <h2>Il manque quelqu&rsquo;un ?</h2>

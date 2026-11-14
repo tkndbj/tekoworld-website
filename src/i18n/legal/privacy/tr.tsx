@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.tr.mail;
 const label = gameTextFor("tr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of privacy/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -34,7 +34,7 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           {bb} için de aynısı geçerli: ad yok, e-posta adresi yok, sadece ilerlemen için anonim
-          bir hesap. {bb} ayrıca bulmacalar arasında reklam gösterir.
+          bir hesap. {bb} ayrıca koşular arasında reklam gösterir.
         </p>
 
       </Summary>
@@ -52,7 +52,7 @@ const doc: LegalDoc = {
         İki oyun da {site.entity} tarafından {site.company} adıyla yayınlanır. Ayrı hesapları ve
         ayrı kayıtları olan ayrı uygulamalardır: aralarında hiçbir şey paylaşılmaz. Her oyunun
         topladıkları kendi tablosunda yer alır; önce {game}, sonra{" "}
-        <a href="#balance-buddies">{bb}</a>. Bu politikanın geri kalanı ikisi için de
+        <a href="#beat-bash">{bb}</a>. Bu politikanın geri kalanı ikisi için de
         geçerlidir.
       </p>
 
@@ -205,12 +205,11 @@ const doc: LegalDoc = {
         </table>
       </div>
 
-      <h2 id="balance-buddies">{bb} neler topluyor, ve neden</h2>
+      <h2 id="beat-bash">{bb} neler topluyor, ve neden</h2>
       <p>
-        {bb} aynı şekilde kurulmuştur, sadece içinde daha az şey vardır: herkese açık
-        sıralama yok, oyuncu adı yok, ziyaret yok ve mesajlaşma yok. Verileri, {game}&rsquo;dan ayrı
-        kendi Firebase projesinde, yine Avrupa Birliği&rsquo;nde tutulur. Bu tabloda olmayan bir şeyi{" "}
-        {bb} toplamaz.
+        {bb} de aynı şekilde kurulmuştur. Verileri, {game}&rsquo;dan ayrı kendi Firebase
+        projesinde ve Avrupa Birliği&rsquo;nde tutulur. Bu tabloda olmayan bir şeyi {bb}{" "}
+        toplamaz.
       </p>
 
       <div className="table-wrap">
@@ -229,7 +228,7 @@ const doc: LegalDoc = {
                 oluşturulur
               </td>
               <td>
-                İlerlemen ilk bulmacadan itibaren yedeklensin ve yeni bir cihazda geri
+                İlerlemen ilk koşundan itibaren yedeklensin ve yeni bir cihazda geri
                 yüklenebilsin diye. Rastgele bir dizedir; bir giriş bağlamadıkça seninle
                 ilişkili değildir.
               </td>
@@ -237,15 +236,70 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Oyun ilerlemen</strong>: çözdüğün bulmacalar, en iyi hamle ve
-                yıldızların, ipucu bakiyen ve açtığın ipucu adımları, reklamsız süren, nereden
-                devam edeceğin, ayarların ve oynadığın her cihaz için rastgele bir kimlik
+                <strong>Oyun ilerlemen</strong>: her bölümdeki en iyi puanın, notun, isabetin,
+                komban ve Flawless vuruşların, mücevherlerin (onları ekleyen satın almalar ve
+                ödüller, onlarla açtığın kaplamalar), taktığın kaplama, reklamsız süren,
+                nereden devam edeceğin ve ayarların
               </td>
               <td>
                 Oyun kaldığın yerden devam etsin ve birkaç cihazdaki ilerleme hiçbir şey
                 kaybolmadan birleştirilebilsin diye.
               </td>
               <td>Oynadıkça</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Koşuların</strong>: 16 ya da daha fazla dokunuşlu her koşu için bölüm,
+                oyunun gösterdiği puan ve dokunuşlarının tam zamanları; her sıralamadaki en iyi
+                koşun için bu dokunuşlar saklanır
+              </td>
+              <td>
+                Sunucumuz her koşuyu sıralamaya almadan ya da bir başarıma saymadan önce
+                dokunuşlarından yeniden oynatır; böylece sıralamalarda yalnızca gerçekten
+                oynanmış puanlar görünür. Çevrimdışı oynanan koşular telefonun çevrimiçi
+                olana kadar orada bekler.
+              </td>
+              <td>Her koşudan sonra, çevrimiçiyken</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Herkese açık bir oyuncu profili</strong>: takma adın (seçmediysen hesap
+                kimliğinden üretilen bir ad), sıralamalardaki puanların ve yerlerin, taktığın
+                rozet ve unvan, kazandığın rozetler ve unvanlar, en iyi komban, Flawless vuruş
+                sayın, en yüksek tempon, koşu sayın, en iyi lig derecen, sıralamada geçirdiğin
+                haftalar ve saate yuvarlanmış oyun süren
+              </td>
+              <td>
+                Diğer oyuncular seni sıralamalarda görebilsin ve profilini oradan açabilsin
+                diye. Diğer oyuncuların görebildiği tek bilgi budur. Sıralamalarda görünmek
+                istemezsen bize yaz, seni sıralamalardan çıkaralım.
+              </td>
+              <td>Bir sıralamada bir koşun olduğunda</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Seçtiğin takma ad</strong>, iki oyuncu aynı adı alamasın diye
+                rezervasyon olarak tutulur
+              </td>
+              <td>
+                Adlar benzersiz kalsın ve saldırgan ya da başkasını taklit eden adlar
+                elensin diye. Bu adı sen seçersin; herkese açık olmasını istemiyorsan gerçek
+                adını kullanma.
+              </td>
+              <td>Bir takma ad belirlersen</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Başarım kaydın</strong>: yeniden oynatılan koşularından toplamlar
+                (Flawless vuruşlar, en iyi kombo ve oyun süresi gibi), her bölümdeki en iyi
+                sonuçların, bu haftanın görevleri, lig kümen, açtığın rozetler ve unvanlar ile
+                ne zaman açtığın ve son koşularının kısa parmak izleri
+              </td>
+              <td>
+                Sunucumuz rozet, unvan, görev ve lig ödüllerini verebilsin ve aynı koşu asla
+                iki kez sayılmasın diye. Yalnızca sunucumuzda tutulur.
+              </td>
+              <td>Koşuların sayıldıkça</td>
             </tr>
             <tr>
               <td>
@@ -260,12 +314,12 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Satın alma kayıtları</strong>: mağazanın işlem kimliği ve ne satın
-                alındığı (bir ipucu paketi, Starter Bundle ya da No Ads aboneliği)
+                <strong>Satın alma kayıtları</strong>: mağazanın sipariş kimliği ve ne satın
+                alındığı (bir mücevher paketi, Starter Bundle ya da No Ads aboneliği)
               </td>
               <td>
-                Ödediğin şeyi bir kez vermek ve bir aboneliğin etkin olup olmadığını bilmek
-                için. <strong>Kart bilgilerini hiçbir zaman görmeyiz</strong>.
+                Ödediğin şeyi oynadığın her cihazda bir kez vermek ve bir aboneliğin etkin olup
+                olmadığını bilmek için. <strong>Kart bilgilerini hiçbir zaman görmeyiz</strong>.
               </td>
               <td>Bir şey satın alırsan</td>
             </tr>
@@ -275,23 +329,24 @@ const doc: LegalDoc = {
                 işlenir
               </td>
               <td>
-                Bulmacalar arasındaki reklamları ve ipucu için izlemeyi seçtiğin videoları
-                göstermek için. Aşağıdaki <a href="#advertising">Reklam</a> bölümüne bak.
+                Koşular arasında reklam göstermek için. Aşağıdaki{" "}
+                <a href="#advertising">Reklam</a> bölümüne bak.
               </td>
               <td>Bir reklam istendiğinde</td>
             </tr>
             <tr>
               <td>
-                <strong>Oyun istatistikleri</strong>: bir bulmacanın başlatılması, çözülmesi ya
-                da yeniden başlatılması gibi olaylar, hamle, yıldız ve geçen süreyle birlikte;
-                ipucu kullanımı, giriş ve çıkış; bir cihaz kimliği ve hesap kimliğinle
+                <strong>Oyun istatistikleri</strong>: bir bölümün başlatılması ve bitirilmesi
+                (puan, not, isabet ve geçen süreyle birlikte), bir bölümün indirilmesi, bir
+                reklamın gösterilmesi, bir kaplamanın takılması, bir başarımın açılması ya da bir
+                hatırlatıcının açılması gibi olaylar; bir cihaz kimliği ve hesap kimliğinle
               </td>
               <td>
-                Hangi bulmacaların fazla zor olduğunu ve neyin çalışmadığını görmek için.
+                Hangi bölümlerin fazla zor olduğunu ve neyin çalışmadığını görmek için.
                 Reklam özellikleri kapalı olarak Google Analytics for Firebase tarafından
-                işlenir.
+                işlenir. Aşağıdaki <a href="#analytics">Analitik ve atıf</a> bölümüne bak.
               </td>
-              <td>Oynadıkça</td>
+              <td>Oynadıkça, gerektiği yerde onayınla</td>
             </tr>
             <tr>
               <td>
@@ -301,17 +356,49 @@ const doc: LegalDoc = {
               <td>Çökmeleri bulup düzeltmek için. Firebase Crashlytics tarafından işlenir.</td>
               <td>Oyun çökerse</td>
             </tr>
+            <tr>
+              <td>
+                <strong>Bir uygulama bütünlüğü denetimi</strong>: bir isteğin gerçek bir
+                cihazdaki orijinal uygulamadan geldiğini doğrulayan, Google Play Integrity
+                (Android) ya da Apple DeviceCheck (iOS) kaynaklı bir belirteç
+              </td>
+              <td>
+                Betikleri ve değiştirilmiş uygulamaları sıralamalardan uzak tutmak için.
+                Firebase App Check tarafından işlenir; bize senin hakkında hiçbir şey söylemez.
+              </td>
+              <td>Oyun sunucumuzla konuştuğunda</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Bir Firebase kurulum kimliği</strong>, oyunun ayarlarını almak için
+                kullanılır
+              </td>
+              <td>
+                Reklamların ne sıklıkla gösterildiği gibi şeyleri uygulamanın yeni bir
+                sürümünü yayınlamadan ayarlayabilmemiz için. Firebase Remote Config tarafından
+                işlenir.
+              </td>
+              <td>Zaman zaman, çevrimiçiyken</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        {bb} kurulum ilişkilendirmesi kullanmaz, iOS&rsquo;tan seni izleme izni istemez ve aşağıda
-        &ldquo;bilerek toplamadıklarımız&rdquo; başlığında sayılanlardan hiçbirini toplamaz.
+        {bb}&rsquo;in yalnızca telefonunda tuttuğu ve bize hiç göndermediği şeyler de var:
+        reklamların senin için nasıl aralıklandırıldığı, hatırlatıcı ayarların, oyunun senden
+        mağaza değerlendirmesi isteyip istemediği ve onay tercihlerin (Google&rsquo;ın onay
+        formu tarafından saklanır). Hatırlatıcıları telefonunun kendisi planlar: bildirim
+        sunucusu da bildirim belirteci de yoktur. {bb} kurulum ilişkilendirmesi kullanmaz,
+        iOS&rsquo;tan seni izleme izni istemez ve aşağıda &ldquo;bilerek
+        toplamadıklarımız&rdquo; başlığında sayılanlardan hiçbirini toplamaz.
       </p>
 
       <h3>Bilerek toplamadıklarımız</h3>
       <ul>
-        <li>Bekçi adı olarak yazmadıkça adın.</li>
+        <li>
+          {game}&rsquo;da bekçi adı ya da {bb}&rsquo;te takma ad olarak yazmadıkça veya bir giriş
+          sağlayıcısı bize iletmedikçe adın.
+        </li>
         <li>Bize e-posta göndermedikçe ya da bir giriş hesabı bağlamadıkça e-posta adresin.</li>
         <li>Kişilerin, fotoğrafların, mikrofonun, kameran ya da tam konumun.</li>
         <li>Ödeme kartı bilgilerin. Bunlar bize hiç ulaşmaz.</li>
@@ -330,8 +417,10 @@ const doc: LegalDoc = {
           hepsi isteğe bağlıdır ve hepsinden vazgeçilebilir.
         </li>
         <li>
-          <strong>Meşru menfaat</strong>: oyunu çalışır tutmak, çökmeleri incelemek, bildirilen
-          adları incelemek ve oyun ekonomisinde dolandırıcılığı ve kötüye kullanımı önlemek.
+          <strong>Meşru menfaat</strong>: oyunları çalışır tutmak, çökmeleri incelemek, hangi
+          bölümlerin fazla zor olduğunu ölçmek, {bb}&rsquo;in sıralamalarını ve oyuncu
+          profillerini göstermek, adları incelemek ve filtrelemek, koşuları sıralamaya almadan
+          önce doğrulamak ve oyun ekonomisinde dolandırıcılığı ve kötüye kullanımı önlemek.
         </li>
         <li>
           <strong>Yasal yükümlülük</strong>: vergi ve muhasebe için satın alma kayıtlarını
@@ -366,12 +455,15 @@ const doc: LegalDoc = {
         </li>
       </ul>
 
-      <h3>{bb}&rsquo;de</h3>
+      <h3>{bb}&rsquo;te</h3>
       <p>
-        İlk sekiz bulmacanda reklam yok, hiçbir bulmacanın ortasında reklam yok ve banner yok.
-        Sonrasında, çözdüğün her iki bulmacada bir, kazanma ekranından çıkarken tam ekran bir
-        reklam çıkabilir. İki ipucu veren videolar her zaman senin seçimin. No Ads aboneliği ve
-        Starter Bundle&rsquo;daki reklamsız günler bulmacalar arasındaki reklamları kapatır.
+        İlk altı koşunda reklam yok, hiçbir koşunun ortasında reklam yok ve banner yok.
+        Sonrasında, en az 40 saniye süren bir koşunun sonuç ekranından çıkarken tam ekran bir
+        reklam çıkabilir: 90 saniyede birden fazla asla değil, genellikle iki ya da üç koşuda
+        bir; art arda kötü giden koşulardan sonra ya da bir şey satın aldıktan sonra daha
+        seyrek. No Ads aboneliği ve Starter Bundle&rsquo;daki reklamsız günler onları kapatır.
+        Reklamların ne sıklıkla gösterildiği uzaktan ayarlanır ve telefonunda tutulur; bize
+        gönderilmez.
       </p>
       <p>
         {bb}&rsquo;in reklamlarını yalnızca <strong>Google AdMob</strong> sağlar; AdMob topladığı
@@ -384,7 +476,8 @@ const doc: LegalDoc = {
         AEA ve Birleşik Krallık&rsquo;ta {bb} de önce Google onaylı bir onay formuyla sana sorar.
         Cevabını istediğin zaman <strong>Settings</strong> (Ayarlar) ›{" "}
         <strong>Ad privacy choices</strong> üzerinden değiştirebilirsin; bu düğme yasanın
-        gerektirdiği her yerde görünür.
+        gerektirdiği her yerde görünür. {bb}&rsquo;te aynı form analitiği de kapsar (aşağıya
+        bak).
       </p>
 
       <h3>Tercihin ve nasıl değiştireceğin</h3>
@@ -424,11 +517,15 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        {bb}&rsquo;de Google Analytics for Firebase hiçbir zaman reklam depolaması ya da
-        kişiselleştirme kullanmaz: bu sinyaller oyunda kapalıdır ve olaylar yalnızca ölçüm
+        {bb}&rsquo;te bir bölümün bitirilmesi gibi olayları kaydediyoruz. Oyun senin tercihini
+        bilene kadar analitik kapalıdır: AB&rsquo;de ve Birleşik Krallık&rsquo;ta yalnızca
+        Google&rsquo;ın onay formunda bilgilerin cihazında saklanmasını ve içerik ölçümü ile
+        istatistik için kullanılmasını kabul edersen başlar; kabul etmezsen hiçbir şey
+        gönderilmez. {bb}&rsquo;te Google Analytics for Firebase hiçbir zaman reklam depolaması
+        ya da kişiselleştirme kullanmaz: bu sinyaller oyunda kapalıdır ve olaylar yalnızca ölçüm
         içindir. {bb} ayrıca oyun çöktüğünde bir rapor alıp düzeltebilmemiz için{" "}
-        <strong>Firebase Crashlytics</strong> kullanır. AppsFlyer yalnızca {game}&rsquo;da
-        kullanılır.
+        <strong>Firebase Crashlytics</strong> kullanır; çökme raporları başka hiçbir şey için
+        kullanılmaz. AppsFlyer yalnızca {game}&rsquo;da kullanılır.
       </p>
 
       <h2 id="sharing">Verilerin kimlerle paylaşılıyor</h2>
@@ -436,7 +533,9 @@ const doc: LegalDoc = {
       <ul>
         <li>
           <strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Functions,
-          Analytics): anonim hesap, kayıtlı ilerleme ve sıralama. Veriler Avrupa Birliği&rsquo;nde
+          Analytics, Crashlytics, App Check, Remote Config): anonim hesaplar, kayıtlı ilerleme,
+          iki oyunun sıralamaları, {bb}&rsquo;in koşu denetimleri ve başarımları ve çökme
+          raporları. Kayıtlar Avrupa Birliği&rsquo;nde, her oyun için ayrı bir projede
           saklanır.
         </li>
         <li>
@@ -450,10 +549,16 @@ const doc: LegalDoc = {
           <strong>AppsFlyer</strong>: yukarıda anlatıldığı gibi yükleme atfı.
         </li>
         <li>
-          <strong>Google AdMob</strong>: yukarıda anlatıldığı gibi {bb}&rsquo;deki reklamlar.
+          <strong>Google AdMob</strong>: yukarıda anlatıldığı gibi {bb}&rsquo;teki reklamlar.
         </li>
         <li>
-          <strong>Cloudflare</strong>: {bb}&rsquo;de indirdiğin bölümleri ulaştırır. Her
+          <strong>Upstash</strong>: {bb}&rsquo;in sıralamalarının sıralama dizinini (hesap
+          kimliğin, puanların, takma adın ve taktığın rozet ile unvan) Almanya&rsquo;nın
+          Frankfurt kentindeki sunucularda tutar. Koşuların kendisi Firebase&rsquo;te saklanır.
+        </li>
+        <li>
+          <strong>Cloudflare</strong>: {bb}&rsquo;te indirdiğin bölümleri ve küp kaplamalarını
+          ulaştırır. Her
           sunucu gibi dosyaları gönderebilmek için IP adresini görür; hesabını veya
           kayıtlarını almaz.
         </li>
@@ -497,6 +602,11 @@ const doc: LegalDoc = {
           hesap var olduğu sürece; incelemenin yapıldığı gösterilebilsin diye.
         </li>
         <li>
+          <strong>{bb}&rsquo;in sıralamaları, profili ve başarımları</strong>: her sıralamadaki
+          en iyi koşun, takma adın ve başarım kaydın hesabın var olduğu sürece saklanır.
+          Haftalık sıralamalar, haftaları bittikten sonra dört hafta saklanır.
+        </li>
+        <li>
           <strong>Çökme raporları</strong> ({bb}): 90 gün.
         </li>
       </ul>
@@ -528,9 +638,9 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        {bb}&rsquo;de reklam tercihi (<strong>Ad privacy choices</strong>) ve{" "}
+        {bb}&rsquo;te reklam tercihi (<strong>Ad privacy choices</strong>) ve{" "}
         <strong>Delete account</strong> (hesabı sil) ikisi de <strong>Settings</strong>{" "}
-        içindedir.
+        içindedir; takma adını ana menüdeki profil tuşundan değiştirirsin.
       </p>
 
       <h2 id="children">Çocuklar</h2>

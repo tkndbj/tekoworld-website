@@ -4,7 +4,7 @@ import { defaultLocale, locales } from "./src/i18n/locales";
 /*
  * Every page lives under `src/app/[lang]`, and English is served without the prefix.
  *
- * The English addresses (/privacy, /terms, /support, /delete-account, /gemfire, /balance-buddies) are written
+ * The English addresses (/privacy, /terms, /support, /delete-account, /gemfire, /beat-bash) are written
  * into both store listings, the AdMob consent message and the game binary, so they must keep
  * answering 200 at exactly those paths: no redirect, which a crawler or a store review may
  * not follow. A rewrite maps them onto `/en/...` inside the server; the reader never sees it.
@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Beat Bash was announced here as Balance Buddies: keep any old link landing on it.
+      { source: "/balance-buddies", destination: "/beat-bash", permanent: true },
+      { source: `/:lang(${others})/balance-buddies`, destination: "/:lang/beat-bash", permanent: true },
       { source: `/${defaultLocale}`, destination: "/", permanent: true },
       { source: `/${defaultLocale}/:path*`, destination: "/:path*", permanent: true },
     ];

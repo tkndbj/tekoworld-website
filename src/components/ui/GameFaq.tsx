@@ -5,10 +5,10 @@ import { getText } from "@/i18n/server";
  * A game's short answers. Native disclosure elements: no script, keyboard-operable by default.
  * Shared by every game page; `game` picks the dictionary block and the page's display face.
  */
-export async function Faq({ game = "gemfire" }: { game?: "gemfire" | "balanceBuddies" }) {
+export async function Faq({ game = "gemfire" }: { game?: "gemfire" | "beatBash" }) {
   const { locale, t } = await getText();
   const f = t[game].faq;
-  const buddies = game === "balanceBuddies";
+  const beat = game === "beatBash";
 
   return (
     <section id="faq" className="relative scroll-mt-20 py-24 sm:py-32">
@@ -16,8 +16,8 @@ export async function Faq({ game = "gemfire" }: { game?: "gemfire" | "balanceBud
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="reveal">
             <p className="kicker">{f.kicker}</p>
-            <h2 className={`mt-4 text-4xl sm:text-5xl ${buddies ? "font-buddies" : ""}`}>
-              <Rich value={f.title} locale={locale} hl={buddies ? "text-buddies" : "text-gem"} />
+            <h2 className={`mt-4 text-4xl sm:text-5xl ${beat ? "font-beat" : ""}`}>
+              <Rich value={f.title} locale={locale} hl={beat ? "text-beat" : "text-gem"} />
             </h2>
             <p className="mt-5 text-ink-2">
               <Rich value={f.body} locale={locale} link="text-cyan underline underline-offset-4" />

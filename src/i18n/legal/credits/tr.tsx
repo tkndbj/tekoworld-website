@@ -1,10 +1,10 @@
 import { localePath } from "@/i18n/locales";
-import { Sources, buddiesSections, sections, type BuddiesUsed, type Used } from "@/i18n/legal/credits/sources";
+import { Sources, beatSections, sections, type BeatUsed, type Used } from "@/i18n/legal/credits/sources";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, site } from "@/lib/site";
+import { beatBash, gemfire, site } from "@/lib/site";
 
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 const used: Used = {
   craftpix:
@@ -21,12 +21,13 @@ const used: Used = {
     "Oyundaki her kelime bu yazı tipiyle yazılır. SIL Open Font License ile yayınlanmıştır; bizim kullandığımız kopya Türkçe, Lehçe, Çekçe ve Macarca adlar için aksanlı harfler ekler ve bu yüzden farklı bir adla anılır.",
 };
 
-const buddiesUsed: BuddiesUsed = {
-  craftpix: "Dostların kendileri, Onet oyun kitinden, ve çevrelerindeki düğmeler, paneller ve simgeler.",
-  envato:
-    "Bir fizik oyunu blok setinden taşlar, tahtalar, metal bloklar, toplar ve buz: dost olmayan ama yine de dengede durması gereken her şey.",
-  gameburp: "Düğme tıklaması, balon patlaması ve yayın esnemesi.",
-  lilita: "Oyundaki her kelime. SIL Open Font License ile yayınlanmıştır.",
+const beatUsed: BeatUsed = {
+  gabriel: "Küpün indiğinde çıkan patlamalar ve kıvılcımlar, ve sütunların ateşinin ve ışığının çizildiği doku.",
+  layerlab: "Mağazadaki ve kaplamalar ekranındaki mücevher görselleri.",
+  lilita: "Menülerdeki büyük yazılar. SIL Open Font License ile yayınlanmıştır.",
+  unbounded: "Puanlar, değerlendirmeler ve menülerdeki diğer yazılar. SIL Open Font License ile yayınlanmıştır.",
+  levelFonts:
+    "Her bölümün kendi başlık yazı tipi: Audiowide, Cinzel, Almendra, Saira Stencil One, Orbitron, Bungee, Rubik Dirt, Iceberg, Creepster, Pirata One, Black Ops One ve Shrikhand. Hepsi SIL Open Font License ile yayınlanmıştır.",
 };
 
 /** Translation of credits/en.tsx. */
@@ -62,28 +63,29 @@ const doc: LegalDoc = {
         <a href={localePath("tr", "/privacy")}>gizlilik politikasında</a> anlatılıyor.
       </p>
 
-      <h2 id="balance-buddies">{bb}</h2>
+      <h2 id="beat-bash">{bb}</h2>
 
       <h3>Görseller</h3>
-      <Sources ids={buddiesSections.art} used={buddiesUsed} />
-      <p>Gökyüzü, tepeler, su, düzenekler ve ana görsel oyun için yapıldı.</p>
+      <Sources ids={beatSections.art} used={beatUsed} />
+      <p>
+        Kuleler, küp, gökyüzleri, yaratıklar, kaplamalar ve ana görsel oyun için yapıldı.
+      </p>
 
       <h3>Ses ve müzik</h3>
-      <Sources ids={buddiesSections.sound} used={buddiesUsed} />
       <p>
-        Diğer sesler, tek bir tona akort edilmiş yumuşak çanlar ve müzik oyun için yapıldı ya
-        da kaydedildi.
+        {bb}&rsquo;teki her şarkı, her iniş enstrümanı ve her ses efekti oyun için yapıldı.
       </p>
 
       <h3>Yazı tipi</h3>
-      <Sources ids={buddiesSections.type} used={buddiesUsed} />
+      <Sources ids={beatSections.type} used={beatUsed} />
 
       <h3>Yazılım</h3>
       <p>
-        <strong>Unity</strong> ile, <strong>Google Firebase</strong> üzerinde yapıldı. Reklamları{" "}
-        <strong>Google AdMob</strong> sağlar, onay Google&rsquo;ın User Messaging Platform&rsquo;u ile
-        alınır.{" "}
-        <a href={localePath("tr", "/privacy#balance-buddies")}>Gizlilik politikasına</a> bak.
+        <strong>Unity</strong> ile, <strong>Google Firebase</strong> üzerinde yapıldı;
+        sıralamalar için <strong>Upstash</strong>, indirmeler için <strong>Cloudflare</strong>{" "}
+        kullanılır. Reklamları <strong>Google AdMob</strong> sağlar, onay Google&rsquo;ın User
+        Messaging Platform&rsquo;u ile alınır.{" "}
+        <a href={localePath("tr", "/privacy#beat-bash")}>Gizlilik politikasına</a> bak.
       </p>
 
       <h2>Eksik biri mi var?</h2>

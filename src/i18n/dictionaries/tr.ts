@@ -1,4 +1,4 @@
-import { balanceBuddies, gemfire, placeName, site } from "@/lib/site";
+import { beatBash, gemfire, placeName, site } from "@/lib/site";
 import { rich } from "@/i18n/rich-text";
 import type { Dictionary } from "./en";
 
@@ -10,12 +10,12 @@ import type { Dictionary } from "./en";
 const tr: Dictionary = {
   site: {
     tagline: "İçinde ateş olan mobil oyunlar.",
-    description: `${site.company}, bağımsız bir mobil oyun stüdyosu. Her eşleştirmenin bir kuleyi ateşlediği üçlü eşleştirme ve kule savunması oyunu ${gemfire.name}'ın ve sakin denge bulmacası ${balanceBuddies.name}'in evi.`,
+    description: `${site.company}, bağımsız bir mobil oyun stüdyosu. Her eşleştirmenin bir kuleyi ateşlediği üçlü eşleştirme ve kule savunması oyunu ${gemfire.name}'ın ve neon ritim arcade oyunu ${beatBash.name}'in evi.`,
     keywords: [
       "mobil oyun stüdyosu",
       "üçlü eşleştirme",
       "kule savunması",
-      "denge bulmacası",
+      "ritim oyunu",
       "mobil oyunlar",
       "bağımsız oyun stüdyosu",
     ],
@@ -46,7 +46,7 @@ const tr: Dictionary = {
     studio: "Stüdyo",
     smallPrint: "Yasal metinler",
     copyright: (year: number) =>
-      `© ${year} ${site.entity}, ${site.company} adıyla faaliyet göstermektedir. ${gemfire.name}, ${balanceBuddies.name} ve görselleri ${site.company}'ün mülküdür.`,
+      `© ${year} ${site.entity}, ${site.company} adıyla faaliyet göstermektedir. ${gemfire.name}, ${beatBash.name} ve görselleri ${site.company}'ün mülküdür.`,
   },
 
   suggest: {
@@ -92,38 +92,38 @@ const tr: Dictionary = {
     hero: {
       chip: "Bağımsız mobil oyun stüdyosu",
       title: rich("İçinde ", { hl: "ateş" }, " olan", "\n", "oyunlar yapıyoruz."),
-      body: `${site.company}, cebindeki telefon için küçük ve mekaniği dürüst oyunlar yapıyor. ${gemfire.name}, bir kale suruna vidalanmış üçlü eşleştirme tahtası; yaptığın her eşleştirme bir kuleyi ateşliyor. ${balanceBuddies.name} ise sakin olanı: her şey dengede asılı kalana kadar dostları bırak.`,
+      body: `${site.company}, cebindeki telefon için küçük ve mekaniği dürüst oyunlar yapıyor. ${gemfire.name}, bir kale suruna vidalanmış üçlü eşleştirme tahtası; yaptığın her eşleştirme bir kuleyi ateşliyor. ${beatBash.name} ise ritmi olanı: zamanında dokun ve müzikle birlikte neon kulelere tırman.`,
       explore: "Oyunlarımızı gör",
       about: "Stüdyo hakkında",
-      stats: ["ocakta oyun", "platform", "dengelenecek bulmaca", "durdurulacak iskelet"],
+      stats: ["ocakta oyun", "platform", "tırmanılacak bölüm", "durdurulacak iskelet"],
     },
     ticker: [
       gemfire.name,
       "Üçlü eşleştirme ve kule savunması",
-      balanceBuddies.name,
-      "Sakin denge bulmacaları",
+      beatBash.name,
+      "Neon ritim arcade",
       "Android",
       "iOS",
       site.company,
       "Suru tut",
-      "Dengeyi bul",
+      "Ritmi yakala",
     ],
     games: {
       kicker: "Oyunlarımız",
       title: rich("İki oyun. ", { hl: "Bütün emeğimiz." }),
-      body: "Her seferinde tek bir oyun çıkarıyor ve her birinin üzerinde çıktıktan sonra da çalışmaya devam ediyoruz. Biri gürültülü, biri sakin; ikisi de gerçek kurallar üzerine kurulu.",
+      body: "Her seferinde tek bir oyun çıkarıyor ve her birinin üzerinde çıktıktan sonra da çalışmaya devam ediyoruz. Biri bir kuşatma, biri bir şarkı; ikisi de gerçek kurallar üzerine kurulu.",
       view: "Oyunu gör",
       gemfire: {
         alt: `${gemfire.name} görseli: bir kale surundaki dört kule, mücevher tahtasının üzerinden bir iskelet ordusuna ateş ediyor.`,
         status: "Android ve iOS'ta çıktı",
       },
-      balanceBuddies: {
-        alt: `${balanceBuddies.name} görseli: mavi bir gökyüzünde rengârenk canavar dostlardan oluşan sallantılı bir kule.`,
+      beatBash: {
+        alt: `${beatBash.name} görseli: oyunun logosunun yanında neon bir kule ve basamaklarından zıplayarak çıkan parlak bir küp.`,
         status: "Yakında",
       },
       nextKicker: "Yuva 03",
       nextTitle: "Sıradaki",
-      nextBody: `${gemfire.name} ve ${balanceBuddies.name}'den öğrendiğimiz her şey onlardan sonra gelene aktarılıyor. Göstermeye değer bir şey olduğunda ilk burada görünecek.`,
+      nextBody: `${gemfire.name} ve ${beatBash.name}'ten öğrendiğimiz her şey onlardan sonra gelene aktarılıyor. Göstermeye değer bir şey olduğunda ilk burada görünecek.`,
       sealed: "Mühürlü",
     },
     studio: {
@@ -326,118 +326,159 @@ const tr: Dictionary = {
       free: "Android ve iOS'ta ücretsiz.",
     },
   },
-  balanceBuddies: {
-    genre: "Sakin denge bulmacası",
-    pitch: "Dostları bırak. Dengeyi bul. Derin bir nefes al.",
-    description: `${balanceBuddies.name} sakin bir denge bulmacası oyunu. Dostları tepsiden alıp asma süslere, tahterevallilere, dönme dolaplara, yaylara ve sallara yerleştir; her şey düz durup kıpırdamadan kalana kadar. Gerçek matematik, gerçek fizik, süre yok, kaybetmek yok.`,
-    ogAlt: `${balanceBuddies.name}: mavi gökyüzünde rengarenk canavar dostlardan neşeli bir kule.`,
+  beatBash: {
+    genre: "Ritim arcade",
+    pitch: "Her zıplayış bir nota. Her iniş bir vuruş.",
+    description: `${beatBash.name} neon bir ritim arcade oyunu. Müziğe göre dönen kulelere zıplamak için ritimde dokun; her inişin şarkının sıradaki notasını çalar. Tempo 200 BPM'e ve ötesine tırmanırken Perfect'leri dev kombolara bağla ve haftalık sıralamaların zirvesine çık.`,
+    ogAlt: `${beatBash.name}: oyunun logosunun yanında neon bir kule ve basamaklarından zıplayarak çıkan parlak bir küp.`,
     hero: {
-      body: "Her bulmaca yerinde durmayan bir düzenek: asılı bir süs, bir tahterevalli, bir dönme dolap, iki yayda asılı bir çubuk, suda bir sal. Dostları tepsiden yukarı sürükle ve her birini dengelendiği yere bırak. Saat yok, oyun sonu yok; sadece her şeyin dengeye geldiği o sessiz an.",
-      chips: ["Ücretsiz", "Android 8.0+", "iOS 15+", "Süre yok", "Kaybetmek yok", "Çevrimdışı oynanır"],
-      stats: ["denge bulmacası", "çeşit düzenek", "başlangıç ipucu", "zamanlayıcı"],
-      shotAlt: `${balanceBuddies.name}, First Swing: gün batımında iki katlı bir asma süste sallanan üç dost.`,
-      bannerAlt: `${balanceBuddies.name} görseli: bulutlarla dolu mavi gökyüzünde, oyunun logosunun yanında rengarenk canavar dostlardan sallantılı bir kule.`,
+      body: "Kule her vuruşta bir basamak döner. Dokun, küpün zıplasın ve tam bir vuruş sonra önündeki basamağa insin; o iniş şarkının sıradaki notasını çalar. Ritmi yakalarsan müziği sen yaparsın. Her şarkı sakin başlar ve aşama aşama hızlanır, ta ki sen uçana kadar.",
+      chips: ["Ücretsiz", "Android 8.0+", "iOS 15+", "Tek dokunuşla kontrol", "Can yok", "Özgün müzik"],
+      stats: ["bölüm", "dünya", "zirvede BPM", "kaybedilecek can"],
+      shotAlt: `${beatBash.name}, Starlight Spire: neon bir kulede Flawless bir zıplayışla inen küp; altta x3'te 40'lık bir kombo.`,
+      bannerAlt: `${beatBash.name} görseli: oyunun tombul sarı-beyaz logosunun yanında neon bir kule ve renkli basamaklarından zıplayarak çıkan parlak bir küp.`,
     },
     play: {
       kicker: "Nasıl oynanır",
-      title: rich("Sürükle. Bırak. ", { hl: "Dengele." }),
-      body: "Bir tepsi dolusu dost, bir düzenek ve tek bir doğru cevap; bulduğun anda fizik sana söyler.",
+      title: rich("Dokun. İn. ", { hl: "Müziği yap." }),
+      body: "Tek parmak, tek vuruş ve ancak senin oynadığın kadar iyi çalan bir şarkı.",
       steps: {
-        drag: {
-          title: "Bir dost seç",
-          body: "Her bulmaca ekranın altındaki bir tepsi dostla başlar, her birinin üstünde ağırlığı yazar. Birini yukarı sürükle ve ait olduğunu düşündüğün yere bırak.",
-          alt: "Little Builder: bir kayanın üstünde dengelenen tahta kirişte sayı blokları ve küçük bir ev.",
+        tap: {
+          title: "Zıplamak için dokun",
+          body: "Her dokunuş bir zıplayıştır ve bir vuruş sonra, kulenin o an önüne çevirdiği basamağa iner. Bir boşluğu aşmak için havadayken bir kez daha dokun. Fazla yüksek bir basamağa çarparsan ya da kenardan düşersen koşu biter.",
+          alt: "Crescendo: altın ışıktan bir kulede yukarı zıplayan küp.",
         },
-        balance: {
-          title: "Dengeyi bul",
-          body: "Bir kancaya as, bir çiviye oturt, bir salda yüzdür. Her düzenek gerçek kurala uyar: asma süste ağırlık çarpı uzaklık iki tarafta da eşit olmalı. Üstteki gösterge ne kadar yaklaştığını söyler.",
-          alt: "First Swing: numaralı kancalarda üç dostun asılı olduğu bir süs ve üstte denge göstergesi.",
+        beat: {
+          title: "Vuruşa in",
+          body: "Vuruşa kıl payı yakın inersen PERFECT, tam kalbine inersen FLAWLESS. Her iniş şarkının sıradaki notasını örnek hassasiyetinde zamanlanmış olarak çalar; kusursuz bir koşu tıpkı parçanın kendisi gibi duyulur.",
+          alt: "Breakneck: elektrik fırtınasındaki bir tesla kulesinde Flawless bir iniş.",
         },
-        settle: {
-          title: "Durulmasını bekle",
-          body: "Her şey düz durup bir an kıpırdamadan kaldığında bulmaca çözülür. Daha az hamle daha çok yıldız getirir; düşen her şey kayarak tepsiye geri döner.",
-          alt: "Springy: farklı miktarda uzayan iki yayda asılı bir çubuğun üstündeki dostlar.",
+        combo: {
+          title: "Komboyu zincirle",
+          body: "Art arda gelen Perfect'ler kombo merdivenini tırmanır: OVERDRIVE, HYPERDRIVE, STARBURST ve SUPERNOVA; puanını x5'e kadar katlar, küpünün izi de her basamakta büyür. 250'ye kadar sürdürürsen çubuk gökkuşağı renginde yanar.",
+          alt: "Phantom Drift: karanlık bir phonk kulesinde x4'te 83'lük bir kombo, STARBURST.",
         },
       },
     },
-    contraptions: {
-      kicker: "Düzenekler",
-      title: rich("Teraziyi oynatmanın ", { hl: "altı yolu." }),
-      body: "Her biri gerçek fizikten küçük bir ders, ve sonraki bulmacalar onları karıştırır: gizemli sandıklar, rüzgar, buz, dikenler ve taşıma bantları.",
+    levels: {
+      kicker: "Bölümler",
+      title: rich("Üç dünya. ", { hl: "Tek ritim." }),
+      body: "Her bölümün kendi şarkısı, kendi kulesi ve kendi gökyüzleri var; her şarkı sen tırmandıkça hızlanır: sakin bir başlangıçtan 200 BPM'e, hâlâ ayakta kalanlar için de 210'a ve 220'ye.",
+      worlds: {
+        helix: "Helix Tower",
+        sunset: "Sunset Drive",
+        vertigo: "Vertigo",
+      },
       items: {
-        mobile: {
-          title: "Asma süsler",
-          body: "Çubuklardan sarkan çubuklar. Ağırlık çarpı uzaklık her birinde birbirini götürmeli.",
-          alt: "Numaralı kancalarda dostların asılı olduğu iki katlı bir süs.",
+        starlightSpire: {
+          body: "Her şeyin başladığı ilk neon tırmanış.",
+          alt: "Starlight Spire: parlayan renkli basamaklarıyla neon bir kristal kule.",
         },
-        seesaw: {
-          title: "Tahterevalliler",
-          body: "Gerçekten yatan bir tahtanın üstünde taş, tahta ve metal bloklar. Metal göründüğünden ağırdır.",
-          alt: "Heavy Metal: bir ucunda metal blok olan, ayak üstünde duran tahta tahterevalli.",
+        phantomDrift: {
+          body: "Çığlık atan 808'lerle karanlık drift phonk ve her yerde boşluklar.",
+          alt: "Phantom Drift: gece mor bir şehirde krom bir kule.",
         },
-        wheel: {
-          title: "Dönme dolaplar",
-          body: "Dönen bir tekerlekte yolcular. Ancak ağırlıkları göbeğin etrafında birbirini götürdüğünde düz durur.",
-          alt: "Ferris Wheel: dengesi bozulup dönmüş bir tekerlekte iki dost.",
+        bassquake: {
+          body: "Membranları basla birlikte fırlayan hoparlörlerden bir kule.",
+          alt: "Bassquake: amfi kasası basamaklarıyla yeşil parlayan bir hoparlör sütunu.",
         },
-        spring: {
-          title: "Yaylar",
-          body: "Sertliği farklı iki yayda asılı bir çubuk. İkisi de tam olarak aynı miktarda uzayana kadar yükle.",
-          alt: "Springy: iki helezon yayda asılı bir çubuğun üstündeki dostlar.",
+        breakneck: {
+          body: "Elektrik fırtınasında drum & bass. Drop'larda yıldırımlar düşer.",
+          alt: "Breakneck: yıldırım çarpan bir tesla kulesi.",
         },
-        raft: {
-          title: "Sallar",
-          body: "Gerçekten yüzen bir salın üstünde sandıklar. Suyun üstünde düz duracak şekilde yükle.",
-          alt: "Lazy Raft: sakin suda yüzen bir sala yığılmış taş ve tahta sandıklar.",
+        crescendo: {
+          body: "Cennetten cehenneme on üç bölümlük bir yolculuk boyunca piyanoyu sen çal.",
+          alt: "Crescendo: bulutların arasından yükselen altın ışıktan bir sütun.",
         },
-        balloon: {
-          title: "Balonlar",
-          body: "Balonlar aşağı değil yukarı çeker. Ağırlıktan düşülürler ve birden fazla bulmacanın püf noktasıdırlar.",
-          alt: "Up and Away: eğik bir çubukta asılı iki balon ve bir dost.",
+        odyssey: {
+          body: "On üç bölümlük bir macera boyunca savaş davulcusu sen ol.",
+          alt: "Odyssey: sancaklarla dolu bir savaş alanının üzerinde savaş davullarından bir kule.",
+        },
+        ironheart: {
+          body: "Dişlileri tıkırdayan, pistonları ritimde vuran kurmalı bir reaktör.",
+          alt: "Ironheart: erimiş ateşin üzerinde dişliler ve kirişlerden bir fabrika kulesi.",
+        },
+        jackpot: {
+          body: "Poker fişleri, slot makaraları ve dönen bir rulet çarkından bir kumarhane kulesi.",
+          alt: "Jackpot: neon Vegas'ta poker fişleri ve slot makinelerinden bir kule.",
+        },
+        jadeSerpent: {
+          body: "Taş bir yılanın sarıldığı bir tapınakta kabile ritimli orman drum & bass'i.",
+          alt: "Jade Serpent: bir şelalenin yanında taş bir yılanın sarıldığı yosunlu bir tapınak kulesi.",
+        },
+        leviathan: {
+          body: "Drop'larda deniz canavarları üstüne atılırken çukurdan yüzeye yüksel.",
+          alt: "Leviathan: derin denizde biyolüminesansla parlayan kemik bir omurga kulesi.",
+        },
+        kaleidofunk: {
+          body: "Kuledeki her şeyin her drop'ta yeni bir figürle dans ettiği 70'ler funk'ı.",
+          alt: "Kaleidofunk: dev bir disko topunun altında ayna toplarıyla ve hoparlörlerle dolu bir funk kulesi.",
+        },
+        sunsetDrive: {
+          body: "Bir synthwave otoyolunda yarış, ritimde dikenlerin ve boşlukların üzerinden zıpla.",
+          alt: "Sunset Drive: synthwave bir güneşe doğru uzanan neon bir pist.",
+        },
+        gravityRiot: {
+          body: "Ritimde zıpladığın, uçtuğun ve yerçekimini ters çevirdiğin, elle tasarlanmış bir bölüm.",
+          alt: "Gravity Riot: neon bir şehrin üzerinde pembe dikenlerin arasından kıvrılan parlak bir dalga izi.",
         },
       },
+      more: "Bunlardan daha fazla bölüm var; yenileri çıktıkça uygulamayı güncellemeden indirilir.",
     },
-    hints: {
-      kicker: "Takıldın mı?",
-      title: rich("Bir ipucu, ", { hl: "asla bir duvar." }),
-      body: "İpucu, sıradaki dostun tam gideceği yerde parlayan bir hayalet gösterir. Açtığın bir adım açık kalır; yeniden denediğinde de, öbür telefonunda da.",
-      points: [
-        "Başlangıçta on ipucu, ve her dört saatte bir tane geri gelir.",
-        "İstediğin zaman kısa bir video izleyip iki tane daha al.",
-        "Ya da bir paket satın al. Her bulmaca ipucusuz da çözülebilir.",
+    mastery: {
+      kicker: "Ustalık",
+      title: rich("Oynaması kolay. ", { hl: "Ustalaşması zor." }),
+      body: "Koşular asla bir FAILED ekranıyla bitmez, yalnızca geçilecek bir puanla. Ritimle yaşayan oyuncular için de peşinden koşulacak çok şey var.",
+      items: [
+        {
+          badge: "S++",
+          title: "Notlar ve akış",
+          body: "Her koşu isabetine göre D'den S++'ya kadar notlandırılır. Kesintisiz tek bir komboda Flawless vuruşları zincirleyerek 1'den 6'ya kadar bir akış durumuna gir.",
+        },
+        {
+          badge: "#1",
+          title: "Sıralamalar",
+          body: "Her bölüm için haftalık ve tüm zamanlar sıralaması, üstüne hepsinin toplandığı genel bir sıralama. Kendi takma adını seç ve nerede durduğunu gör.",
+        },
+        {
+          badge: "119",
+          title: "Başarımlar",
+          body: "Beş nadirlikte rozetler, sıralamalarda taşıyabileceğin unvanlar, haftalık görevler ve mücevherle ödeme yapan bir lig. Bazılarına yalnızca bir avuç oyuncu sahip olacak.",
+        },
+        {
+          badge: "26",
+          title: "Küp kaplamaları",
+          body: "Küpünü bir zara, bir galaksiye, kutuya kapatılmış bir fırtınaya, gerçekten dönen bir zeka küpüne ve daha fazlasına dönüştür. Her kaplama her bölümde çalışır.",
+        },
       ],
-      hintAlt: "Oynat düğmeli bir büyüteç: ipucu için video izle.",
-      noAdsAlt: "Üstü çizili AD yazısı olan yumuşak bir yastık: No Ads aboneliği.",
-      noAds: "No Ads, aylık",
-      noAdsBody: "Bulmacalar arasındaki reklamları kapatır. Mağaza hesabından istediğin zaman iptal edebilirsin.",
     },
     promises: {
       kicker: "Adil oyun",
-      title: rich("Bilerek ", { hl: "sakin." }),
+      title: rich("Ritim ", { hl: "üzerine kurulu." }),
       list: {
-        timers: {
-          title: "Süre yok, oyun sonu yok",
-          body: "Geri sayan hiçbir şey yok, kaybedilecek hiçbir şey yok. Düşen her şey kayarak tepsiye döner, hemen yeniden deneyebilirsin.",
+        lives: {
+          title: "Can yok, bekleme yok",
+          body: "Dolmasını beklediğin bir şey yok, koşular arasında sayaç yok. Biten bir koşu puanını gösterir; bir sonraki tek dokunuşla başlar.",
         },
-        real: {
-          title: "Gerçek matematik, gerçek fizik",
-          body: "Her bulmaca gerçek kuralla çözülür; kaldıraç yasası, Hooke yasası ya da kaldırma kuvveti. Tasarımcının ne düşündüğünü tahmin etmekle değil.",
+        sync: {
+          title: "Örneği örneğine senkron",
+          body: "Oyun ses saatine göre işler ve her dokunuşu, bir sonraki karenin çizildiği anda değil, parmağının ekrana değdiği anda değerlendirir.",
         },
         ads: {
           title: "Yolunu kesmeyen reklamlar",
-          body: "İlk sekiz bulmacanda hiç yok, hiçbir bulmacanın ortasında yok, banner yok. Sonrasında bulmacalar arasında kısa bir reklam çıkabilir; No Ads aboneliği onları kapatır.",
+          body: "İlk koşularında hiç yok, hiçbir koşunun ortasında yok, banner yok. Sonrasında sonuç ekranından çıkarken arada bir kısa bir reklam çıkabilir; No Ads aboneliği onları kapatır.",
         },
-        offline: {
-          title: "Sinyal olmadan oynanır",
-          body: "Her bulmaca telefonunda çalışır. Reklamlar, mağaza ve bulut kaydı bağlantı ister; bulmacalar istemez.",
+        fair: {
+          title: "Güvenebileceğin sıralamalar",
+          body: "Sunucumuz her koşuyu sıralamaya almadan önce dokunuş dokunuş yeniden oynatır; böylece sıralamadaki puan gerçekten oynanmış puandır.",
         },
         save: {
           title: "İlerlemen güvende",
-          body: "İlerlemen ilk bulmacadan itibaren anonim bir hesapla yedeklenir. Başka bir telefona taşımak için Google ya da Apple ile giriş yap.",
+          body: "İlerlemen ilk koşundan itibaren anonim bir hesapla yedeklenir. Başka bir telefona taşımak için Google ya da Apple ile giriş yap.",
         },
-        sound: {
-          title: "Kulağa yumuşak",
-          body: "Aynı müzik tonunda ayarlanmış nazik sesler ve sakin müzik; uzun bir günün sonunda koltukta oynamak için.",
+        downloads: {
+          title: "Yeni bölümler, güncelleme yok",
+          body: "Yeni bölümler onları ilk oynadığında indirilir ve sonra telefonunda kalır. Yere ihtiyacın olduğunda Settings'ten istediğin zaman temizleyebilirsin.",
         },
       },
     },
@@ -452,27 +493,27 @@ const tr: Dictionary = {
       items: [
         {
           q: "Ücretli mi?",
-          a: `Hayır. ${balanceBuddies.name} ücretsiz ve her bulmaca hiçbir şey harcamadan çözülebilir. İstersen ek ipucu ya da reklamları kapatan bir abonelik satın alabilirsin.`,
+          a: `Hayır. ${beatBash.name} ücretsiz ve her bölüm hiçbir şey harcamadan oynanabilir. İstersen küp kaplamaları için mücevher, bir Starter Bundle ya da reklamları kapatan bir abonelik satın alabilirsin.`,
         },
         {
           q: "Reklam var mı?",
-          a: "Var, ama nazikçe. İlk sekiz bulmacanda hiç yok ve hiçbir bulmacanın ortasında yok. Sonrasında, çözdüğün her iki bulmacadan sonra kısa bir reklam çıkabilir. Ek ipucu için izlenen videolar her zaman senin seçimin; No Ads aboneliği ya da Starter Bundle'ın 30 reklamsız günü geri kalanını kapatır.",
+          a: "Var, ama nazikçe. İlk koşularında hiç yok, hiçbir koşunun ortasında yok, banner yok. Sonrasında sonuç ekranından çıkarken arada bir kısa bir reklam çıkabilir. No Ads aboneliği ya da Starter Bundle'ın 30 reklamsız günü onları kapatır.",
         },
         {
-          q: "Takılırsam ne olacak?",
-          a: "Bir ipucu kullan. Sıradaki dostun gideceği yerde parlayan bir hayalet gösterir. Onla başlarsın, her dört saatte bir tane geri gelir ve kısa bir video iki tane daha verir.",
+          q: "Kulaklık takmalı mıyım?",
+          a: "Faydası olur. Her iniş şarkıyla aynı anda bir nota çalar ve oyun telefonunun kendi ses gecikmesini hesaba katar, ama Bluetooth kulaklıklar hiçbir oyunun göremeyeceği kendi gecikmelerini ekler. En hassas sonucu kablolu kulaklık ya da telefonun hoparlörü verir.",
         },
         {
           q: "Hesap ya da bağlantı gerekiyor mu?",
-          a: "İkisi de gerekmiyor. Her bulmaca sinyal olmadan telefonunda çalışır. Anonim bir hesap ilerlemeni yedekler; Google ya da Apple ile yalnızca başka bir cihazda oynamak istersen giriş yap.",
+          a: "Hesap gerekmiyor: anonim bir hesap ilerlemeni yedekler, başka bir cihazda oynamak için Google ya da Apple ile giriş yapabilirsin. Uygulamayla gelen bölümler çevrimdışı oynanır; yeni bir bölüm indirmek için bir kez bağlantı ister. Sıralamalar da bağlantı ister.",
         },
         {
           q: "Telefonumda çalışır mı?",
-          a: "Android 8.0 ya da iOS 15 ister, başka pek bir şey istemez.",
+          a: "Android 8.0 ya da iOS 15 ister.",
         },
         {
           q: "Çocuklar için uygun mu?",
-          a: "Herkes için yapıldı. Sohbet yok, mesajlaşma yok ve diğer oyuncuların senin hakkında görebileceği hiçbir şey yok.",
+          a: "Genel bir kitle için yapıldı. Sohbet yok, mesajlaşma yok. Diğer oyuncuların görebileceği tek şey takma adın, puanların ve sıralamalarda taşıdığın rozet ile unvandır.",
         },
       ],
     },

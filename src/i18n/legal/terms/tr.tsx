@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.tr.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of terms/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -19,8 +19,8 @@ const doc: LegalDoc = {
       <Summary>
         <p className="mb-2">
           Oyunu oyna, hile yapma ve sıralamada başka biriymiş gibi davranma. Satın aldığın her
-          şey, onu oyunun içinde kullanma lisansıdır. Altın ve mücevher para değildir ve paraya
-          çevrilemez.
+          şey, onu oyunun içinde kullanma lisansıdır. Altın, mücevher ve kaplamalar para değildir ve
+          paraya çevrilemez.
         </p>
         <p>
           İadeleri biz değil, Apple ve Google yapar. Bir şeyler ters giderse tek yıldızlı yorum
@@ -91,12 +91,17 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        {bb}&rsquo;de, zaten ilerlemesi olan bir hesapla giriş yapmak o hesaba geçer; cihazındaki
+        {bb}&rsquo;te, zaten ilerlemesi olan bir hesapla giriş yapmak o hesaba geçer; cihazındaki
         ilerleme ancak sen onayladıktan sonra değiştirilir. Cihazda yapılan satın almalar her
         durumda korunur.
       </p>
+      <p>
+        {bb} ayrıca koşularının sana ait olmasına güvenir: bir koşu, dokunuşlarının zamanlarıyla
+        birlikte sunucumuza gönderilir ve yalnızca sunucumuzun oynandığı gibi yeniden
+        oynatabildiği bir koşu sıralamaya alınır ya da bir başarıma sayılır.
+      </p>
 
-      <h2 id="virtual-items">4. Altın, mücevher, kalp ve eşyalar</h2>
+      <h2 id="virtual-items">4. Altın, mücevher, kaplama ve eşyalar</h2>
       <p>
         Oyunda topladığın ya da satın aldığın her şey, yani altınlar, mücevherler, kalpler,
         ipuçları, kuleler ve geliştirmeleri, çanta, yoldaşlar, krallık parçaları, topraklar ve
@@ -116,13 +121,16 @@ const doc: LegalDoc = {
         </li>
       </ul>
       <p>
-        Reklamlardan, günlük sandıklardan, çarktan ve serilerden gelen ödülleri sunucularımız
-        verir. Bir ödül doğrulanamazsa, örneğin bir kayıt dosyası değiştirildiği için,
-        reddedilebilir ya da geri alınabilir.
+        {game}&rsquo;da reklamlardan, günlük sandıklardan, çarktan ve serilerden gelen
+        ödülleri sunucularımız verir. {bb}&rsquo;te başarımlardan, görevlerden ve ligden
+        kazanılan mücevherleri de sunucularımız verir. Bir ödül doğrulanamazsa, örneğin bir
+        kayıt dosyası değiştirildiği ya da bir koşu yeniden oynatılamadığı için, reddedilebilir
+        ya da geri alınabilir.
       </p>
 
       <p>
-        Aynısı {bb}&rsquo;deki ipuçları ve reklamsız süre için de geçerli: {bb} içinde kullanmak için
+        Aynısı {bb}&rsquo;teki mücevherler, küp kaplamaları, rozetler, unvanlar ve reklamsız
+        süre için de geçerli: {bb} içinde kullanmak için
         sınırlı bir lisanstır, oyun dışında değeri yoktur ve oyunlarımız arasında
         aktarılamaz.
       </p>
@@ -152,8 +160,8 @@ const doc: LegalDoc = {
 
       <h3>Abonelikler</h3>
       <p>
-        {bb}&rsquo;in <strong>No Ads</strong> aboneliği, etkin olduğu sürece bulmacalar arasındaki
-        reklamları kapatır. İpucu için izlemeyi seçtiğin videolar kullanılabilir kalır. Her ay
+        {bb}&rsquo;in <strong>No Ads</strong> aboneliği, etkin olduğu sürece koşular arasındaki
+        reklamları kapatır. Her ay
         mağazada gösterilen fiyattan otomatik olarak yenilenir ve iptal edene kadar mağazan her
         yenilemede ücret alır. App Store ya da Google Play abonelik ayarlarından istediğin zaman
         iptal edebilirsin; abonelik ödemesi yapılmış dönemin sonuna kadar etkin kalır.
@@ -166,13 +174,18 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Adlar, sıralama ve ziyaretler</h2>
       <p>
-        Bu bölüm {game} için geçerlidir. {bb}&rsquo;de oyuncu adları, sıralamalar ya da ziyaretler
-        yoktur.
+        {game}&rsquo;da bir bekçi adı seçer ve sıralamayı açık bırakırsan; bu ad, avatarın,
+        seviyen, krallığının puanı ve ligin diğer oyunculara görünür ve diğer oyuncular
+        krallığını ziyaret edip görebilir. Seçimini buna göre yap.
       </p>
       <p>
-        Bir bekçi adı seçer ve sıralamayı açık bırakırsan; bu ad, avatarın, seviyen,
-        krallığının puanı ve ligin diğer oyunculara görünür ve diğer oyuncular krallığını
-        ziyaret edip görebilir. Seçimini buna göre yap.
+        {bb}&rsquo;te takma adın (ya da otomatik oluşturulmuş bir ad), sıralamalardaki
+        puanların ve yerlerin ve herkese açık profilin (kazandığın ve taktığın rozetler ve
+        unvanlar ile oyun istatistiklerin) diğer oyunculara görünür. Yalnızca sunucumuzun
+        yeniden oynattığı koşular sıralamaya alınır; bir insan tarafından oynanmadığına
+        inanmak için haklı bir nedenimiz olan bir koşuyu ya da bir hesabın koşularını
+        sıralamalardan kaldırabiliriz; lig ve ödülleri de sıralamaları izler. Takma ad günde
+        bir kez değiştirilebilir.
       </p>
       <p>Şu tür bir adı reddedebilir, değiştirebilir ya da kaldırabiliriz:</p>
       <ul>
@@ -182,15 +195,18 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Reddedilen bir ad senden alınmaz: onu kendi oyununda tutarsın ve sıralamada onun yerine
-        otomatik oluşturulmuş bir adla görünürsün. Diğer oyuncular bu kuralları çiğnediğini
-        düşündükleri bir adı bildirebilir ve biz her bildirimi inceleriz. Profil sekmesinden
-        sıralamadan tamamen çıkabilirsin.
+        otomatik oluşturulmuş bir adla görünürsün. {game}&rsquo;da diğer oyuncular bu kuralları
+        çiğnediğini düşündükleri bir adı bildirebilir, biz her bildirimi inceleriz ve Profil
+        sekmesinden sıralamadan tamamen çıkabilirsin. {bb}&rsquo;te bu kuralları çiğneyen bir ad
+        seçtiğin anda reddedilir ve bizden seni sıralamalardan çıkarmamızı isteyebilirsin.
       </p>
 
       <h2 id="availability">7. Oyun değişebilir</h2>
       <p>
-        Bölgeler ekler, zorluğu ve ödülleri yeniden ayarlar, hataları düzeltir ve zaman zaman
-        işe yaramayan şeyleri kaldırırız. Bakım için hizmete ara verebilir ve bir gün oyunu
+        Bölgeler ve bölümler ekler, zorluğu, tempoyu ve ödülleri yeniden ayarlar, hataları
+        düzeltir ve zaman zaman işe yaramayan şeyleri kaldırırız. {bb}&rsquo;in bazı bölümleri
+        ve kaplamaları onlara ilk ihtiyaç duyduğunda indirilir ve indirmek için bağlantı
+        gerekir. Bakım için hizmete ara verebilir ve bir gün oyunu
         sonlandırabiliriz; bu durumda, mümkün olduğunca oyun ya da bu site üzerinden makul bir
         süre önceden haber veririz.
       </p>

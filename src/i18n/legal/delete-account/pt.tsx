@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pt.mail;
 const label = gameTextFor("pt").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own Portuguese labels,
@@ -38,13 +38,13 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           No {bb}: <strong>Settings</strong> › <strong>Delete account</strong>. Veja a{" "}
-          <a href="#balance-buddies">seção 5</a>.
+          <a href="#beat-bash">seção 5</a>.
         </p>
 
       </Summary>
       <p>
         Os dois jogos são apps separados com contas separadas: excluir um não afeta o outro.
-        As seções 1 a 4 tratam do {game}; a <a href="#balance-buddies">seção 5</a> trata do{" "}
+        As seções 1 a 4 tratam do {game}; a <a href="#beat-bash">seção 5</a> trata do{" "}
         {bb}.
       </p>
 
@@ -144,11 +144,12 @@ const doc: LegalDoc = {
         de nós. Se você quiser que sejam removidos, terá de pedir a eles.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Excluir pelo jogo</h3>
       <ol>
         <li>
-          Abra o {bb} e toque em <strong>Settings</strong> (Configurações) no menu principal.
+          Abra o {bb} e toque em <strong>Settings</strong> (Configurações, o botão da engrenagem) no menu
+          principal.
         </li>
         <li>
           Se você não entrou em uma conta, entre primeiro com o Google ou a Apple. Assim seu
@@ -180,8 +181,19 @@ const doc: LegalDoc = {
           &ldquo;Iniciar sessão com a Apple&rdquo; é revogada junto à Apple.
         </li>
         <li>
-          Seu progresso salvo em nossos servidores: quebra-cabeças resolvidos, melhores jogadas
-          e estrelas, suas dicas, etapas de dica reveladas e o tempo sem anúncios.
+          Seu progresso salvo em nossos servidores: seus recordes em cada fase, suas gemas, as
+          skins que você desbloqueou e usa, e o tempo sem anúncios.
+        </li>
+        <li>
+          Suas partidas e posições em todos os rankings, semanais e de todos os tempos, e sua
+          entrada nos rankings gerais.
+        </li>
+        <li>
+          Seu perfil público e seu apelido, que fica livre para outra pessoa usar.
+        </li>
+        <li>
+          Seu registro de conquistas: insígnias, títulos, missões, posição na liga e os totais
+          a partir dos quais foram contados.
         </li>
         <li>O progresso salvo no aparelho de onde você exclui.</li>
       </ul>
@@ -220,6 +232,19 @@ const doc: LegalDoc = {
         <li>
           <strong>Parar de salvar o {bb} na nuvem</strong>: <strong>Settings</strong> ›{" "}
           <strong>Sign out</strong> (sair). O aparelho continua como um novo convidado.
+        </li>
+        <li>
+          <strong>Mudar seu apelido no {bb}</strong>: o botão de perfil no menu principal. O
+          nome antigo fica livre e os rankings mostram o novo.
+        </li>
+        <li>
+          <strong>Sair dos rankings do {bb}</strong>: escreva para nós e removeremos suas
+          partidas e seu perfil dos rankings, mantendo o resto da sua conta.
+        </li>
+        <li>
+          <strong>Apagar as fases baixadas do {bb}</strong>: <strong>Settings</strong> ›{" "}
+          <strong>Clear</strong> (apagar) ao lado de <strong>Downloaded levels</strong>. Isso só
+          libera espaço no seu celular; elas são baixadas de novo quando você voltar a jogá-las.
         </li>
       </ul>
       <p>

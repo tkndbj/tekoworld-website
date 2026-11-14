@@ -1,4 +1,4 @@
-import { balanceBuddies, gemfire, placeName, site } from "@/lib/site";
+import { beatBash, gemfire, placeName, site } from "@/lib/site";
 import { rich } from "@/i18n/rich-text";
 import type { Dictionary } from "./en";
 
@@ -18,8 +18,8 @@ const plural = (n: number, one: string, few: string, many: string) => {
 const pl: Dictionary = {
   site: {
     tagline: "Gry mobilne z ogniem w środku.",
-    description: `${site.company} to niezależne studio gier mobilnych. Dom gry ${gemfire.name}, łączącej układanie trójek z obroną wież, w której każde dopasowanie odpala wieżę, oraz ${balanceBuddies.name}, spokojnej gry logicznej o równowadze.`,
-    keywords: ["studio gier mobilnych", "gra match-3", "tower defense", "gra o równowadze", "gry mobilne", "niezależne studio"],
+    description: `${site.company} to niezależne studio gier mobilnych. Dom gry ${gemfire.name}, łączącej układanie trójek z obroną wież, w której każde dopasowanie odpala wieżę, oraz ${beatBash.name}, neonowej gry rytmicznej w stylu arcade.`,
+    keywords: ["studio gier mobilnych", "gra match-3", "tower defense", "gra rytmiczna", "gry mobilne", "niezależne studio"],
     ogAlt: `${site.company}: wieże na murach zamku strzelają do hordy szkieletów ponad planszą z klejnotami.`,
     skip: "Przejdź do treści",
   },
@@ -47,7 +47,7 @@ const pl: Dictionary = {
     studio: "Studio",
     smallPrint: "Drobny druk",
     copyright: (year: number) =>
-      `© ${year} ${site.entity} (nazwa handlowa: ${site.company}). ${gemfire.name}, ${balanceBuddies.name} i grafiki z tych gier są własnością ${site.company}.`,
+      `© ${year} ${site.entity} (nazwa handlowa: ${site.company}). ${gemfire.name}, ${beatBash.name} i grafiki z tych gier są własnością ${site.company}.`,
   },
 
   suggest: {
@@ -93,38 +93,38 @@ const pl: Dictionary = {
     hero: {
       chip: "Niezależne studio gier mobilnych",
       title: rich("Robimy gry", "\n", "z ", { hl: "ogniem" }, " w środku."),
-      body: `${site.company} tworzy małe, uczciwe w mechanice gry na telefon, który nosisz w kieszeni. ${gemfire.name} to plansza do układania trójek przykręcona do murów zamku, na której każde dopasowanie odpala wieżę. ${balanceBuddies.name} to ta spokojna: układasz kumpli, aż wszystko zawiśnie równo.`,
+      body: `${site.company} tworzy małe, uczciwe w mechanice gry na telefon, który nosisz w kieszeni. ${gemfire.name} to plansza do układania trójek przykręcona do murów zamku, na której każde dopasowanie odpala wieżę. ${beatBash.name} to ta z rytmem: stukasz w takt i wspinasz się po neonowych wieżach w rytm muzyki.`,
       explore: "Zobacz nasze gry",
       about: "O studiu",
-      stats: ["gry w kuźni", "platformy", "zagadek do zrównoważenia", "szkieletów do zatrzymania"],
+      stats: ["gry w kuźni", "platformy", "poziomów do zdobycia", "szkieletów do zatrzymania"],
     },
     ticker: [
       gemfire.name,
       "Trójki i obrona wież",
-      balanceBuddies.name,
-      "Spokojne zagadki o równowadze",
+      beatBash.name,
+      "Neonowy rytm arcade",
       "Android",
       "iOS",
       site.company,
       "Utrzymaj mur",
-      "Znajdź równowagę",
+      "Trafiaj w rytm",
     ],
     games: {
       kicker: "Nasze gry",
       title: rich("Dwie gry. ", { hl: "Wszystko w nich." }),
-      body: "Wydajemy jedną grę naraz i pracujemy nad każdą także po premierze. Jedna jest głośna, druga spokojna, a obie stoją na prawdziwych zasadach.",
+      body: "Wydajemy jedną grę naraz i pracujemy nad każdą także po premierze. Jedna to oblężenie, druga to piosenka, a obie stoją na prawdziwych zasadach.",
       view: "Zobacz grę",
       gemfire: {
         alt: `Grafika z gry ${gemfire.name}: cztery wieże na murach zamku strzelają do armii szkieletów ponad planszą z klejnotami.`,
         status: "Już na Androidzie i iOS",
       },
-      balanceBuddies: {
-        alt: `Grafika z gry ${balanceBuddies.name}: chwiejna wieża z kolorowych potworków-kumpli na tle błękitnego nieba.`,
+      beatBash: {
+        alt: `Grafika z gry ${beatBash.name}: logo gry obok neonowej wieży, po której stopniach skacze świecąca kostka.`,
         status: "Wkrótce",
       },
       nextKicker: "Miejsce 03",
       nextTitle: "Następna",
-      nextBody: `Wszystko, czego uczymy się przy grach ${gemfire.name} i ${balanceBuddies.name}, trafi do tego, co powstanie potem. Gdy będzie coś wartego pokazania, pojawi się najpierw tutaj.`,
+      nextBody: `Wszystko, czego uczymy się przy grach ${gemfire.name} i ${beatBash.name}, trafi do tego, co powstanie potem. Gdy będzie coś wartego pokazania, pojawi się najpierw tutaj.`,
       sealed: "Zapieczętowane",
     },
     studio: {
@@ -327,118 +327,159 @@ const pl: Dictionary = {
       free: "Za darmo na Androida i iOS.",
     },
   },
-  balanceBuddies: {
-    genre: "Spokojna gra o równowadze",
-    pitch: "Upuść kumpli. Znajdź równowagę. Odetchnij.",
-    description: `${balanceBuddies.name} to spokojna gra logiczna o równowadze. Przeciągaj kumpli z tacy na mobile, huśtawki, diabelskie młyny, sprężyny i tratwy, aż wszystko zawiśnie równo i znieruchomieje. Prawdziwa matematyka, prawdziwa fizyka, bez limitu czasu i bez przegranej.`,
-    ogAlt: `${balanceBuddies.name}: radosna wieża z kolorowych potworków-kumpli na tle błękitnego nieba.`,
+  beatBash: {
+    genre: "Rytmiczna gra zręcznościowa",
+    pitch: "Każdy skok to nuta. Każde lądowanie to bit.",
+    description: `${beatBash.name} to neonowa gra rytmiczna w stylu arcade. Stukaj w rytm, by skakać po wieżach obracających się do muzyki, a każde lądowanie zagra kolejną nutę utworu. Łącz trafienia Perfect w ogromne combosy, gdy tempo rośnie do 200 BPM i dalej, i zdobywaj szczyty cotygodniowych rankingów.`,
+    ogAlt: `${beatBash.name}: logo gry obok neonowej wieży, po której stopniach skacze świecąca kostka.`,
     hero: {
-      body: "Każda zagadka to konstrukcja, która nie chce stać spokojnie: wiszący mobil, huśtawka, diabelski młyn, drążek na dwóch sprężynach, tratwa na wodzie. Przeciągnij kumpli z tacy i upuść każdego tam, gdzie zachowa równowagę. Bez zegara, bez końca gry, tylko ta cicha chwila, gdy wszystko się wyrównuje.",
-      chips: ["Darmowa", "Android 8.0+", "iOS 15+", "Bez limitu czasu", "Bez przegranej", "Działa offline"],
-      stats: ["zagadek o równowadze", "rodzajów konstrukcji", "podpowiedzi na start", "zegarów"],
-      shotAlt: `${balanceBuddies.name}, First Swing: trzech kumpli wisi o zachodzie słońca na dwupiętrowym mobilu.`,
-      bannerAlt: `Grafika z gry ${balanceBuddies.name}: chwiejna wieża z kolorowych potworków-kumpli obok logo gry, na błękitnym niebie pełnym chmur.`,
+      body: "Wieża obraca się o jeden stopień na każdy bit. Stuknij, a twoja kostka podskoczy i wyląduje dokładnie jeden bit później na stopniu, który znajdzie się przed nią, a to lądowanie zagra kolejną nutę utworu. Trafiaj w rytm, a to ty tworzysz muzykę. Każdy utwór zaczyna się spokojnie i przyspiesza etap po etapie, aż w końcu fruniesz.",
+      chips: ["Darmowa", "Android 8.0+", "iOS 15+", "Sterowanie jednym stuknięciem", "Bez żyć", "Oryginalna muzyka"],
+      stats: ["poziomów", "światy", "BPM na szczycie", "żyć do stracenia"],
+      shotAlt: `${beatBash.name}, Starlight Spire: kostka ląduje skokiem Flawless na neonowej wieży, na dole combo 40 z mnożnikiem x3.`,
+      bannerAlt: `Grafika z gry ${beatBash.name}: masywne żółto-białe logo gry obok neonowej wieży, po której kolorowych stopniach skacze świecąca kostka.`,
     },
     play: {
       kicker: "Jak się gra",
-      title: rich("Przeciągnij. Upuść. ", { hl: "Wyważ." }),
-      body: "Taca kumpli, jedna konstrukcja i jedna dobra odpowiedź, o której fizyka powie ci w chwili, gdy ją znajdziesz.",
+      title: rich("Stuknij. Wyląduj. ", { hl: "Graj muzykę." }),
+      body: "Jeden palec, jeden bit i utwór, który brzmi tak dobrze, jak dobrze grasz.",
       steps: {
-        drag: {
-          title: "Wybierz kumpla",
-          body: "Każda zagadka zaczyna się od tacy kumpli na dole ekranu, a na każdym wypisana jest jego waga. Przeciągnij jednego w górę i upuść tam, gdzie twoim zdaniem pasuje.",
-          alt: "Little Builder: klocki z cyframi i mały domek na drewnianej belce wyważonej na skale.",
+        tap: {
+          title: "Stuknij, by skoczyć",
+          body: "Każde stuknięcie to skok, który ląduje jeden bit później na stopniu, jaki wieża obróciła przed tobą. Stuknij jeszcze raz w powietrzu, by przeskoczyć lukę. Wejdziesz w zbyt wysoki stopień albo spadniesz z krawędzi, a podejście się kończy.",
+          alt: "Crescendo: kostka skacze w górę wieży ze złotego światła.",
         },
-        balance: {
-          title: "Znajdź równowagę",
-          body: "Zawieś go na haczyku, posadź na kołku, połóż na tratwie. Każda konstrukcja działa według prawdziwej zasady: na mobilu waga razy odległość musi być równa po obu stronach. Wskaźnik na górze mówi, jak blisko jesteś.",
-          alt: "First Swing: wiszący mobil z trzema kumplami na ponumerowanych haczykach i wskaźnikiem równowagi na górze.",
+        beat: {
+          title: "Ląduj w rytm",
+          body: "Wyląduj o włos od bitu, by zdobyć PERFECT, albo w samym jego środku, by zdobyć FLAWLESS. Każde lądowanie gra kolejną nutę utworu, zaplanowaną co do próbki, więc idealne podejście brzmi dokładnie jak nagranie.",
+          alt: "Breakneck: lądowanie Flawless na wieży Tesli w elektrycznej burzy.",
         },
-        settle: {
-          title: "Poczekaj, aż się uspokoi",
-          body: "Gdy wszystko jest równo i przez chwilę się nie rusza, zagadka jest rozwiązana. Mniej ruchów to więcej gwiazdek, a to, co spadnie, po prostu wraca na tacę.",
-          alt: "Springy: kumple na drążku zawieszonym na dwóch sprężynach rozciągniętych na różną długość.",
+        combo: {
+          title: "Buduj combo",
+          body: "Kolejne trafienia Perfect wspinają się po drabinie combo: OVERDRIVE, HYPERDRIVE, STARBURST i SUPERNOVA, mnożąc twój wynik aż do x5, a smuga za twoją kostką rośnie z każdym poziomem. Dociągnij do 250, a pasek zapłonie tęczą.",
+          alt: "Phantom Drift: combo 83 z mnożnikiem x4, STARBURST, na mrocznej wieży phonku.",
         },
       },
     },
-    contraptions: {
-      kicker: "Konstrukcje",
-      title: rich("Sześć sposobów, ", { hl: "by przechylić szalę." }),
-      body: "Każda to mała lekcja prawdziwej fizyki, a późniejsze zagadki je łączą: tajemnicze skrzynki, wiatr, lód, ciernie i taśmociągi.",
+    levels: {
+      kicker: "Poziomy",
+      title: rich("Trzy światy. ", { hl: "Jeden rytm." }),
+      body: "Każdy poziom ma własny utwór, własną wieżę i własne niebo, a każdy utwór przyspiesza, gdy się wspinasz: od spokojnego początku do 200 BPM, a potem do 210 i 220 dla tych, którzy wciąż stoją.",
+      worlds: {
+        helix: "Helix Tower",
+        sunset: "Sunset Drive",
+        vertigo: "Vertigo",
+      },
       items: {
-        mobile: {
-          title: "Mobile",
-          body: "Drążki wiszące na drążkach. Waga razy odległość musi się zerować na każdym z nich.",
-          alt: "Dwupiętrowy mobil z kumplami na ponumerowanych haczykach.",
+        starlightSpire: {
+          body: "Pierwsza neonowa wspinaczka, od której wszystko się zaczyna.",
+          alt: "Starlight Spire: neonowa kryształowa wieża ze świecącymi kolorowymi stopniami.",
         },
-        seesaw: {
-          title: "Huśtawki",
-          body: "Kamienne, drewniane i metalowe klocki na desce, która naprawdę się przechyla. Metal jest cięższy, niż wygląda.",
-          alt: "Heavy Metal: drewniana huśtawka na stojaku z metalowym klockiem na jednym końcu.",
+        phantomDrift: {
+          body: "Mroczny drift phonk z wrzeszczącymi 808, a luki są wszędzie.",
+          alt: "Phantom Drift: chromowana wieża w fioletowym mieście nocą.",
         },
-        wheel: {
-          title: "Diabelskie młyny",
-          body: "Pasażerowie na obracającym się kole. Zatrzymuje się równo tylko wtedy, gdy ich wagi równoważą się wokół osi.",
-          alt: "Ferris Wheel: dwóch kumpli na kole, które wychyliło się z poziomu.",
+        bassquake: {
+          body: "Wieża z głośników, których membrany pulsują z basem.",
+          alt: "Bassquake: kolumna głośników ze stopniami z kufrów na wzmacniacze, świecąca na zielono.",
         },
-        spring: {
-          title: "Sprężyny",
-          body: "Drążek na dwóch sprężynach o różnej sztywności. Obciąż go tak, by obie rozciągnęły się dokładnie tak samo.",
-          alt: "Springy: kumple na drążku zawieszonym na dwóch sprężynach.",
+        breakneck: {
+          body: "Drum & bass w elektrycznej burzy. Pioruny uderzają na dropach.",
+          alt: "Breakneck: wieża Tesli rażona piorunem.",
         },
-        raft: {
-          title: "Tratwy",
-          body: "Skrzynki na tratwie, która naprawdę pływa. Załaduj ją tak, by płynęła równo po wodzie.",
-          alt: "Lazy Raft: kamienne i drewniane skrzynki na tratwie unoszącej się na spokojnej wodzie.",
+        crescendo: {
+          body: "Graj na fortepianie przez podróż z nieba do piekła w trzynastu rozdziałach.",
+          alt: "Crescendo: słup złotego światła wznoszący się ponad chmury.",
         },
-        balloon: {
-          title: "Balony",
-          body: "Balony ciągną w górę, a nie w dół. Odejmują się od wagi i są sztuczką w niejednej zagadce.",
-          alt: "Up and Away: dwa balony i kumpel zawieszeni na przechylonym drążku.",
+        odyssey: {
+          body: "Bądź doboszem wojennym w przygodzie złożonej z trzynastu rozdziałów.",
+          alt: "Odyssey: wieża z wojennych bębnów nad polem bitwy pełnym sztandarów.",
+        },
+        ironheart: {
+          body: "Mechaniczny reaktor, którego zębatki tykają, a tłoki uderzają w rytm.",
+          alt: "Ironheart: fabryczna wieża z zębatek i dźwigarów nad roztopionym ogniem.",
+        },
+        jackpot: {
+          body: "Kasynowa wieża z żetonów, bębnów automatów i wirującej ruletki.",
+          alt: "Jackpot: wieża z żetonów do pokera i jednorękich bandytów w neonowym Vegas.",
+        },
+        jadeSerpent: {
+          body: "Plemienny dżunglowy drum & bass w świątyni oplecionej kamiennym wężem.",
+          alt: "Jade Serpent: omszała wieża świątyni opleciona kamiennym wężem obok wodospadu.",
+        },
+        leviathan: {
+          body: "Wznieś się z rowu oceanicznego ku powierzchni, gdy na dropach napierają morskie potwory.",
+          alt: "Leviathan: wieża z kościanego kręgosłupa w głębinach, świecąca bioluminescencją.",
+        },
+        kaleidofunk: {
+          body: "Funk z lat 70., w którym wszystko na wieży tańczy nowy ruch na każdym dropie.",
+          alt: "Kaleidofunk: funkowa wieża z kulami dyskotekowymi i głośnikami pod olbrzymią kulą disco.",
+        },
+        sunsetDrive: {
+          body: "Pędź synthwave'ową autostradą, przeskakując kolce i luki w rytm.",
+          alt: "Sunset Drive: neonowy tor biegnący ku synthwave'owemu słońcu.",
+        },
+        gravityRiot: {
+          body: "Ręcznie zbudowany poziom, w którym skaczesz, latasz i odwracasz grawitację w rytm.",
+          alt: "Gravity Riot: świecąca smuga fali wijąca się między różowymi kolcami nad neonowym miastem.",
         },
       },
+      more: "Poziomów jest więcej niż te, a nowe pobierają się, gdy się ukazują, bez aktualizowania aplikacji.",
     },
-    hints: {
-      kicker: "Utknąłeś?",
-      title: rich("Podpowiedź, ", { hl: "nigdy ściana." }),
-      body: "Podpowiedź pokazuje świecącego ducha dokładnie tam, gdzie powinien trafić następny kumpel. Odkryty krok zostaje odkryty, przy kolejnej próbie i na twoim drugim telefonie.",
-      points: [
-        "Dziesięć podpowiedzi na start, a co cztery godziny wraca jedna.",
-        "Obejrzyj krótki film, by dostać dwie kolejne, kiedy tylko chcesz.",
-        "Albo kup pakiet. Każdą zagadkę da się rozwiązać bez nich.",
+    mastery: {
+      kicker: "Mistrzostwo",
+      title: rich("Łatwo zacząć. ", { hl: "Trudno opanować." }),
+      body: "Podejście nigdy nie kończy się ekranem porażki, tylko wynikiem do pobicia. A dla graczy, którzy żyją rytmem, jest o co walczyć.",
+      items: [
+        {
+          badge: "S++",
+          title: "Oceny i flow",
+          body: "Każde podejście dostaje ocenę od D do S++ za celność. Łącz trafienia Flawless w jednym nieprzerwanym combo, by wejść w stan flow, od 1 aż do 6.",
+        },
+        {
+          badge: "#1",
+          title: "Rankingi",
+          body: "Tygodniowy i ogólny ranking dla każdego poziomu, a do tego ranking łączny ze wszystkich. Wybierz własny pseudonim i zobacz, gdzie jesteś.",
+        },
+        {
+          badge: "119",
+          title: "Osiągnięcia",
+          body: "Odznaki w pięciu rzadkościach, tytuły do noszenia w rankingach, cotygodniowe zadania i liga, która płaci klejnotami. Niektóre z nich zdobędzie tylko garstka graczy.",
+        },
+        {
+          badge: "26",
+          title: "Skórki kostki",
+          body: "Zmień swoją kostkę w kość do gry, galaktykę, burzę w pudełku, kostkę, której warstwy naprawdę się obracają, i nie tylko. Każda skórka działa na każdym poziomie.",
+        },
       ],
-      hintAlt: "Lupa z przyciskiem odtwarzania: obejrzyj film, by dostać podpowiedzi.",
-      noAdsAlt: "Miękka poduszka z przekreślonym napisem AD: subskrypcja No Ads.",
-      noAds: "No Ads, co miesiąc",
-      noAdsBody: "Wyłącza reklamy między zagadkami. Możesz ją anulować w każdej chwili na koncie w sklepie.",
     },
     promises: {
       kicker: "Uczciwa gra",
-      title: rich("Spokojnie, ", { hl: "celowo." }),
+      title: rich("Zbudowana ", { hl: "na rytmie." }),
       list: {
-        timers: {
-          title: "Bez zegara, bez końca gry",
-          body: "Nic nie odlicza czasu i niczego nie można stracić. To, co spadnie, wraca na tacę, więc od razu możesz spróbować jeszcze raz.",
+        lives: {
+          title: "Bez żyć, bez czekania",
+          body: "Nic do uzupełniania i żadnych liczników między podejściami. Gdy podejście się kończy, widzisz swój wynik, a następne zaczyna się jednym stuknięciem.",
         },
-        real: {
-          title: "Prawdziwa matematyka, prawdziwa fizyka",
-          body: "Każdą zagadkę rozwiązuje prawdziwa zasada, prawo dźwigni, prawo Hooke'a albo wyporność, a nie zgadywanie, co miał na myśli projektant.",
+        sync: {
+          title: "Zsynchronizowana co do próbki",
+          body: "Gra działa na zegarze dźwięku i ocenia każde stuknięcie w chwili, gdy palec dotknął ekranu, a nie wtedy, gdy akurat narysowała się kolejna klatka.",
         },
         ads: {
           title: "Reklamy, które nie przeszkadzają",
-          body: "Żadnych w pierwszych ośmiu zagadkach, nigdy w trakcie zagadki i bez banerów. Potem między zagadkami może pojawić się krótka reklama, a subskrypcja No Ads je wyłącza.",
+          body: "Żadnych w pierwszych podejściach, nigdy w trakcie podejścia i bez banerów. Potem od czasu do czasu, gdy opuszczasz ekran wyników, może pojawić się krótka reklama, a subskrypcja No Ads je wyłącza.",
         },
-        offline: {
-          title: "Działa bez zasięgu",
-          body: "Każda zagadka działa na twoim telefonie. Reklamy, sklep i zapis w chmurze potrzebują połączenia, zagadki nie.",
+        fair: {
+          title: "Rankingi, którym można ufać",
+          body: "Nasz serwer odtwarza każde podejście stuknięcie po stuknięciu, zanim trafi ono do rankingu, więc wynik w rankingu to wynik, który naprawdę został zagrany.",
         },
         save: {
           title: "Twoje postępy są bezpieczne",
-          body: "Postępy są zapisywane od pierwszej zagadki na anonimowym koncie. Zaloguj się przez Google lub Apple, by przenieść je na inny telefon.",
+          body: "Postępy są zapisywane od pierwszego podejścia na anonimowym koncie. Zaloguj się przez Google lub Apple, by przenieść je na inny telefon.",
         },
-        sound: {
-          title: "Łagodne dla uszu",
-          body: "Delikatne dźwięki nastrojone w jednej tonacji i spokojna muzyka, stworzone na kanapę pod koniec długiego dnia.",
+        downloads: {
+          title: "Nowe poziomy bez aktualizacji",
+          body: "Nowe poziomy pobierają się przy pierwszej grze i zostają na telefonie. Możesz je usunąć w ustawieniach, gdy tylko potrzebujesz miejsca.",
         },
       },
     },
@@ -453,27 +494,27 @@ const pl: Dictionary = {
       items: [
         {
           q: "Czy to coś kosztuje?",
-          a: `Nie. ${balanceBuddies.name} jest darmowa i każdą zagadkę da się rozwiązać bez wydawania pieniędzy. Możesz kupić dodatkowe podpowiedzi albo subskrypcję, która wyłącza reklamy.`,
+          a: `Nie. ${beatBash.name} jest darmowa i w każdy poziom da się grać bez wydawania pieniędzy. Możesz kupić klejnoty na skórki kostki, Starter Bundle albo subskrypcję, która wyłącza reklamy.`,
         },
         {
           q: "Czy są reklamy?",
-          a: "Tak, ale delikatne. W pierwszych ośmiu zagadkach nie ma żadnych i nigdy nie pojawiają się w trakcie zagadki. Potem po co drugiej rozwiązanej zagadce może się pojawić krótka reklama. Filmy za dodatkowe podpowiedzi są zawsze twoim wyborem, a subskrypcja No Ads lub 30 dni bez reklam ze Starter Bundle wyłączają resztę.",
+          a: "Tak, ale delikatne. Żadnych w pierwszych podejściach, nigdy w trakcie podejścia i bez banerów. Potem od czasu do czasu, gdy opuszczasz ekran wyników, może pojawić się krótka reklama. Subskrypcja No Ads lub 30 dni bez reklam ze Starter Bundle je wyłączają.",
         },
         {
-          q: "Co, jeśli utknę?",
-          a: "Użyj podpowiedzi. Pokazuje świecącego ducha tam, gdzie powinien trafić następny kumpel. Zaczynasz z dziesięcioma, co cztery godziny wraca jedna, a krótki film daje dwie kolejne.",
+          q: "Czy grać w słuchawkach?",
+          a: "To pomaga. Każde lądowanie gra nutę w rytm utworu, a gra uwzględnia opóźnienie dźwięku w twoim telefonie, ale słuchawki Bluetooth dodają własne opóźnienie, którego żadna gra nie widzi. Najdokładniejsze są słuchawki przewodowe albo głośnik telefonu.",
         },
         {
           q: "Czy potrzebuję konta albo internetu?",
-          a: "Ani jednego, ani drugiego. Każda zagadka działa na telefonie bez zasięgu. Anonimowe konto zapisuje twoje postępy; logowanie przez Google lub Apple jest potrzebne tylko, jeśli chcesz grać na innym urządzeniu.",
+          a: "Konta nie: anonimowe konto zapisuje twoje postępy, a przez Google lub Apple możesz się zalogować, by grać na innym urządzeniu. Poziomy dołączone do aplikacji działają offline; nowy poziom potrzebuje połączenia raz, do pobrania. Rankingi też go wymagają.",
         },
         {
           q: "Czy zadziała na moim telefonie?",
-          a: "Potrzebuje Androida 8.0 lub iOS 15 i niewiele więcej.",
+          a: "Potrzebuje Androida 8.0 lub iOS 15.",
         },
         {
           q: "Czy nadaje się dla dzieci?",
-          a: "Jest dla wszystkich. Nie ma czatu, wiadomości ani niczego o tobie, co mogliby zobaczyć inni gracze.",
+          a: "Jest przeznaczona dla szerokiej publiczności. Nie ma czatu ani wiadomości. Inni gracze widzą tylko twój pseudonim, twoje wyniki oraz odznaki i tytuł, które nosisz w rankingach.",
         },
       ],
     },

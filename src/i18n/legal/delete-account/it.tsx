@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.it.mail;
 const label = gameTextFor("it").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own Italian labels, so
@@ -39,14 +39,14 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           In {bb}: <strong>Settings</strong> › <strong>Delete account</strong>. Vedi la{" "}
-          <a href="#balance-buddies">sezione 5</a>.
+          <a href="#beat-bash">sezione 5</a>.
         </p>
 
       </Summary>
       <p>
         I due giochi sono app separate con account separati: eliminarne uno non tocca
         l&rsquo;altro. Le sezioni da 1 a 4 riguardano {game}; la{" "}
-        <a href="#balance-buddies">sezione 5</a> riguarda {bb}.
+        <a href="#beat-bash">sezione 5</a> riguarda {bb}.
       </p>
 
       <h2 id="in-app">1. Eliminalo dall&rsquo;interno del gioco</h2>
@@ -147,11 +147,12 @@ const doc: LegalDoc = {
         Se vuoi che vengano rimossi, dovrai chiederlo a loro.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Eliminarlo dal gioco</h3>
       <ol>
         <li>
-          Apri {bb} e tocca <strong>Settings</strong> (Impostazioni) nel menu principale.
+          Apri {bb} e tocca <strong>Settings</strong> (Impostazioni, il tasto con
+          l&rsquo;ingranaggio) nel menu principale.
         </li>
         <li>
           Se non hai effettuato l&rsquo;accesso, accedi prima con Google o Apple. Così i tuoi
@@ -185,8 +186,19 @@ const doc: LegalDoc = {
           &laquo;Accedi con Apple&raquo; viene revocata presso Apple.
         </li>
         <li>
-          I progressi salvati sui nostri server: puzzle risolti, mosse e stelle migliori, i
-          suggerimenti, i passaggi svelati e il tempo senza pubblicità.
+          I progressi salvati sui nostri server: i tuoi record su ogni livello, le tue gemme,
+          le skin che hai sbloccato e che indossi, e il tempo senza pubblicità.
+        </li>
+        <li>
+          Le tue partite e le tue posizioni in ogni classifica, settimanale e di sempre, e la
+          tua riga nelle classifiche generali.
+        </li>
+        <li>
+          Il tuo profilo pubblico e il tuo nickname, che torna libero per chiunque altro.
+        </li>
+        <li>
+          Il registro dei tuoi obiettivi: distintivi, titoli, missioni, posizione in lega e i
+          totali da cui sono stati calcolati.
         </li>
         <li>I progressi salvati sul dispositivo da cui elimini.</li>
       </ul>
@@ -226,6 +238,19 @@ const doc: LegalDoc = {
         <li>
           <strong>Smettere di salvare {bb} nel cloud</strong>: <strong>Settings</strong> ›{" "}
           <strong>Sign out</strong> (esci). Il dispositivo continua come un nuovo ospite.
+        </li>
+        <li>
+          <strong>Cambiare il tuo nickname in {bb}</strong>: il tasto del profilo nel menu
+          principale. Il vecchio nome torna libero e le classifiche mostrano quello nuovo.
+        </li>
+        <li>
+          <strong>Uscire dalle classifiche di {bb}</strong>: scrivici e toglieremo le tue
+          partite e il tuo profilo dalle classifiche, mantenendo il resto del tuo account.
+        </li>
+        <li>
+          <strong>Cancellare i livelli scaricati di {bb}</strong>: <strong>Settings</strong> ›{" "}
+          <strong>Clear</strong> accanto a <strong>Downloaded levels</strong>. Libera solo
+          spazio sul telefono; i livelli si scaricano di nuovo la prossima volta che li giochi.
         </li>
       </ul>
       <p>

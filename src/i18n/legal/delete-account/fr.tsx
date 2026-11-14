@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.fr.mail;
 const label = gameTextFor("fr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own French labels, so
@@ -39,14 +39,14 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           Dans {bb} : <strong>Settings</strong> › <strong>Delete account</strong>. Voir la{" "}
-          <a href="#balance-buddies">section 5</a>.
+          <a href="#beat-bash">section 5</a>.
         </p>
 
       </Summary>
       <p>
         Les deux jeux sont des applis séparées avec des comptes séparés : supprimer l&rsquo;un
         ne touche pas à l&rsquo;autre. Les sections 1 à 4 concernent {game} ; la{" "}
-        <a href="#balance-buddies">section 5</a> concerne {bb}.
+        <a href="#beat-bash">section 5</a> concerne {bb}.
       </p>
 
       <h2 id="in-app">1. Supprime-le depuis le jeu</h2>
@@ -148,11 +148,12 @@ const doc: LegalDoc = {
         de nous. Si tu veux qu&rsquo;ils soient supprimés, il faudra le leur demander.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Le supprimer depuis le jeu</h3>
       <ol>
         <li>
-          Ouvre {bb} et touche <strong>Settings</strong> (Réglages) dans le menu principal.
+          Ouvre {bb} et touche <strong>Settings</strong> (Réglages, la touche en forme d&rsquo;engrenage) dans le menu
+          principal.
         </li>
         <li>
           Si tu n&rsquo;es pas connecté, connecte-toi d&rsquo;abord avec Google ou Apple. Ta
@@ -186,8 +187,19 @@ const doc: LegalDoc = {
           &laquo;&nbsp;Se connecter avec Apple&nbsp;&raquo; est révoquée auprès d&rsquo;Apple.
         </li>
         <li>
-          Ta progression sauvegardée sur nos serveurs : énigmes résolues, meilleurs coups et
-          étoiles, tes indices, les étapes d&rsquo;indice révélées et ton temps sans publicité.
+          Ta progression sauvegardée sur nos serveurs : tes records sur chaque niveau, tes
+          gemmes, les skins que tu as débloqués et portés, et ton temps sans publicité.
+        </li>
+        <li>
+          Tes parties et tes places dans tous les classements, de la semaine et de tous les
+          temps, ainsi que ton entrée dans les classements généraux.
+        </li>
+        <li>
+          Ton profil public et ton pseudo, qui redevient libre pour quelqu&rsquo;un d&rsquo;autre.
+        </li>
+        <li>
+          Ton historique de succès : badges, titres, quêtes, classement en ligue et les totaux
+          à partir desquels ils ont été comptés.
         </li>
         <li>La progression enregistrée sur l&rsquo;appareil depuis lequel tu supprimes.</li>
       </ul>
@@ -229,6 +241,20 @@ const doc: LegalDoc = {
           <strong>Arrêter la sauvegarde de {bb} dans le cloud</strong> :{" "}
           <strong>Settings</strong> › <strong>Sign out</strong> (se déconnecter).
           L&rsquo;appareil continue comme un nouvel invité.
+        </li>
+        <li>
+          <strong>Changer ton pseudo dans {bb}</strong> : la touche du profil dans le menu
+          principal. L&rsquo;ancien pseudo est libéré et les classements affichent le nouveau.
+        </li>
+        <li>
+          <strong>Quitter les classements de {bb}</strong> : écris-nous et nous retirerons tes
+          parties et ton profil des classements, en gardant le reste de ton compte.
+        </li>
+        <li>
+          <strong>Effacer les niveaux téléchargés de {bb}</strong> : <strong>Settings</strong> ›{" "}
+          <strong>Clear</strong> (effacer) à côté de <strong>Downloaded levels</strong>. Cela
+          libère seulement de la place sur ton téléphone ; ils se téléchargent à nouveau la
+          prochaine fois que tu y joues.
         </li>
       </ul>
       <p>

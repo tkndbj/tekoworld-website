@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.fr.mail;
 const label = gameTextFor("fr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of privacy/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -37,7 +37,7 @@ const doc: LegalDoc = {
         <p className="mt-2">
           C&rsquo;est pareil pour {bb} : pas de nom, pas d&rsquo;adresse e-mail, seulement un
           compte anonyme pour ta sauvegarde. {bb} affiche aussi des publicités entre les
-          énigmes.
+          parties.
         </p>
 
       </Summary>
@@ -55,7 +55,7 @@ const doc: LegalDoc = {
         jeux sont publiés par {site.entity}, sous le nom {site.company}. Ce sont deux applis
         séparées, avec des comptes et des sauvegardes séparés : rien n&rsquo;est partagé entre
         elles. Ce que chaque jeu collecte figure dans son propre tableau, {game} d&rsquo;abord,
-        puis <a href="#balance-buddies">{bb}</a> ; tout le reste de cette politique
+        puis <a href="#beat-bash">{bb}</a> ; tout le reste de cette politique
         s&rsquo;applique aux deux.
       </p>
 
@@ -212,12 +212,11 @@ const doc: LegalDoc = {
         </table>
       </div>
 
-      <h2 id="balance-buddies">Ce que {bb} collecte, et pourquoi</h2>
+      <h2 id="beat-bash">Ce que {bb} collecte, et pourquoi</h2>
       <p>
-        {bb} est construit de la même façon, en plus simple : pas de classements publics, pas
-        de noms de joueurs, pas de visites et pas de messagerie. Ses données sont conservées
-        dans son propre projet Firebase, séparé de celui de {game}, et elles aussi dans
-        l&rsquo;Union européenne. Si quelque chose ne figure pas dans ce tableau, {bb} ne le
+        {bb} est construit de la même façon. Ses données sont conservées dans son propre
+        projet Firebase, séparé de celui de {game}, et stockées dans l&rsquo;Union
+        européenne. Si quelque chose ne figure pas dans ce tableau, {bb} ne le
         collecte pas.
       </p>
 
@@ -237,7 +236,7 @@ const doc: LegalDoc = {
                 Authentication
               </td>
               <td>
-                Pour sauvegarder ta progression dès la première énigme et la restaurer sur un
+                Pour sauvegarder ta progression dès la première partie et la restaurer sur un
                 nouvel appareil. C&rsquo;est une suite aléatoire, liée à toi seulement si tu
                 associes une connexion.
               </td>
@@ -245,16 +244,76 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Ta progression</strong> : les énigmes résolues, tes meilleurs coups et
-                étoiles, ton solde d&rsquo;indices et les étapes d&rsquo;indice révélées, ton
-                temps sans publicité, où reprendre, tes réglages, et un identifiant aléatoire
-                pour chaque appareil sur lequel tu joues
+                <strong>Ta progression</strong> : ton meilleur score, ta note, ta précision, ton
+                combo et tes coups Flawless sur chaque niveau, tes gemmes (les achats et
+                récompenses qui les ont ajoutées, et les skins que tu as débloqués avec), le
+                skin que tu portes, ton temps sans publicité, où reprendre, et tes réglages
               </td>
               <td>
                 Pour que le jeu reprenne là où tu t&rsquo;étais arrêté, et pour fusionner la
                 progression de plusieurs appareils sans rien perdre.
               </td>
               <td>Pendant que tu joues</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Tes parties</strong> : pour chaque partie de 16 tapes ou plus, le
+                niveau, le score affiché par le jeu et l&rsquo;instant exact de chacune de tes
+                tapes ; pour ta meilleure partie dans chaque classement, ces tapes sont
+                conservées
+              </td>
+              <td>
+                Notre serveur rejoue chaque partie à partir de ses tapes avant de la classer ou
+                de la compter pour un succès, pour que les classements n&rsquo;affichent que
+                des scores réellement joués. Les parties jouées hors ligne attendent sur ton
+                téléphone jusqu&rsquo;à ce qu&rsquo;il soit en ligne.
+              </td>
+              <td>Après chaque partie, une fois en ligne</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Un profil public de joueur</strong> : ton pseudo (ou un nom généré à
+                partir de ton identifiant de compte si tu n&rsquo;en as pas choisi), tes scores
+                et tes places dans les classements, le badge et le titre que tu affiches, les
+                badges et titres que tu as gagnés, ton meilleur combo, ton nombre de coups
+                Flawless, ton tempo maximal, ton nombre de parties, ton meilleur résultat en
+                ligue, tes semaines classées, et ton temps de jeu arrondi à l&rsquo;heure
+              </td>
+              <td>
+                Pour que les autres joueurs te voient dans les classements et puissent ouvrir
+                ton profil depuis ceux-ci. Ce sont les seules informations que les autres
+                joueurs peuvent voir. Si tu préfères ne pas apparaître dans les classements,
+                écris-nous et nous t&rsquo;en retirerons.
+              </td>
+              <td>Dès que tu as une partie dans un classement</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Le pseudo que tu as choisi</strong>, conservé comme réservation pour
+                que deux joueurs ne puissent pas prendre le même
+              </td>
+              <td>
+                Pour que les noms restent uniques et pour filtrer ceux qui sont injurieux ou
+                usurpent l&rsquo;identité de quelqu&rsquo;un. C&rsquo;est toi qui choisis ce
+                nom ; n&rsquo;utilise pas ton vrai nom si tu préfères qu&rsquo;il ne soit pas
+                public.
+              </td>
+              <td>Si tu choisis un pseudo</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Ton historique de succès</strong> : les totaux de tes parties rejouées
+                (comme les coups Flawless, le meilleur combo et le temps de jeu), tes meilleurs
+                résultats sur chaque niveau, les quêtes de la semaine, ta division en ligue,
+                les badges et titres que tu as débloqués et quand, et de courtes empreintes de
+                tes dernières parties
+              </td>
+              <td>
+                Pour que notre serveur puisse attribuer badges, titres, quêtes et récompenses de
+                ligue, et qu&rsquo;une même partie ne soit jamais comptée deux fois. Il est
+                conservé uniquement sur notre serveur.
+              </td>
+              <td>Au fur et à mesure que tes parties sont comptées</td>
             </tr>
             <tr>
               <td>
@@ -270,13 +329,13 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Les preuves d&rsquo;achat</strong> : l&rsquo;identifiant de transaction
-                du store et ce qui a été acheté (un pack d&rsquo;indices, le Starter Bundle ou
+                <strong>Les preuves d&rsquo;achat</strong> : l&rsquo;identifiant de commande
+                du store et ce qui a été acheté (un pack de gemmes, le Starter Bundle ou
                 l&rsquo;abonnement No Ads)
               </td>
               <td>
-                Pour te donner une seule fois ce que tu as payé, et savoir si un abonnement est
-                actif. <strong>Nous ne voyons jamais ta carte bancaire</strong>.
+                Pour te donner une seule fois ce que tu as payé, sur chaque appareil où tu
+                joues, et savoir si un abonnement est actif. <strong>Nous ne voyons jamais ta carte bancaire</strong>.
               </td>
               <td>Si tu achètes quelque chose</td>
             </tr>
@@ -286,23 +345,24 @@ const doc: LegalDoc = {
                 Google AdMob
               </td>
               <td>
-                Pour afficher les publicités entre les énigmes et les vidéos que tu choisis de
-                regarder pour des indices. Voir <a href="#advertising">Publicité</a> plus bas.
+                Pour afficher les publicités entre les parties. Voir{" "}
+                <a href="#advertising">Publicité</a> plus bas.
               </td>
               <td>Quand une publicité est demandée</td>
             </tr>
             <tr>
               <td>
-                <strong>Statistiques de jeu</strong> : des événements comme une énigme
-                commencée, résolue ou recommencée, avec les coups, les étoiles et le temps mis,
-                un indice utilisé, une connexion ou déconnexion, avec un identifiant
-                d&rsquo;appareil et ton identifiant de compte
+                <strong>Statistiques de jeu</strong> : des événements comme un niveau commencé
+                et terminé (avec le score, la note, la précision et le temps mis), un niveau
+                téléchargé, une publicité affichée, un skin porté, un succès débloqué ou un
+                rappel ouvert, avec un identifiant d&rsquo;appareil et ton identifiant de compte
               </td>
               <td>
-                Pour voir quelles énigmes sont trop dures et ce qui ne marche pas. Traité par
+                Pour voir quels niveaux sont trop durs et ce qui ne marche pas. Traité par
                 Google Analytics for Firebase, avec ses fonctions publicitaires désactivées.
+                Voir <a href="#analytics">Statistiques</a> plus bas.
               </td>
-              <td>Pendant que tu joues</td>
+              <td>Pendant que tu joues, sous réserve de ton consentement lorsqu&rsquo;il est requis</td>
             </tr>
             <tr>
               <td>
@@ -313,18 +373,49 @@ const doc: LegalDoc = {
               <td>Pour trouver et corriger les plantages. Traité par Firebase Crashlytics.</td>
               <td>Si le jeu plante</td>
             </tr>
+            <tr>
+              <td>
+                <strong>Une vérification d&rsquo;intégrité de l&rsquo;appli</strong> : un jeton
+                de Google Play Integrity (Android) ou d&rsquo;Apple DeviceCheck (iOS) qui confirme
+                qu&rsquo;une requête vient de l&rsquo;appli officielle sur un vrai appareil
+              </td>
+              <td>
+                Pour tenir les scripts et les applis modifiées à l&rsquo;écart des classements.
+                Traité par Firebase App Check ; cela ne nous apprend rien sur toi.
+              </td>
+              <td>Quand le jeu communique avec notre serveur</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Un identifiant d&rsquo;installation Firebase</strong>, utilisé pour
+                récupérer les réglages du jeu
+              </td>
+              <td>
+                Pour ajuster des choses comme la fréquence des publicités sans publier de
+                nouvelle version de l&rsquo;appli. Traité par Firebase Remote Config.
+              </td>
+              <td>De temps en temps, une fois en ligne</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        {bb} n&rsquo;utilise pas d&rsquo;attribution d&rsquo;installation, ne demande pas à
+        Certaines choses, {bb} les garde uniquement sur ton téléphone et ne nous les envoie
+        jamais : le rythme auquel les publicités t&rsquo;ont été proposées, tes réglages de
+        rappels, si le jeu t&rsquo;a déjà demandé un avis sur le store, et tes choix de
+        consentement (enregistrés par le formulaire de consentement de Google). Les rappels sont
+        programmés par ton téléphone lui-même : il n&rsquo;y a ni serveur de notifications push
+        ni jeton de notification. {bb} n&rsquo;utilise pas d&rsquo;attribution d&rsquo;installation, ne demande pas à
         iOS l&rsquo;autorisation de te suivre, et ne collecte rien de ce qui figure plus bas
         sous &laquo;&nbsp;ce que nous ne collectons volontairement pas&nbsp;&raquo;.
       </p>
 
       <h3>Ce que nous ne collectons volontairement pas</h3>
       <ul>
-        <li>Ton nom, sauf si tu le tapes comme nom de gardien.</li>
+        <li>
+          Ton nom, sauf si tu le tapes comme nom de gardien dans {game} ou comme pseudo dans{" "}
+          {bb}, ou si un fournisseur de connexion nous le transmet.
+        </li>
         <li>Ton adresse e-mail, sauf si tu nous écris ou associes un compte de connexion.</li>
         <li>Tes contacts, photos, micro, caméra ou position précise.</li>
         <li>Les données de ta carte de paiement. Elles ne nous parviennent jamais.</li>
@@ -344,9 +435,10 @@ const doc: LegalDoc = {
           retiré.
         </li>
         <li>
-          <strong>Intérêts légitimes</strong> : faire fonctionner le jeu, diagnostiquer les
-          plantages, examiner les noms signalés, et prévenir la fraude et les abus de
-          l&rsquo;économie du jeu.
+          <strong>Intérêts légitimes</strong> : faire fonctionner les jeux, diagnostiquer les
+          plantages, mesurer quels niveaux sont trop durs, afficher les classements et les
+          profils de joueurs de {bb}, examiner et filtrer les noms, vérifier les parties avant
+          de les classer, et prévenir la fraude et les abus de l&rsquo;économie du jeu.
         </li>
         <li>
           <strong>Obligation légale</strong> : conserver les enregistrements d&rsquo;achat pour
@@ -384,11 +476,14 @@ const doc: LegalDoc = {
 
       <h3>Dans {bb}</h3>
       <p>
-        Pas de publicité pendant tes huit premières énigmes, jamais au milieu d&rsquo;une
-        énigme, et pas de bannières. Ensuite, une publicité plein écran peut s&rsquo;afficher en
-        quittant l&rsquo;écran de victoire, toutes les deux énigmes résolues. Les vidéos qui
-        te donnent deux indices sont toujours ton choix. L&rsquo;abonnement No Ads, et les
-        jours sans publicité du Starter Bundle, coupent les publicités entre les énigmes.
+        Pas de publicité pendant tes six premières parties, jamais pendant une partie, et pas
+        de bannières. Ensuite, une publicité plein écran peut s&rsquo;afficher quand tu quittes
+        l&rsquo;écran des résultats d&rsquo;une partie qui a duré au moins 40 secondes : jamais
+        plus d&rsquo;une toutes les 90 secondes, en général une toutes les deux ou trois
+        parties, et moins après une série de mauvaises parties ou une fois que tu as acheté
+        quelque chose. L&rsquo;abonnement No Ads, et les jours sans publicité du Starter
+        Bundle, les suppriment. La fréquence des publicités est réglée à distance et gardée sur
+        ton téléphone ; elle ne nous est pas envoyée.
       </p>
       <p>
         Les publicités de {bb} sont fournies uniquement par <strong>Google AdMob</strong>,
@@ -403,7 +498,8 @@ const doc: LegalDoc = {
         formulaire de consentement certifié par Google. Tu peux changer ta réponse à tout
         moment dans <strong>Settings</strong> (Réglages) ›{" "}
         <strong>Ad privacy choices</strong> ; le bouton apparaît partout où la loi
-        l&rsquo;exige.
+        l&rsquo;exige. Dans {bb}, ce même formulaire couvre aussi les statistiques (voir plus
+        bas).
       </p>
 
       <h3>Ton choix, et comment le changer</h3>
@@ -445,11 +541,16 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        Dans {bb}, Google Analytics for Firebase n&rsquo;utilise jamais de stockage ni de
-        personnalisation publicitaires : ces signaux sont désactivés dans le jeu, les
-        événements servent uniquement à la mesure. {bb} utilise aussi{" "}
-        <strong>Firebase Crashlytics</strong> pour recevoir un rapport quand le jeu plante,
-        afin que nous puissions corriger le problème. AppsFlyer n&rsquo;est utilisé que dans{" "}
+        Dans {bb}, les statistiques enregistrent par exemple un niveau terminé, et elles
+        restent désactivées tant que le jeu ne connaît pas ton choix : dans l&rsquo;UE et au
+        Royaume-Uni, elles ne démarrent que si tu acceptes, dans le formulaire de consentement
+        de Google, que des informations soient stockées sur ton appareil et utilisées pour
+        mesurer le contenu et à des fins statistiques ; sinon, rien n&rsquo;est envoyé. Google
+        Analytics for Firebase n&rsquo;y utilise jamais de stockage ni de personnalisation
+        publicitaires : ces signaux sont désactivés dans le jeu, les événements servent
+        uniquement à la mesure. {bb} utilise aussi <strong>Firebase Crashlytics</strong> pour
+        recevoir un rapport quand le jeu plante, afin que nous puissions corriger le problème ;
+        ces rapports ne servent à rien d&rsquo;autre. AppsFlyer n&rsquo;est utilisé que dans{" "}
         {game}.
       </p>
 
@@ -477,13 +578,22 @@ const doc: LegalDoc = {
           <strong>Google AdMob</strong> : la publicité dans {bb}, comme décrit plus haut.
         </li>
         <li>
-          <strong>Cloudflare</strong> : livre les niveaux que tu télécharges dans {bb}.
+          <strong>Upstash</strong> : héberge l&rsquo;index des classements de {bb} (ton
+          identifiant de compte, tes scores, ton pseudo, et le badge et le titre que tu
+          affiches) sur des serveurs à Francfort, en Allemagne. Les parties elles-mêmes sont
+          stockées dans Firebase.
+        </li>
+        <li>
+          <strong>Cloudflare</strong> : livre les niveaux et les skins de cube que tu
+          télécharges dans {bb}.
           Comme tout serveur, il voit ton adresse IP pour t&rsquo;envoyer les fichiers ; il
           ne reçoit ni ton compte ni ta sauvegarde.
         </li>
         <li>
-          <strong>Firebase Crashlytics</strong> : les rapports de plantage de {bb}. Les
-          sauvegardes de {bb} sont dans un projet Firebase séparé, elles aussi dans l&rsquo;UE.
+          <strong>Firebase Crashlytics, App Check et Remote Config</strong> : les rapports de
+          plantage, la vérification des parties et les réglages à distance de {bb}. Les
+          sauvegardes, les classements et les succès de {bb} sont dans un projet Firebase
+          séparé, eux aussi dans l&rsquo;UE.
         </li>
       </ul>
       <p>
@@ -523,6 +633,12 @@ const doc: LegalDoc = {
           tant que le compte signalé existe, pour pouvoir montrer que l&rsquo;examen a eu lieu.
         </li>
         <li>
+          <strong>Classements, profil et succès de {bb}</strong> : ta meilleure partie dans
+          chaque classement, ton pseudo et ton historique de succès sont conservés tant que ton
+          compte existe. Les classements de la semaine sont gardés quatre semaines après la fin
+          de leur semaine.
+        </li>
+        <li>
           <strong>Rapports de plantage</strong> ({bb}) : 90 jours.
         </li>
       </ul>
@@ -558,7 +674,8 @@ const doc: LegalDoc = {
       <p>
         Dans {bb}, le choix publicitaire (<strong>Ad privacy choices</strong>) et{" "}
         <strong>Delete account</strong> (supprimer le compte) se trouvent tous les deux dans{" "}
-        <strong>Settings</strong>.
+        <strong>Settings</strong>, et ton pseudo se change depuis la touche du profil dans le
+        menu principal.
       </p>
 
       <h2 id="children">Enfants</h2>

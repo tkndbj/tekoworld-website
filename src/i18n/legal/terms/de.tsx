@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.de.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of terms/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -19,8 +19,8 @@ const doc: LegalDoc = {
       <Summary>
         <p className="mb-2">
           Spiel das Spiel, betrüg es nicht und gib dich in der Rangliste nicht als jemand anderes
-          aus. Alles, was du kaufst, ist eine Lizenz zur Nutzung im Spiel. Münzen und Juwelen
-          sind kein Geld und können nicht ausgezahlt werden.
+          aus. Alles, was du kaufst, ist eine Lizenz zur Nutzung im Spiel. Münzen, Juwelen und
+          Skins sind kein Geld und können nicht ausgezahlt werden.
         </p>
         <p>
           Erstattungen laufen über Apple und Google, nicht über uns. Wenn etwas schiefgeht,
@@ -97,8 +97,14 @@ const doc: LegalDoc = {
         Konto; der Fortschritt auf deinem Gerät wird erst ersetzt, wenn du es bestätigst. Auf
         dem Gerät getätigte Käufe bleiben in jedem Fall erhalten.
       </p>
+      <p>
+        In {bb} verlässt sich das Spiel außerdem darauf, dass deine Läufe von dir stammen: Ein
+        Lauf wird mit den Zeitpunkten seiner Tipps an unseren Server gesendet, und nur ein Lauf,
+        den unser Server so nachspielen kann, wie er gespielt wurde, wird gewertet oder auf
+        einen Erfolg angerechnet.
+      </p>
 
-      <h2 id="virtual-items">4. Münzen, Juwelen, Herzen und Gegenstände</h2>
+      <h2 id="virtual-items">4. Münzen, Juwelen, Skins und Gegenstände</h2>
       <p>
         Alles, was du im Spiel sammelst oder kaufst, darunter Münzen, Juwelen, Herzen, Hinweise,
         Türme und ihre Verbesserungen, Ausrüstung, Gefährten, Königreichsteile, Land und größere
@@ -125,9 +131,13 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        Dasselbe gilt für die Tipps und die werbefreie Zeit in {bb}: Sie sind eine
-        eingeschränkte Lizenz zur Nutzung in {bb}, haben außerhalb des Spiels keinen Wert und
-        lassen sich nicht zwischen unseren Spielen übertragen.
+        Dasselbe gilt für die Juwelen, Würfel-Skins, Abzeichen, Titel und die werbefreie Zeit
+        in {bb}: Sie sind eine eingeschränkte Lizenz zur Nutzung in {bb}, haben außerhalb des
+        Spiels keinen Wert und lassen sich nicht zwischen unseren Spielen übertragen. Juwelen,
+        die du in {bb} durch Erfolge, Quests und die Liga verdienst, werden ebenfalls von
+        unseren Servern vergeben. Lässt sich eine Belohnung nicht überprüfen, etwa weil ein
+        Spielstand verändert wurde oder ein Lauf sich nicht nachspielen ließ, kann sie
+        verweigert oder rückgängig gemacht werden.
       </p>
 
       <h2 id="purchases">5. Käufe und Erstattungen</h2>
@@ -157,9 +167,8 @@ const doc: LegalDoc = {
 
       <h3>Abos</h3>
       <p>
-        Das <strong>No Ads</strong>-Abo in {bb} schaltet die Werbung zwischen den Rätseln ab,
-        solange es aktiv ist. Videos, die du freiwillig für Tipps ansiehst, bleiben verfügbar.
-        Es verlängert sich jeden Monat automatisch zum im Store angezeigten Preis, und dein
+        Das <strong>No Ads</strong>-Abo in {bb} schaltet die Werbung zwischen den Läufen ab,
+        solange es aktiv ist. Es verlängert sich jeden Monat automatisch zum im Store angezeigten Preis, und dein
         Store belastet dich bei jeder Verlängerung, bis du kündigst. Du kannst jederzeit in den
         Abo-Einstellungen von App Store oder Google Play kündigen; es bleibt dann bis zum Ende
         des bereits bezahlten Zeitraums aktiv. Das Löschen der App kündigt es nicht.
@@ -171,13 +180,20 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Namen, Rangliste und Besuche</h2>
       <p>
-        Dieser Abschnitt gilt für {game}. {bb} hat keine Spielernamen, Bestenlisten oder
-        Besuche.
+        Wenn du in {game} einen Hüternamen wählst und die Rangliste aktiviert lässt, sind dieser
+        Name, dein Avatar, deine Stufe, die Punkte deines Königreichs und deine Liga für andere
+        Spielende sichtbar, und andere können dein Königreich besuchen und ansehen. Wähle
+        entsprechend.
       </p>
       <p>
-        Wenn du einen Hüternamen wählst und die Rangliste aktiviert lässt, sind dieser Name, dein
-        Avatar, deine Stufe, die Punkte deines Königreichs und deine Liga für andere Spielende
-        sichtbar, und andere können dein Königreich besuchen und ansehen. Wähle entsprechend.
+        In {bb} sind dein Spitzname (oder ein erzeugter Name), deine Punktzahlen und Plätze in
+        den Ranglisten und dein öffentliches Profil (die Abzeichen und Titel, die du verdient
+        hast und trägst, und deine Spielstatistiken) für andere Spielende sichtbar. Gewertet
+        werden nur Läufe, die unser Server nachgespielt hat; wir können einen Lauf oder die
+        Läufe eines Kontos aus den Ranglisten entfernen, wenn wir guten Grund zu der Annahme
+        haben, dass sie nicht von einem Menschen gespielt wurden, und die Liga und ihre
+        Belohnungen richten sich nach den Ranglisten. Ein Spitzname lässt sich einmal am Tag
+        ändern.
       </p>
       <p>Wir können einen Namen ablehnen, ändern oder entfernen, der</p>
       <ul>
@@ -187,16 +203,19 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Ein abgelehnter Name wird dir nicht weggenommen: Du behältst ihn in deinem eigenen Spiel
-        und erscheinst in der Rangliste stattdessen unter einem erzeugten Namen. Andere
-        Spielende können einen Namen melden, der ihrer Meinung nach gegen diese Regeln verstößt,
-        und wir prüfen jede Meldung. Du kannst die Rangliste über den Profil-Tab ganz
-        verlassen.
+        und erscheinst in der Rangliste stattdessen unter einem erzeugten Namen. In {game}
+        können andere Spielende einen Namen melden, der ihrer Meinung nach gegen diese Regeln
+        verstößt, wir prüfen jede Meldung, und du kannst die Rangliste über den Profil-Tab ganz
+        verlassen. In {bb} wird ein Name, der gegen diese Regeln verstößt, schon bei der Wahl
+        abgelehnt, und du kannst uns bitten, dich aus den Ranglisten zu nehmen.
       </p>
 
       <h2 id="availability">7. Das Spiel kann sich ändern</h2>
       <p>
-        Wir fügen Kapitel hinzu, passen Schwierigkeit und Belohnungen an, beheben Fehler und
-        entfernen gelegentlich Dinge, die nicht funktionieren. Wir können den Dienst für
+        Wir fügen Kapitel und Level hinzu, passen Schwierigkeit, Tempo und Belohnungen an,
+        beheben Fehler und entfernen gelegentlich Dinge, die nicht funktionieren. Einige Level
+        und Skins von {bb} werden heruntergeladen, wenn du sie zum ersten Mal brauchst, und
+        brauchen dafür eine Verbindung. Wir können den Dienst für
         Wartungsarbeiten unterbrechen und das Spiel irgendwann einstellen; in diesem Fall
         kündigen wir das, wo möglich, mit angemessener Frist im Spiel oder auf dieser Website
         an.

@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.es.mail;
 const label = gameTextFor("es").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own Spanish labels, so
@@ -39,14 +39,14 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           En {bb}: <strong>Settings</strong> › <strong>Delete account</strong>. Consulta la{" "}
-          <a href="#balance-buddies">sección 5</a>.
+          <a href="#beat-bash">sección 5</a>.
         </p>
 
       </Summary>
       <p>
         Los dos juegos son apps independientes con cuentas independientes: borrar una no
         afecta a la otra. Las secciones 1 a 4 tratan de {game}; la{" "}
-        <a href="#balance-buddies">sección 5</a> trata de {bb}.
+        <a href="#beat-bash">sección 5</a> trata de {bb}.
       </p>
 
       <h2 id="in-app">1. Bórrala desde dentro del juego</h2>
@@ -146,11 +146,12 @@ const doc: LegalDoc = {
         quieres que los eliminen, tendrás que pedírselo a ellos.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Bórrala desde el juego</h3>
       <ol>
         <li>
-          Abre {bb} y toca <strong>Settings</strong> (Ajustes) en el menú principal.
+          Abre {bb} y toca <strong>Settings</strong> (Ajustes; el botón del engranaje) en el
+          menú principal.
         </li>
         <li>
           Si no has iniciado sesión, inicia sesión primero con Google o Apple. Así tu progreso
@@ -182,8 +183,20 @@ const doc: LegalDoc = {
           &laquo;Iniciar sesión con Apple&raquo; se revoca ante Apple.
         </li>
         <li>
-          Tu progreso guardado en nuestros servidores: puzles resueltos, mejores movimientos y
-          estrellas, tus pistas, los pasos de pista revelados y el tiempo sin anuncios.
+          Tu progreso guardado en nuestros servidores: tus mejores resultados en cada nivel,
+          tus gemas, los aspectos que has desbloqueado y el que llevas, y el tiempo sin
+          anuncios.
+        </li>
+        <li>
+          Tus partidas y puestos en todas las clasificaciones, semanales e históricas, y tu
+          entrada en las clasificaciones generales.
+        </li>
+        <li>
+          Tu perfil público y tu apodo, que queda libre para que otro lo pueda usar.
+        </li>
+        <li>
+          Tu registro de logros: insignias, títulos, misiones, posición en la liga y los
+          totales con los que se contaron.
         </li>
         <li>El progreso guardado en el dispositivo desde el que la borras.</li>
       </ul>
@@ -223,6 +236,20 @@ const doc: LegalDoc = {
           <strong>Dejar de guardar {bb} en la nube</strong>: <strong>Settings</strong> ›{" "}
           <strong>Sign out</strong> (cerrar sesión). El dispositivo sigue como un invitado
           nuevo.
+        </li>
+        <li>
+          <strong>Cambiar tu apodo en {bb}</strong>: el botón de perfil del menú principal. El
+          apodo anterior queda libre y las clasificaciones muestran el nuevo.
+        </li>
+        <li>
+          <strong>Salir de las clasificaciones de {bb}</strong>: escríbenos y retiraremos tus
+          partidas y tu perfil de las clasificaciones, conservando el resto de tu cuenta.
+        </li>
+        <li>
+          <strong>Borrar los niveles descargados de {bb}</strong>: <strong>Settings</strong> ›{" "}
+          <strong>Clear</strong> (borrar), junto a <strong>Downloaded levels</strong> (niveles
+          descargados). Solo libera espacio en tu móvil; se vuelven a descargar la próxima vez
+          que los juegues.
         </li>
       </ul>
       <p>

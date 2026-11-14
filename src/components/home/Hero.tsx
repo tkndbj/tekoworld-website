@@ -4,7 +4,7 @@ import cover from "../../../public/gemfire/cover.webp";
 import { localePath } from "@/i18n/locales";
 import { Rich } from "@/i18n/rich";
 import { getText } from "@/i18n/server";
-import { levelCount } from "@/lib/balance-buddies";
+import { levelCount } from "@/lib/beat-bash";
 
 /**
  * The studio hero. The Gemfire key art is the whole backdrop, pushed back into
@@ -94,7 +94,7 @@ export async function Hero() {
         >
           <Stat value="02" label={h.stats[0]} color="var(--ember)" />
           <Stat value="2" label={h.stats[1]} color="var(--cyan)" />
-          <Stat value={String(levelCount)} label={h.stats[2]} color="var(--bb-sun)" />
+          <Stat value={String(levelCount)} label={h.stats[2]} color="var(--bb-yellow)" />
           <Stat value="∞" label={h.stats[3]} color="var(--violet)" />
         </dl>
       </div>

@@ -4,20 +4,20 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.en.mail;
 const label = gameTextFor("en").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * In-game labels are the game's own (`label`), so the button named here is the button on
- * screen. Balance Buddies is English-only, so its labels are English in every translation.
+ * screen. Beat Bash is English-only, so its labels are English in every translation.
  */
 const doc: LegalDoc = {
   title: "Support",
-  description: `Help with ${game} and ${bb}: lost progress, purchases, hints, adverts and accounts.`,
+  description: `Help with ${game} and ${bb}: lost progress, purchases, timing, adverts and accounts.`,
   intro: `Something not working in ${game} or ${bb}? Write to us. A real person reads it.`,
   Body: () => (
     <>
@@ -156,20 +156,18 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: common questions</h2>
+      <h2 id="beat-bash">{bb}: common questions</h2>
 
       <div className="not-prose">
         <Question q="I lost my progress after reinstalling.">
           <p>
-            Your progress is backed up to the cloud from the first puzzle, under an anonymous
+            Your progress is backed up to the cloud from your first run, under an anonymous
             account on that device. Reinstalling starts a new one, so to carry progress
             between installs or phones, open <strong>Settings</strong> and sign in with
             Google or Apple. Sign in with the same provider on the new install and your
             progress comes back.
           </p>
-          <p>
-            If it does not, email us from the address of that sign-in.
-          </p>
+          <p>If it does not, email us from the address of that sign-in.</p>
         </Question>
 
         <Question q="I signed in and my progress changed.">
@@ -181,22 +179,61 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="How do hints work?">
+        <Question q="My taps feel late, or the notes sound out of sync.">
           <p>
-            You start with ten. Below ten, one comes back every four hours on its own. A hint
-            shows a glowing ghost where the next buddy goes; a step you have paid for stays
-            revealed for free on a retry and on your other devices.
+            Bluetooth headphones and speakers add a delay of their own, often a fifth of a
+            second, that the game cannot see. Try the phone&rsquo;s speaker or wired
+            headphones. Battery-saver modes can also make a phone stutter; turning them off
+            for a run helps.
           </p>
           <p>
-            You can also watch a short video for two more, or buy a pack in the shop. Every
-            puzzle can be solved without them.
+            If it still feels off on the speaker, email us your phone model: we use that to
+            tune the timing.
           </p>
         </Question>
 
-        <Question q="Why do I see adverts between puzzles?">
+        <Question q="A level will not download.">
           <p>
-            There are none in your first eight puzzles and never one during a puzzle. After
-            that a short advert may play after every second puzzle you solve; that is how the
+            Most levels are downloaded the first time you play them, so they need a
+            connection once. If the key says <strong>Try again</strong>, the download was
+            interrupted: check your connection and tap it. If your phone is low on storage,
+            free some space; <strong>Settings</strong> › <strong>Clear</strong> beside{" "}
+            <strong>Downloaded levels</strong> removes levels you have already downloaded
+            (they come back when you play them again).
+          </p>
+        </Question>
+
+        <Question q="Why is my score not on the leaderboard?">
+          <p>
+            Every run is replayed by our server from its taps before it is ranked, which
+            needs a connection. A run played offline waits on your phone and is sent when you
+            are back online, for up to 14 days. A board only shows your best run of that week
+            or of all time, so a run below your best does not change it.
+          </p>
+        </Question>
+
+        <Question q="How do I change my nickname?">
+          <p>
+            Tap the profile key on the main menu, type a new name and tap{" "}
+            <strong>Save</strong>. Names are 3 to 16 letters, digits, <code>_</code> or{" "}
+            <code>-</code>, must be unique, and can be changed once a day. A name that is
+            offensive or impersonates someone is refused.
+          </p>
+        </Question>
+
+        <Question q="How do gems and skins work?">
+          <p>
+            Gems come from the gem packs and the Starter Bundle in the shop, and from
+            achievements, weekly quests and the league. Spend them on cube skins in{" "}
+            <strong>Skins</strong>; a skin you own is yours on every device you sign in on,
+            and works in every level. Skins change only how your cube looks, never your score.
+          </p>
+        </Question>
+
+        <Question q="Why do I see adverts?">
+          <p>
+            There are none in your first runs and never one during a run. After that a short
+            advert may play now and then as you leave the results screen; that is how the
             game stays free. The <strong>No Ads</strong> subscription in the shop, or the
             Starter Bundle&rsquo;s 30 ad-free days, turns them off.
           </p>
@@ -220,6 +257,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="How do I turn reminders on or off?">
+          <p>
+            Tap the bell key in <strong>Settings</strong>. Reminders are scheduled by your
+            phone itself, at most a couple a day at first and fewer after that; your
+            phone&rsquo;s own notification settings can switch them off too.
+          </p>
+        </Question>
+
         <Question q="How do I change my advertising choice?">
           <p>
             <strong>Settings</strong>, then <strong>Ad privacy choices</strong>. The button
@@ -231,7 +276,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong>, then <strong>Delete account</strong> (shown once you
             are signed in). See{" "}
-            <Link href={localePath("en", "/delete-account#balance-buddies")}>
+            <Link href={localePath("en", "/delete-account#beat-bash")}>
               deleting your account and data
             </Link>{" "}
             for the details.
@@ -240,9 +285,10 @@ const doc: LegalDoc = {
 
         <Question q="Does the game work offline?">
           <p>
-            Yes. Every puzzle runs on your phone with no connection, and your progress is
-            uploaded when you are back online. Adverts, the shop and signing in need a
-            connection.
+            Yes, once a level is on your phone. The levels that come with the app play
+            without a connection, and so does any level you have already downloaded. Your
+            progress and runs are sent when you are back online. New levels, the
+            leaderboards, the shop, adverts and signing in need a connection.
           </p>
         </Question>
       </div>
@@ -254,7 +300,7 @@ const doc: LegalDoc = {
       <h2>Reporting a security problem</h2>
       <p>
         If you have found a way to break the economy of either game, read another
-        player&rsquo;s save, or
+        player&rsquo;s save, get a score onto the boards that was not played, or
         otherwise get at something you should not, please tell us at{" "}
         <a href={mailto(mail.security)}>{site.email}</a> before telling anyone else. We will
         not take action against you for reporting something in good faith.

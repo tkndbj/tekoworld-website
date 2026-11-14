@@ -1,4 +1,4 @@
-import { balanceBuddies, gemfire, placeName, site } from "@/lib/site";
+import { beatBash, gemfire, placeName, site } from "@/lib/site";
 import { rich } from "@/i18n/rich-text";
 import type { Dictionary } from "./en";
 
@@ -9,8 +9,8 @@ import type { Dictionary } from "./en";
 const de: Dictionary = {
   site: {
     tagline: "Handyspiele mit Feuer drin.",
-    description: `${site.company} ist ein unabhängiges Studio für Handyspiele. Die Heimat von ${gemfire.name}, dem Match-3-Tower-Defense-Spiel, in dem jede Kombination einen Turm feuern lässt, und von ${balanceBuddies.name}, dem entspannten Balance-Puzzle.`,
-    keywords: ["Handyspiele-Studio", "Match-3", "Tower Defense", "Balance-Puzzle", "Handyspiele", "Indie-Studio"],
+    description: `${site.company} ist ein unabhängiges Studio für Handyspiele. Die Heimat von ${gemfire.name}, dem Match-3-Tower-Defense-Spiel, in dem jede Kombination einen Turm feuern lässt, und von ${beatBash.name}, dem Neon-Rhythmus-Arcadespiel.`,
+    keywords: ["Handyspiele-Studio", "Match-3", "Tower Defense", "Rhythmusspiel", "Handyspiele", "Indie-Studio"],
     ogAlt: `${site.company}: Türme auf einer Burgmauer feuern über einem Juwelenbrett auf eine Skeletthorde.`,
     skip: "Zum Inhalt springen",
   },
@@ -38,7 +38,7 @@ const de: Dictionary = {
     studio: "Studio",
     smallPrint: "Das Kleingedruckte",
     copyright: (year: number) =>
-      `© ${year} ${site.entity}, handelnd als ${site.company}. ${gemfire.name}, ${balanceBuddies.name} und ihre Grafiken sind Eigentum von ${site.company}.`,
+      `© ${year} ${site.entity}, handelnd als ${site.company}. ${gemfire.name}, ${beatBash.name} und ihre Grafiken sind Eigentum von ${site.company}.`,
   },
 
   suggest: {
@@ -84,38 +84,38 @@ const de: Dictionary = {
     hero: {
       chip: "Unabhängiges Studio für Handyspiele",
       title: rich("Wir machen Spiele", "\n", "mit ", { hl: "Feuer" }, " drin."),
-      body: `${site.company} baut kleine, mechanisch ehrliche Spiele für das Handy in deiner Tasche. ${gemfire.name} ist ein Match-3-Brett, an eine Burgmauer geschraubt, auf der jede Kombination einen Turm feuern lässt. ${balanceBuddies.name} ist das ruhige: Setz die Buddies ab, bis alles im Gleichgewicht hängt.`,
+      body: `${site.company} baut kleine, mechanisch ehrliche Spiele für das Handy in deiner Tasche. ${gemfire.name} ist ein Match-3-Brett, an eine Burgmauer geschraubt, auf der jede Kombination einen Turm feuern lässt. ${beatBash.name} ist das mit dem Beat: Tippe im Takt und klettere zur Musik Neontürme hinauf.`,
       explore: "Unsere Spiele ansehen",
       about: "Über das Studio",
-      stats: ["Spiele in der Schmiede", "Plattformen", "Puzzles zum Ausbalancieren", "Skelette aufzuhalten"],
+      stats: ["Spiele in der Schmiede", "Plattformen", "Level zum Erklimmen", "Skelette aufzuhalten"],
     },
     ticker: [
       gemfire.name,
       "Match-3 trifft Tower Defense",
-      balanceBuddies.name,
-      "Entspannte Balance-Puzzles",
+      beatBash.name,
+      "Neon-Rhythmus-Arcade",
       "Android",
       "iOS",
       site.company,
       "Halte die Mauer",
-      "Finde das Gleichgewicht",
+      "Triff den Beat",
     ],
     games: {
       kicker: "Unsere Spiele",
       title: rich("Zwei Spiele. ", { hl: "Alles drin." }),
-      body: "Wir bringen ein Spiel nach dem anderen heraus und arbeiten auch nach dem Start an jedem weiter. Eins ist laut, eins ist ruhig, und beide stehen auf echten Regeln.",
+      body: "Wir bringen ein Spiel nach dem anderen heraus und arbeiten auch nach dem Start an jedem weiter. Eins ist eine Belagerung, eins ist ein Song, und beide stehen auf echten Regeln.",
       view: "Zum Spiel",
       gemfire: {
         alt: `${gemfire.name}-Titelbild: vier Türme auf einer Burgmauer feuern über einem Juwelenbrett auf eine Skelettarmee.`,
         status: "Jetzt für Android und iOS",
       },
-      balanceBuddies: {
-        alt: `${balanceBuddies.name}-Titelbild: ein wackliger Turm aus bunten Monster-Buddies vor blauem Himmel.`,
+      beatBash: {
+        alt: `${beatBash.name}-Titelbild: das Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine Stufen hinauf.`,
         status: "Demnächst",
       },
       nextKicker: "Platz 03",
       nextTitle: "Das nächste",
-      nextBody: `Alles, was wir bei ${gemfire.name} und ${balanceBuddies.name} lernen, fließt in das, was danach kommt. Sobald es etwas Sehenswertes gibt, taucht es zuerst hier auf.`,
+      nextBody: `Alles, was wir bei ${gemfire.name} und ${beatBash.name} lernen, fließt in das, was danach kommt. Sobald es etwas Sehenswertes gibt, taucht es zuerst hier auf.`,
       sealed: "Versiegelt",
     },
     studio: {
@@ -318,118 +318,159 @@ const de: Dictionary = {
       free: "Kostenlos für Android und iOS.",
     },
   },
-  balanceBuddies: {
-    genre: "Entspanntes Balance-Puzzle",
-    pitch: "Buddies ablegen. Gleichgewicht finden. Durchatmen.",
-    description: `${balanceBuddies.name} ist ein ruhiges Balance-Puzzlespiel. Zieh die Buddies aus der Ablage auf Mobiles, Wippen, Riesenräder, Federn und Flöße, bis alles waagerecht hängt und stillhält. Echte Mathematik, echte Physik, kein Zeitdruck und kein Verlieren.`,
-    ogAlt: `${balanceBuddies.name}: ein fröhlicher Turm aus bunten Monster-Buddies vor blauem Himmel.`,
+  beatBash: {
+    genre: "Rhythmus-Arcade",
+    pitch: "Jeder Sprung ist eine Note. Jede Landung ist ein Beat.",
+    description: `${beatBash.name} ist ein Neon-Rhythmus-Arcadespiel. Tippe im Takt, um Türme hinaufzuspringen, die sich zur Musik drehen, und jede Landung spielt die nächste Note des Songs. Reihe Perfects zu riesigen Combos aneinander, während das Tempo auf 200 BPM und mehr steigt, und erobere die wöchentlichen Ranglisten.`,
+    ogAlt: `${beatBash.name}: das Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine Stufen hinauf.`,
     hero: {
-      body: "Jedes Rätsel ist eine Konstruktion, die nicht stillhalten will: ein hängendes Mobile, eine Wippe, ein Riesenrad, eine Stange an zwei Federn, ein Floß auf dem Wasser. Zieh die Buddies aus der Ablage nach oben und leg jeden dort ab, wo er ausbalanciert. Keine Uhr, kein Game Over, nur der stille Moment, in dem alles ins Gleichgewicht kommt.",
-      chips: ["Kostenlos spielbar", "Android 8.0+", "iOS 15+", "Kein Zeitdruck", "Kein Verlieren", "Spielt offline"],
-      stats: ["Balance-Rätsel", "Arten von Konstruktion", "Tipps zum Start", "Timer"],
-      shotAlt: `${balanceBuddies.name}, First Swing: drei Buddies hängen bei Sonnenuntergang an einem zweistöckigen Mobile.`,
-      bannerAlt: `${balanceBuddies.name}-Artwork: ein wackliger Turm aus bunten Monster-Buddies neben dem Logo des Spiels, an einem blauen Himmel voller Wolken.`,
+      body: "Ein Turm dreht sich pro Beat um eine Stufe weiter. Tippe, und dein Würfel springt und landet genau einen Beat später auf der Stufe vor ihm, und diese Landung spielt die nächste Note des Songs. Triffst du den Rhythmus, machst du die Musik. Jeder Song beginnt ruhig und wird Abschnitt für Abschnitt schneller, bis du fliegst.",
+      chips: ["Kostenlos spielbar", "Android 8.0+", "iOS 15+", "Steuerung mit einem Tipp", "Keine Leben", "Eigene Musik"],
+      stats: ["Level", "Welten", "BPM an der Spitze", "Leben zu verlieren"],
+      shotAlt: `${beatBash.name}, Starlight Spire: ein Würfel landet einen Flawless-Sprung auf einem Neonturm, unten eine Combo von 40 bei x3.`,
+      bannerAlt: `${beatBash.name}-Artwork: das klobige gelb-weiße Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine bunten Stufen hinauf.`,
     },
     play: {
       kicker: "So wird gespielt",
-      title: rich("Ziehen. Ablegen. ", { hl: "Ausbalancieren." }),
-      body: "Eine Ablage voller Buddies, eine Konstruktion und eine richtige Lösung, die dir die Physik in dem Moment verrät, in dem du sie findest.",
+      title: rich("Tippen. Landen. ", { hl: "Musik machen." }),
+      body: "Ein Finger, ein Beat und ein Song, der nur so gut klingt, wie du spielst.",
       steps: {
-        drag: {
-          title: "Nimm einen Buddy",
-          body: "Jedes Rätsel beginnt mit einer Ablage voller Buddies am unteren Bildschirmrand, auf jedem steht sein Gewicht. Zieh einen nach oben und leg ihn dort ab, wo du ihn hinhaben willst.",
-          alt: "Little Builder: Zahlenblöcke und ein kleines Haus auf einem Holzbalken, der auf einem Felsen balanciert.",
+        tap: {
+          title: "Tippen zum Springen",
+          body: "Jeder Tipp ist ein Sprung, der einen Beat später auf der Stufe landet, die der Turm dann vor dich gedreht hat. Tippe in der Luft noch einmal, um über eine Lücke zu kommen. Läufst du gegen eine zu hohe Stufe oder fällst über die Kante, ist der Lauf vorbei.",
+          alt: "Crescendo: der Würfel springt einen Turm aus goldenem Licht hinauf.",
         },
-        balance: {
-          title: "Finde das Gleichgewicht",
-          body: "Häng ihn an einen Haken, setz ihn auf einen Stift, lass ihn auf einem Floß treiben. Jede Konstruktion folgt der echten Regel: Beim Mobile muss Gewicht mal Abstand auf beiden Seiten gleich sein. Die Anzeige oben zeigt dir, wie nah du dran bist.",
-          alt: "First Swing: ein hängendes Mobile mit drei Buddies an nummerierten Haken und einer Balance-Anzeige oben.",
+        beat: {
+          title: "Lande auf dem Beat",
+          body: "Lande haarscharf auf dem Beat für ein PERFECT oder genau in seiner Mitte für ein FLAWLESS. Jede Landung spielt die nächste Note des Songs, aufs Sample genau geplant, sodass ein perfekter Lauf exakt wie der Track klingt.",
+          alt: "Breakneck: eine Flawless-Landung auf einem Teslaturm in einem elektrischen Sturm.",
         },
-        settle: {
-          title: "Lass es zur Ruhe kommen",
-          body: "Wenn alles waagerecht ist und einen Moment stillhält, ist das Rätsel gelöst. Weniger Züge bringen mehr Sterne, und was herunterfällt, gleitet einfach zurück in die Ablage.",
-          alt: "Springy: Buddies auf einer Stange, die an zwei unterschiedlich weit gedehnten Federn hängt.",
+        combo: {
+          title: "Bau die Combo auf",
+          body: "Perfects in Folge klettern die Combo-Leiter hinauf: OVERDRIVE, HYPERDRIVE, STARBURST und SUPERNOVA vervielfachen deine Punkte bis zu x5, und die Spur deines Würfels wächst mit jeder Stufe. Halte sie bis 250, und die Leiste brennt in Regenbogenfarben.",
+          alt: "Phantom Drift: eine Combo von 83 bei x4, STARBURST, auf einem dunklen Phonk-Turm.",
         },
       },
     },
-    contraptions: {
-      kicker: "Die Konstruktionen",
-      title: rich("Sechs Wege, ", { hl: "die Waage zu kippen." }),
-      body: "Jede ist eine kleine Lektion in echter Physik, und die späteren Rätsel mischen sie: geheimnisvolle Kisten, Wind, Eis, Dornen und Förderbänder.",
+    levels: {
+      kicker: "Die Level",
+      title: rich("Drei Welten. ", { hl: "Ein Beat." }),
+      body: "Jedes Level hat seinen eigenen Song, seinen eigenen Turm und seine eigenen Himmel, und jeder Song wird schneller, je höher du kommst: von einem ruhigen Start bis 200 BPM, dann 210 und 220 für alle, die noch stehen.",
+      worlds: {
+        helix: "Helix Tower",
+        sunset: "Sunset Drive",
+        vertigo: "Vertigo",
+      },
       items: {
-        mobile: {
-          title: "Mobiles",
-          body: "Stangen, die an Stangen hängen. Gewicht mal Abstand muss sich an jeder einzelnen aufheben.",
-          alt: "Ein zweistöckiges Mobile mit Buddies an nummerierten Haken.",
+        starlightSpire: {
+          body: "Der ursprüngliche Neon-Aufstieg, mit dem alles beginnt.",
+          alt: "Starlight Spire: ein Neon-Kristallturm mit leuchtenden bunten Stufen.",
         },
-        seesaw: {
-          title: "Wippen",
-          body: "Blöcke aus Stein, Holz und Metall auf einem Brett, das wirklich kippt. Metall ist schwerer, als es aussieht.",
-          alt: "Heavy Metal: eine Holzwippe auf einem Ständer mit einem Metallblock an einem Ende.",
+        phantomDrift: {
+          body: "Düsterer Drift-Phonk mit kreischenden 808s und Lücken überall.",
+          alt: "Phantom Drift: ein Chromturm in einer violetten Stadt bei Nacht.",
         },
-        wheel: {
-          title: "Riesenräder",
-          body: "Fahrgäste auf einem drehenden Rad. Es kommt nur waagerecht zur Ruhe, wenn sich ihre Gewichte um die Nabe aufheben.",
-          alt: "Ferris Wheel: zwei Buddies auf einem Rad, das aus dem Gleichgewicht geschwungen ist.",
+        bassquake: {
+          body: "Ein Turm aus Lautsprechern, deren Membranen mit dem Bass ausschlagen.",
+          alt: "Bassquake: eine Lautsprechersäule mit Stufen aus Verstärkerkoffern, grün leuchtend.",
         },
-        spring: {
-          title: "Federn",
-          body: "Eine Stange an zwei unterschiedlich starken Federn. Belade sie, bis sich beide genau gleich weit dehnen.",
-          alt: "Springy: Buddies auf einer Stange, die an zwei Spiralfedern hängt.",
+        breakneck: {
+          body: "Drum & Bass in einem elektrischen Sturm. Auf den Drops schlagen Blitze ein.",
+          alt: "Breakneck: ein Teslaturm, in den ein Blitz einschlägt.",
         },
-        raft: {
-          title: "Flöße",
-          body: "Kisten auf einem Floß, das wirklich schwimmt. Belade es so, dass es waagerecht auf dem Wasser liegt.",
-          alt: "Lazy Raft: Kisten aus Stein und Holz auf einem Floß auf ruhigem Wasser.",
+        crescendo: {
+          body: "Spiel Klavier auf einer Reise vom Himmel in die Hölle, in dreizehn Kapiteln.",
+          alt: "Crescendo: eine Säule aus goldenem Licht, die durch die Wolken aufsteigt.",
         },
-        balloon: {
-          title: "Ballons",
-          body: "Ballons ziehen nach oben statt nach unten. Sie zählen gegen das Gewicht und sind in mehr als einem Rätsel der Trick.",
-          alt: "Up and Away: zwei Ballons und ein Buddy an einer schrägen Stange.",
+        odyssey: {
+          body: "Sei der Kriegstrommler in einem Abenteuer aus dreizehn Kapiteln.",
+          alt: "Odyssey: ein Turm aus Kriegstrommeln über einem Schlachtfeld voller Banner.",
+        },
+        ironheart: {
+          body: "Ein Uhrwerk-Reaktor, dessen Zahnräder im Takt ticken und dessen Kolben im Takt stampfen.",
+          alt: "Ironheart: ein Fabrikturm aus Zahnrädern und Stahlträgern über glühendem Feuer.",
+        },
+        jackpot: {
+          body: "Ein Casino-Turm aus Pokerchips, Slot-Walzen und einem kreisenden Roulettekessel.",
+          alt: "Jackpot: ein Turm aus Pokerchips und Spielautomaten im Neon-Vegas.",
+        },
+        jadeSerpent: {
+          body: "Tribal-Jungle-Drum & Bass in einem Tempel, um den sich eine Steinschlange windet.",
+          alt: "Jade Serpent: ein bemooster Tempelturm, umschlungen von einer Steinschlange neben einem Wasserfall.",
+        },
+        leviathan: {
+          body: "Steig aus dem Tiefseegraben zur Oberfläche auf, während auf den Drops Seeungeheuer heranstürmen.",
+          alt: "Leviathan: ein Turm aus Wirbelknochen in der Tiefsee, biolumineszent leuchtend.",
+        },
+        kaleidofunk: {
+          body: "70er-Funk, bei dem alles am Turm auf jedem Drop einen neuen Move tanzt.",
+          alt: "Kaleidofunk: ein Funk-Turm mit Spiegelkugeln und Lautsprechern unter einer riesigen Discokugel.",
+        },
+        sunsetDrive: {
+          body: "Rase einen Synthwave-Highway entlang und spring im Takt über Stacheln und Lücken.",
+          alt: "Sunset Drive: eine Neonstrecke, die auf eine Synthwave-Sonne zuläuft.",
+        },
+        gravityRiot: {
+          body: "Ein von Hand gebautes Level, in dem du im Takt springst, fliegst und die Schwerkraft umkehrst.",
+          alt: "Gravity Riot: eine leuchtende Wellenspur schlängelt sich zwischen pinken Stacheln über einer Neonstadt.",
         },
       },
+      more: "Es gibt noch mehr Level als diese, und neue werden heruntergeladen, sobald sie erscheinen, ganz ohne App-Update.",
     },
-    hints: {
-      kicker: "Festgefahren?",
-      title: rich("Ein Tipp, ", { hl: "niemals eine Mauer." }),
-      body: "Ein Tipp zeigt einen leuchtenden Geist genau dort, wo der nächste Buddy hingehört. Ein aufgedeckter Schritt bleibt aufgedeckt, beim nächsten Versuch und auf deinem anderen Handy.",
-      points: [
-        "Zehn Tipps zum Start, und alle vier Stunden kommt einer zurück.",
-        "Schau dir ein kurzes Video an, um zwei weitere zu bekommen, wann immer du willst.",
-        "Oder kauf ein Paket. Jedes Rätsel ist auch ohne lösbar.",
+    mastery: {
+      kicker: "Meisterschaft",
+      title: rich("Leicht zu spielen. ", { hl: "Schwer zu meistern." }),
+      body: "Ein Lauf endet nie mit einem FAILED-Bildschirm, nur mit einer Punktzahl, die es zu schlagen gilt. Und für alle, die im Takt leben, gibt es jede Menge zu jagen.",
+      items: [
+        {
+          badge: "S++",
+          title: "Noten und Flow",
+          body: "Jeder Lauf wird nach deiner Genauigkeit von D bis S++ bewertet. Reihe Flawless-Treffer in einer ununterbrochenen Combo aneinander, um in einen Flow-Zustand zu kommen, von 1 bis 6.",
+        },
+        {
+          badge: "#1",
+          title: "Ranglisten",
+          body: "Eine Wochen- und eine Allzeit-Rangliste für jedes Level, dazu eine Gesamtliste für alle zusammen. Such dir deinen eigenen Spitznamen aus und sieh, wo du stehst.",
+        },
+        {
+          badge: "119",
+          title: "Erfolge",
+          body: "Abzeichen in fünf Seltenheitsstufen, Titel zum Tragen in den Ranglisten, wöchentliche Quests und eine Liga, die in Juwelen auszahlt. Manche davon werden nur eine Handvoll Spielender je besitzen.",
+        },
+        {
+          badge: "26",
+          title: "Würfel-Skins",
+          body: "Verwandle deinen Würfel in einen Spielwürfel, eine Galaxie, einen Sturm in einer Kiste, einen Zauberwürfel, der sich wirklich dreht, und mehr. Jeder Skin funktioniert in jedem Level.",
+        },
       ],
-      hintAlt: "Eine Lupe mit Play-Taste: Video ansehen für Tipps.",
-      noAdsAlt: "Ein weiches Kissen mit durchgestrichenem AD-Schild: das No Ads-Abo.",
-      noAds: "No Ads, monatlich",
-      noAdsBody: "Schaltet die Werbung zwischen den Rätseln ab. Jederzeit über dein Store-Konto kündbar.",
     },
     promises: {
       kicker: "Fair Play",
-      title: rich("Ruhig, ", { hl: "mit Absicht." }),
+      title: rich("Gebaut auf ", { hl: "dem Beat." }),
       list: {
-        timers: {
-          title: "Kein Timer, kein Game Over",
-          body: "Nichts zählt herunter und nichts kann verloren gehen. Was herunterfällt, gleitet zurück in die Ablage, du kannst sofort weitermachen.",
+        lives: {
+          title: "Keine Leben, kein Warten",
+          body: "Nichts muss sich aufladen, und zwischen den Läufen gibt es keine Timer. Ein beendeter Lauf zeigt deine Punktzahl, und der nächste beginnt mit einem Tipp.",
         },
-        real: {
-          title: "Echte Mathematik, echte Physik",
-          body: "Jedes Rätsel wird mit der echten Regel gelöst, dem Hebelgesetz, dem Hookeschen Gesetz oder dem Auftrieb, nicht durch Raten, was sich das Design gedacht hat.",
+        sync: {
+          title: "Synchron, aufs Sample genau",
+          body: "Das Spiel läuft auf der Audio-Uhr und bewertet jeden Tipp in dem Moment, in dem dein Finger den Bildschirm berührt hat, nicht dann, wenn zufällig das nächste Bild gezeichnet wird.",
         },
         ads: {
           title: "Werbung, die nicht im Weg steht",
-          body: "Keine in deinen ersten acht Rätseln, nie mitten in einem und keine Banner. Danach kann zwischen den Rätseln eine kurze Werbung laufen, und ein No Ads-Abo schaltet sie ab.",
+          body: "Keine in deinen ersten Läufen, nie während eines Laufs und keine Banner. Danach kann ab und zu eine kurze Werbung laufen, wenn du den Ergebnisbildschirm verlässt, und ein No Ads-Abo schaltet sie ab.",
         },
-        offline: {
-          title: "Spielt ohne Empfang",
-          body: "Jedes Rätsel läuft auf deinem Handy. Werbung, der Shop und das Speichern in der Cloud brauchen eine Verbindung, die Rätsel nicht.",
+        fair: {
+          title: "Ranglisten, denen du trauen kannst",
+          body: "Unser Server spielt jeden Lauf Tipp für Tipp nach, bevor er gewertet wird. Die Punktzahl in der Rangliste ist also die, die wirklich gespielt wurde.",
         },
         save: {
           title: "Dein Fortschritt, sicher aufgehoben",
-          body: "Dein Fortschritt wird ab dem ersten Rätsel unter einem anonymen Konto gesichert. Melde dich mit Google oder Apple an, um ihn auf ein anderes Handy mitzunehmen.",
+          body: "Dein Fortschritt wird ab dem ersten Lauf unter einem anonymen Konto gesichert. Melde dich mit Google oder Apple an, um ihn auf ein anderes Handy mitzunehmen.",
         },
-        sound: {
-          title: "Sanft für die Ohren",
-          body: "Leise Klänge in derselben Tonart und ruhige Musik, gemacht fürs Sofa am Ende eines langen Tages.",
+        downloads: {
+          title: "Neue Level, kein Update",
+          body: "Neue Level werden beim ersten Spielen heruntergeladen und bleiben dann auf deinem Handy. Du kannst sie in den Einstellungen löschen, wann immer du den Platz brauchst.",
         },
       },
     },
@@ -444,27 +485,27 @@ const de: Dictionary = {
       items: [
         {
           q: "Kostet es etwas?",
-          a: `Nein. ${balanceBuddies.name} ist kostenlos, und jedes Rätsel lässt sich lösen, ohne etwas auszugeben. Du kannst zusätzliche Tipps kaufen oder ein Abo, das die Werbung abschaltet.`,
+          a: `Nein. ${beatBash.name} ist kostenlos, und jedes Level lässt sich spielen, ohne etwas auszugeben. Du kannst Juwelen für Würfel-Skins kaufen, ein Starter Bundle oder ein Abo, das die Werbung abschaltet.`,
         },
         {
           q: "Gibt es Werbung?",
-          a: "Ja, aber dezent. In deinen ersten acht Rätseln gibt es keine und nie während eines Rätsels. Danach kann nach jedem zweiten gelösten Rätsel eine kurze Werbung laufen. Videos für zusätzliche Tipps sind immer deine Entscheidung, und das No Ads-Abo oder die 30 werbefreien Tage des Starter Bundle schalten den Rest ab.",
+          a: "Ja, aber dezent. Keine in deinen ersten Läufen, nie während eines Laufs und keine Banner. Danach kann ab und zu eine kurze Werbung laufen, wenn du den Ergebnisbildschirm verlässt. Das No Ads-Abo oder die 30 werbefreien Tage des Starter Bundle schalten sie ab.",
         },
         {
-          q: "Was, wenn ich nicht weiterkomme?",
-          a: "Nimm einen Tipp. Er zeigt einen leuchtenden Geist dort, wo der nächste Buddy hingehört. Du startest mit zehn, alle vier Stunden kommt einer zurück, und ein kurzes Video bringt dir zwei weitere.",
+          q: "Sollte ich Kopfhörer tragen?",
+          a: "Es hilft. Jede Landung spielt eine Note im Takt des Songs, und das Spiel gleicht die Audioverzögerung deines Handys aus, aber Bluetooth-Kopfhörer bringen eine eigene Verzögerung mit, die kein Spiel sehen kann. Kabelkopfhörer oder der Lautsprecher des Handys sind am genauesten.",
         },
         {
           q: "Brauche ich ein Konto oder eine Verbindung?",
-          a: "Weder noch. Jedes Rätsel läuft ohne Empfang auf deinem Handy. Ein anonymes Konto sichert deinen Fortschritt; melde dich nur mit Google oder Apple an, wenn du auf einem anderen Gerät weiterspielen willst.",
+          a: "Kein Konto: Ein anonymes sichert deinen Fortschritt, und du kannst dich mit Google oder Apple anmelden, um auf einem anderen Gerät zu spielen. Die Level, die mit der App kommen, laufen offline; ein neues Level braucht einmal eine Verbindung zum Herunterladen. Die Ranglisten brauchen ebenfalls eine.",
         },
         {
           q: "Läuft es auf meinem Handy?",
-          a: "Es braucht Android 8.0 oder iOS 15 und sonst nicht viel.",
+          a: "Es braucht Android 8.0 oder iOS 15.",
         },
         {
           q: "Ist es für Kinder geeignet?",
-          a: "Es ist für alle gemacht. Es gibt keinen Chat, keine Nachrichten und nichts über dich, das andere Spielende sehen können.",
+          a: "Es ist für ein allgemeines Publikum gemacht. Es gibt keinen Chat und keine Nachrichten. Andere Spielende sehen nur deinen Spitznamen, deine Punktzahlen und das Abzeichen und den Titel, die du in den Ranglisten trägst.",
         },
       ],
     },

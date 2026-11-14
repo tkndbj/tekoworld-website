@@ -4,18 +4,18 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.tr.mail;
 const label = gameTextFor("tr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of support/en.tsx. Button names are the game's own Turkish labels. */
 const doc: LegalDoc = {
   title: "Destek",
-  description: `${game} ve ${bb} için yardım: kaybolan ilerleme, satın almalar, ipuçları, reklamlar ve hesaplar.`,
-  intro: `${game}'da ya da ${bb}'de bir şey çalışmıyor mu? Bize yaz. Yazdığını gerçek bir insan okur.`,
+  description: `${game} ve ${bb} için yardım: kaybolan ilerleme, satın almalar, zamanlama, reklamlar ve hesaplar.`,
+  intro: `${game}'da ya da ${bb}'te bir şey çalışmıyor mu? Bize yaz. Yazdığını gerçek bir insan okur.`,
   Body: () => (
     <>
       <p className="not-prose mb-10">
@@ -152,12 +152,12 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: sık sorulan sorular</h2>
+      <h2 id="beat-bash">{bb}: sık sorulan sorular</h2>
 
       <div className="not-prose">
         <Question q="Yeniden yükledikten sonra ilerlemem kayboldu.">
           <p>
-            İlerlemen ilk bulmacadan itibaren o cihazdaki anonim bir hesapla buluta yedeklenir.
+            İlerlemen ilk koşundan itibaren o cihazdaki anonim bir hesapla buluta yedeklenir.
             Yeniden yükleme yeni bir hesap başlatır. İlerlemeni kurulumlar ya da telefonlar
             arasında taşımak için <strong>Settings</strong>&rsquo;i aç ve Google ya da Apple ile giriş
             yap. Yeni kurulumda aynı sağlayıcıyla giriş yaptığında ilerlemen geri gelir.
@@ -173,24 +173,63 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="İpuçları nasıl çalışır?">
+        <Question q="Dokunuşlarım geç kalıyor ya da notalar senkronsuz duyuluyor.">
           <p>
-            Onla başlarsın. Ondan azken her dört saatte bir tanesi kendiliğinden geri gelir.
-            İpucu, sıradaki dostun gideceği yerde parlayan bir hayalet gösterir; parasını
-            ödediğin bir adım, yeniden denediğinde ve diğer cihazlarında ücretsiz olarak açık
-            kalır.
+            Bluetooth kulaklık ve hoparlörler, oyunun göremeyeceği, çoğu zaman saniyenin beşte
+            biri kadar bir gecikme ekler. Telefonun hoparlörünü ya da kablolu kulaklık dene.
+            Pil tasarrufu modları da telefonun takılmasına yol açabilir; bir koşu için
+            kapatmak işe yarar.
           </p>
           <p>
-            İki tane daha için kısa bir video izleyebilir ya da mağazadan paket alabilirsin. Her
-            bulmaca ipucusuz da çözülebilir.
+            Hoparlörde hâlâ kayık geliyorsa telefon modelini bize yaz: zamanlamayı ayarlamak
+            için bunu kullanırız.
           </p>
         </Question>
 
-        <Question q="Neden bulmacalar arasında reklam görüyorum?">
+        <Question q="Bir bölüm inmiyor.">
           <p>
-            İlk sekiz bulmacanda hiç yok ve hiçbir bulmacanın ortasında yok. Sonrasında çözdüğün
-            her iki bulmacadan sonra kısa bir reklam çıkabilir; oyunun ücretsiz kalmasını
-            sağlayan bu. Mağazadaki <strong>No Ads</strong> aboneliği ya da Starter Bundle&rsquo;ın 30
+            Çoğu bölüm onu ilk oynadığında indirilir, bu yüzden bir kez bağlantı ister. Tuşta{" "}
+            <strong>Try again</strong> yazıyorsa indirme yarıda kesilmiştir: bağlantını kontrol
+            et ve tuşa dokun. Telefonunda yer azsa biraz yer aç; <strong>Settings</strong> ›{" "}
+            <strong>Downloaded levels</strong> yanındaki <strong>Clear</strong>, daha önce
+            indirdiğin bölümleri kaldırır (yeniden oynadığında geri gelirler).
+          </p>
+        </Question>
+
+        <Question q="Puanım neden sıralamada yok?">
+          <p>
+            Her koşu, sıralamaya alınmadan önce sunucumuz tarafından dokunuşlarından yeniden
+            oynatılır ve bunun için bağlantı gerekir. Çevrimdışı oynanan bir koşu telefonunda
+            bekler ve yeniden çevrimiçi olduğunda, 14 güne kadar, gönderilir. Bir sıralama
+            yalnızca o haftaki ya da tüm zamanlardaki en iyi koşunu gösterir; en iyinin altında
+            kalan bir koşu onu değiştirmez.
+          </p>
+        </Question>
+
+        <Question q="Takma adımı nasıl değiştiririm?">
+          <p>
+            Ana menüdeki profil tuşuna dokun, yeni bir ad yaz ve <strong>Save</strong>&rsquo;e
+            dokun. Adlar 3 ila 16 harf, rakam, <code>_</code> ya da <code>-</code> olur,
+            benzersiz olmalıdır ve günde bir kez değiştirilebilir. Saldırgan ya da başkasını
+            taklit eden bir ad reddedilir.
+          </p>
+        </Question>
+
+        <Question q="Mücevherler ve kaplamalar nasıl çalışır?">
+          <p>
+            Mücevherler mağazadaki mücevher paketlerinden ve Starter Bundle&rsquo;dan, ayrıca
+            başarımlardan, haftalık görevlerden ve ligden gelir. Onları{" "}
+            <strong>Skins</strong> bölümünde küp kaplamalarına harca; sahip olduğun bir kaplama
+            giriş yaptığın her cihazda senindir ve her bölümde çalışır. Kaplamalar yalnızca
+            küpünün görünüşünü değiştirir, puanını asla.
+          </p>
+        </Question>
+
+        <Question q="Neden reklam görüyorum?">
+          <p>
+            İlk koşularında hiç yok ve hiçbir koşunun ortasında yok. Sonrasında sonuç ekranından
+            çıkarken arada bir kısa bir reklam çıkabilir; oyunun ücretsiz kalmasını sağlayan
+            bu. Mağazadaki <strong>No Ads</strong> aboneliği ya da Starter Bundle&rsquo;ın 30
             reklamsız günü bunları kapatır.
           </p>
         </Question>
@@ -212,6 +251,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="Hatırlatıcıları nasıl açar ya da kapatırım?">
+          <p>
+            <strong>Settings</strong> içindeki zil tuşuna dokun. Hatırlatıcıları telefonunun
+            kendisi planlar; başta günde en fazla birkaç tane, sonrasında daha az. Telefonunun
+            kendi bildirim ayarları da onları kapatabilir.
+          </p>
+        </Question>
+
         <Question q="Reklam tercihimi nasıl değiştiririm?">
           <p>
             <strong>Settings</strong> › <strong>Ad privacy choices</strong>. Bu düğme AB ve
@@ -223,7 +270,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> › <strong>Delete account</strong> (giriş yaptıktan sonra
             görünür). Ayrıntılar için{" "}
-            <Link href={localePath("tr", "/delete-account#balance-buddies")}>
+            <Link href={localePath("tr", "/delete-account#beat-bash")}>
               hesabını ve verilerini silme
             </Link>{" "}
             sayfasına bak.
@@ -232,8 +279,10 @@ const doc: LegalDoc = {
 
         <Question q="Oyun çevrimdışı çalışıyor mu?">
           <p>
-            Evet. Her bulmaca bağlantı olmadan telefonunda çalışır ve ilerlemen yeniden
-            çevrimiçi olduğunda yüklenir. Reklamlar, mağaza ve giriş yapmak bağlantı ister.
+            Evet, bir bölüm telefonuna indikten sonra. Uygulamayla gelen bölümler ve daha önce
+            indirdiğin her bölüm bağlantı olmadan oynanır. İlerlemen ve koşuların yeniden
+            çevrimiçi olduğunda gönderilir. Yeni bölümler, sıralamalar, mağaza, reklamlar ve
+            giriş yapmak bağlantı ister.
           </p>
         </Question>
       </div>
@@ -244,8 +293,8 @@ const doc: LegalDoc = {
 
       <h2>Bir güvenlik sorununu bildirmek</h2>
       <p>
-        Ekonomiyi bozmanın, başka bir oyuncunun kaydını okumanın ya da erişmemen gereken bir
-        şeye ulaşmanın bir yolunu bulduysan, lütfen bunu başka birine anlatmadan önce{" "}
+        İki oyundan birinin ekonomisini bozmanın, başka bir oyuncunun kaydını okumanın,
+        oynanmamış bir puanı sıralamaya sokmanın ya da erişmemen gereken bir şeye ulaşmanın bir yolunu bulduysan, lütfen bunu başka birine anlatmadan önce{" "}
         <a href={mailto(mail.security)}>{site.email}</a> adresinden bize bildir. İyi niyetle
         bildirdiğin bir şey yüzünden sana karşı hiçbir işlem yapmayız.
       </p>

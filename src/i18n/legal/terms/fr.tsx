@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.fr.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of terms/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -20,8 +20,9 @@ const doc: LegalDoc = {
         <p className="mb-2">
           Joue, ne triche pas, et ne te fais pas passer pour quelqu&rsquo;un d&rsquo;autre au
           classement. Tout ce que tu achètes est une licence d&rsquo;utilisation dans le jeu.
-          Les pièces et les gemmes ne sont pas de l&rsquo;argent et ne peuvent pas être
-          converties en argent.
+          Les pièces, les gemmes et les skins ne sont pas de l&rsquo;argent et ne peuvent pas
+          être convertis en argent. Un abonnement se renouvelle jusqu&rsquo;à ce que tu le
+          résilies dans ton store.
         </p>
         <p>
           Les remboursements sont gérés par Apple et Google, pas par nous. Si quelque chose ne
@@ -101,8 +102,14 @@ const doc: LegalDoc = {
         compte ; la progression de ton appareil n&rsquo;est remplacée qu&rsquo;après ta
         confirmation. Les achats faits sur l&rsquo;appareil sont conservés dans tous les cas.
       </p>
+      <p>
+        Dans {bb}, le jeu compte aussi sur le fait que tes parties sont bien les tiennes : une
+        partie est envoyée à notre serveur avec l&rsquo;instant de chacune de ses tapes, et
+        seule une partie que notre serveur peut rejouer telle qu&rsquo;elle a été jouée est
+        classée ou comptée pour un succès.
+      </p>
 
-      <h2 id="virtual-items">4. Pièces, gemmes, cœurs et objets</h2>
+      <h2 id="virtual-items">4. Pièces, gemmes, skins et objets</h2>
       <p>
         Tout ce que tu récupères ou achètes dans le jeu, y compris les pièces, gemmes, cœurs,
         indices, tourelles et leurs améliorations, le sac, les compagnons, les éléments du
@@ -124,15 +131,17 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Les récompenses des publicités, des coffres quotidiens, de la roue et des séries sont
-        accordées par nos serveurs. Lorsqu&rsquo;une récompense ne peut pas être vérifiée, par
-        exemple parce qu&rsquo;une sauvegarde a été modifiée, elle peut être refusée ou
-        annulée.
+        accordées par nos serveurs. Dans {bb}, les gemmes gagnées grâce aux succès, aux quêtes
+        et à la ligue sont elles aussi accordées par nos serveurs. Lorsqu&rsquo;une récompense
+        ne peut pas être vérifiée, par exemple parce qu&rsquo;une sauvegarde a été modifiée ou
+        qu&rsquo;une partie n&rsquo;a pas pu être rejouée, elle peut être refusée ou annulée.
       </p>
 
       <p>
-        Il en va de même pour les indices et le temps sans publicité de {bb} : ce sont une
-        licence limitée d&rsquo;utilisation dans {bb}, sans valeur hors du jeu, et ils ne se
-        transfèrent pas d&rsquo;un de nos jeux à l&rsquo;autre.
+        Il en va de même pour les gemmes, les skins de cube, les badges, les titres et le temps
+        sans publicité de {bb} : ce sont une licence limitée d&rsquo;utilisation dans {bb},
+        sans valeur hors du jeu, et ils ne se transfèrent pas d&rsquo;un de nos jeux à
+        l&rsquo;autre.
       </p>
 
       <h2 id="purchases">5. Achats et remboursements</h2>
@@ -163,8 +172,7 @@ const doc: LegalDoc = {
       <h3>Abonnements</h3>
       <p>
         L&rsquo;abonnement <strong>No Ads</strong> de {bb} coupe les publicités affichées entre
-        les énigmes tant qu&rsquo;il est actif. Les vidéos que tu choisis de regarder pour des
-        indices restent disponibles. Il se renouvelle automatiquement chaque mois au prix
+        les parties tant qu&rsquo;il est actif. Il se renouvelle automatiquement chaque mois au prix
         affiché dans le store, et ton store te débite à chaque renouvellement jusqu&rsquo;à ce
         que tu résilies. Tu peux résilier à tout moment dans les réglages d&rsquo;abonnement de
         l&rsquo;App Store ou de Google Play ; il reste alors actif jusqu&rsquo;à la fin de la
@@ -177,14 +185,19 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Les noms, le classement et les visites</h2>
       <p>
-        Cette section concerne {game}. {bb} n&rsquo;a ni noms de joueurs, ni classements, ni
-        visites.
+        Dans {game}, si tu choisis un nom de gardien et laisses le classement activé, ce nom,
+        ton avatar, ton niveau, le score de ton royaume et ta ligue sont visibles par les autres
+        joueurs, et d&rsquo;autres joueurs peuvent visiter ton royaume pour le voir. Choisis en
+        conséquence.
       </p>
       <p>
-        Si tu choisis un nom de gardien et laisses le classement activé, ce nom, ton avatar, ton
-        niveau, le score de ton royaume et ta ligue sont visibles par les autres joueurs, et
-        d&rsquo;autres joueurs peuvent visiter ton royaume pour le voir. Choisis en
-        conséquence.
+        Dans {bb}, ton pseudo (ou un nom généré), tes scores et tes places dans les classements,
+        ainsi que ton profil public (les badges et titres que tu as gagnés et que tu affiches,
+        et tes statistiques de jeu) sont visibles par les autres joueurs. Seules les parties
+        rejouées par notre serveur sont classées ; nous pouvons retirer des classements une
+        partie, ou les parties d&rsquo;un compte, dont nous avons de bonnes raisons de penser
+        qu&rsquo;elles n&rsquo;ont pas été jouées par une personne, et la ligue et ses
+        récompenses suivent les classements. Un pseudo peut être changé une fois par jour.
       </p>
       <p>Nous pouvons refuser, modifier ou retirer un nom qui :</p>
       <ul>
@@ -194,15 +207,19 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Un nom refusé ne t&rsquo;est pas retiré : tu le gardes dans ton propre jeu et tu
-        apparais au classement sous un nom généré. Les autres joueurs peuvent signaler un nom
-        qu&rsquo;ils estiment contraire à ces règles, et nous examinons chaque signalement. Tu
-        peux quitter entièrement le classement depuis l&rsquo;onglet Profil.
+        apparais au classement sous un nom généré. Dans {game}, les autres joueurs peuvent
+        signaler un nom qu&rsquo;ils estiment contraire à ces règles, nous examinons chaque
+        signalement, et tu peux quitter entièrement le classement depuis l&rsquo;onglet Profil.
+        Dans {bb}, un nom contraire à ces règles est refusé au moment où tu le choisis, et tu
+        peux nous demander de te retirer des classements.
       </p>
 
       <h2 id="availability">7. Le jeu peut changer</h2>
       <p>
-        Nous ajoutons des chapitres, réajustons la difficulté et les récompenses, corrigeons des
-        défauts et retirons parfois ce qui ne fonctionne pas. Nous pouvons suspendre le service
+        Nous ajoutons des chapitres et des niveaux, réajustons la difficulté, le tempo et les
+        récompenses, corrigeons des défauts et retirons parfois ce qui ne fonctionne pas.
+        Certains niveaux et skins de {bb} se téléchargent la première fois que tu en as besoin,
+        et ce téléchargement demande une connexion. Nous pouvons suspendre le service
         pour maintenance, et nous pourrions un jour arrêter le jeu ; dans ce cas, nous
         préviendrons dans un délai raisonnable via le jeu ou ce site lorsque c&rsquo;est
         possible.

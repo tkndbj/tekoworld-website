@@ -1,16 +1,16 @@
 import { localePath } from "@/i18n/locales";
 import {
   Sources,
-  buddiesSections,
+  beatSections,
   sections,
-  type BuddiesUsed,
+  type BeatUsed,
   type Used,
 } from "@/i18n/legal/credits/sources";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, site } from "@/lib/site";
+import { beatBash, gemfire, site } from "@/lib/site";
 
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 const used: Used = {
   craftpix:
@@ -27,12 +27,15 @@ const used: Used = {
     "Todas las palabras del juego están escritas con ella. Publicada bajo la SIL Open Font License; la copia que incluimos añade letras acentuadas para nombres turcos, polacos, checos y húngaros, y lleva otro nombre por ello.",
 };
 
-const buddiesUsed: BuddiesUsed = {
-  craftpix: "Los propios amiguitos, del kit de juego Onet, y los botones, paneles e iconos que los rodean.",
-  envato:
-    "Las piedras, tablones, bloques de metal, bolas y hielo de un set de bloques para juegos de física: todo lo que no es un amiguito y aun así tiene que equilibrarse.",
-  gameburp: "El clic de los botones, el estallido de los globos y el tañido del muelle.",
-  lilita: "Todas las palabras del juego. Publicada bajo la SIL Open Font License.",
+const beatUsed: BeatUsed = {
+  gabriel:
+    "Los destellos y chispas cuando tu cubo aterriza, y el ruido del que se dibujan el fuego y la luz de los pilares.",
+  layerlab: "Las ilustraciones de gemas de la tienda y de la pantalla de aspectos.",
+  lilita: "Las letras grandes de los menús. Publicada bajo la SIL Open Font License.",
+  unbounded:
+    "Las puntuaciones, las valoraciones de cada toque y el resto del texto de los menús. Publicadas bajo la SIL Open Font License.",
+  levelFonts:
+    "La tipografía del título de cada nivel: Audiowide, Cinzel, Almendra, Saira Stencil One, Orbitron, Bungee, Rubik Dirt, Iceberg, Creepster, Pirata One, Black Ops One y Shrikhand. Todas publicadas bajo la SIL Open Font License.",
 };
 
 /** Translation of credits/en.tsx. */
@@ -68,31 +71,31 @@ const doc: LegalDoc = {
         <a href={localePath("es", "/privacy")}>política de privacidad</a>.
       </p>
 
-      <h2 id="balance-buddies">{bb}</h2>
+      <h2 id="beat-bash">{bb}</h2>
 
       <h3>Arte</h3>
-      <Sources ids={buddiesSections.art} used={buddiesUsed} />
+      <Sources ids={beatSections.art} used={beatUsed} />
       <p>
-        Los cielos, las colinas, el agua, los mecanismos y la ilustración principal se hicieron
-        para el juego.
+        Las torres, el cubo, los cielos, las criaturas, los aspectos y la ilustración principal
+        se hicieron para el juego.
       </p>
 
       <h3>Sonido y música</h3>
-      <Sources ids={buddiesSections.sound} used={buddiesUsed} />
       <p>
-        El resto de los sonidos, las campanillas suaves afinadas en una misma tonalidad y la
-        música se crearon o grabaron para el juego.
+        Todas las canciones, todos los instrumentos de los aterrizajes y todos los efectos de
+        sonido de {bb} se crearon para el juego.
       </p>
 
       <h3>Tipografía</h3>
-      <Sources ids={buddiesSections.type} used={buddiesUsed} />
+      <Sources ids={beatSections.type} used={beatUsed} />
 
       <h3>Software</h3>
       <p>
-        Hecho con <strong>Unity</strong>, sobre <strong>Google Firebase</strong>. Los anuncios
-        los sirve <strong>Google AdMob</strong>, y el consentimiento se recoge con la Plataforma
-        de Mensajes para Usuarios de Google. Consulta la{" "}
-        <a href={localePath("es", "/privacy#balance-buddies")}>política de privacidad</a>.
+        Hecho con <strong>Unity</strong>, sobre <strong>Google Firebase</strong>, con{" "}
+        <strong>Upstash</strong> para las clasificaciones y <strong>Cloudflare</strong> para
+        las descargas. Los anuncios los sirve <strong>Google AdMob</strong>, y el
+        consentimiento se recoge con la Plataforma de Mensajes para Usuarios de Google.
+        Consulta la <a href={localePath("es", "/privacy#beat-bash")}>política de privacidad</a>.
       </p>
 
       <h2>¿Falta alguien?</h2>

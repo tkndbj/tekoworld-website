@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.it.mail;
 const label = gameTextFor("it").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of privacy/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -36,7 +36,8 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           Lo stesso vale per {bb}: nessun nome, nessun indirizzo email, solo un account anonimo
-          per i tuoi salvataggi. {bb} mostra anche pubblicità tra un puzzle e l&rsquo;altro.
+          per i tuoi salvataggi, e un nickname nelle classifiche se ne scegli uno. {bb} mostra
+          anche pubblicità tra una partita e l&rsquo;altra.
         </p>
 
       </Summary>
@@ -54,7 +55,7 @@ const doc: LegalDoc = {
         giochi sono pubblicati da {site.entity}, con il nome {site.company}. Sono app separate,
         con account e salvataggi separati: tra loro non viene condiviso nulla. Ciò che ogni
         gioco raccoglie è nella sua tabella, prima {game} e poi{" "}
-        <a href="#balance-buddies">{bb}</a>; tutto il resto di questa informativa vale per
+        <a href="#beat-bash">{bb}</a>; tutto il resto di questa informativa vale per
         entrambi.
       </p>
 
@@ -210,12 +211,11 @@ const doc: LegalDoc = {
         </table>
       </div>
 
-      <h2 id="balance-buddies">Cosa raccoglie {bb}, e perché</h2>
+      <h2 id="beat-bash">Cosa raccoglie {bb}, e perché</h2>
       <p>
-        {bb} è costruito allo stesso modo, con meno cose dentro: niente classifiche pubbliche,
-        niente nomi dei giocatori, niente visite e niente messaggi. I suoi dati sono in un
-        progetto Firebase a parte, separato da quello di {game}, anch&rsquo;esso
-        nell&rsquo;Unione europea. Se qualcosa non è in questa tabella, {bb} non lo raccoglie.
+        {bb} è costruito allo stesso modo. I suoi dati sono in un progetto Firebase a parte,
+        separato da quello di {game}, e conservati nell&rsquo;Unione europea. Se qualcosa non
+        è in questa tabella, {bb} non lo raccoglie.
       </p>
 
       <div className="table-wrap">
@@ -234,23 +234,81 @@ const doc: LegalDoc = {
                 Authentication
               </td>
               <td>
-                Per salvare i tuoi progressi dal primo puzzle e ripristinarli su un nuovo
+                Per salvare i tuoi progressi dalla prima partita e ripristinarli su un nuovo
                 dispositivo. È una stringa casuale, collegata a te solo se colleghi un accesso.
               </td>
               <td>La prima volta che il gioco è online</td>
             </tr>
             <tr>
               <td>
-                <strong>I tuoi progressi</strong>: i puzzle risolti, le mosse e le stelle
-                migliori, il saldo dei suggerimenti e i passaggi svelati, il tempo senza
-                pubblicità, da dove riprendere, le impostazioni e un identificativo casuale per
-                ogni dispositivo su cui giochi
+                <strong>I tuoi progressi</strong>: il tuo miglior punteggio, voto, precisione,
+                combo e colpi Flawless su ogni livello, le tue gemme (gli acquisti e le
+                ricompense che le hanno aggiunte, e le skin che hai sbloccato con esse), la skin
+                che indossi, il tempo senza pubblicità, da dove riprendere e le impostazioni
               </td>
               <td>
                 Perché il gioco riprenda da dove avevi lasciato, e per unire i progressi di più
                 dispositivi senza perderne nessuno.
               </td>
               <td>Mentre giochi</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Le tue partite</strong>: per ogni partita di almeno 16 tocchi, il
+                livello, il punteggio mostrato dal gioco e i tempi esatti dei tuoi tocchi; per
+                la tua partita migliore in ogni classifica, quei tocchi vengono conservati
+              </td>
+              <td>
+                Il nostro server rigioca ogni partita a partire dai suoi tocchi prima di
+                metterla in classifica o di contarla per un obiettivo, così le classifiche
+                mostrano solo punteggi giocati davvero. Le partite giocate offline aspettano sul
+                tuo telefono finché non è online.
+              </td>
+              <td>Dopo ogni partita, quando sei online</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Un profilo pubblico del giocatore</strong>: il tuo nickname (o un nome
+                generato dal tuo identificativo di account se non ne hai scelto uno), i tuoi
+                punteggi e le tue posizioni in classifica, il distintivo e il titolo che
+                sfoggi, i distintivi e i titoli che hai guadagnato, la tua combo migliore, il
+                numero di colpi Flawless, il tempo più alto raggiunto, il numero di partite, il
+                miglior piazzamento in lega, le settimane in classifica e il tempo di gioco
+                arrotondato all&rsquo;ora
+              </td>
+              <td>
+                Perché gli altri giocatori possano vederti nelle classifiche e aprire il tuo
+                profilo da lì. Sono le uniche informazioni che gli altri giocatori possono
+                vedere. Se preferisci non comparire nelle classifiche, scrivici e ti toglieremo.
+              </td>
+              <td>Quando hai una partita in classifica</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Il nickname che scegli</strong>, conservato come prenotazione perché due
+                giocatori non possano avere lo stesso
+              </td>
+              <td>
+                Per mantenere i nomi unici e filtrare quelli offensivi o che si spacciano per
+                qualcun altro. Il nome lo scegli tu; per favore non usare il tuo vero nome se
+                preferisci che non sia pubblico.
+              </td>
+              <td>Se imposti un nickname</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Il registro dei tuoi obiettivi</strong>: i totali delle tue partite
+                rigiocate (come colpi Flawless, combo migliore e tempo di gioco), i tuoi
+                risultati migliori su ogni livello, le missioni di questa settimana, la tua
+                divisione in lega, i distintivi e i titoli che hai sbloccato e quando, e brevi
+                impronte delle tue ultime partite
+              </td>
+              <td>
+                Perché il nostro server possa assegnare distintivi, titoli, missioni e
+                ricompense della lega, e perché la stessa partita non venga mai contata due
+                volte. È conservato solo sul nostro server.
+              </td>
+              <td>Man mano che le tue partite vengono contate</td>
             </tr>
             <tr>
               <td>
@@ -266,13 +324,14 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Le ricevute d&rsquo;acquisto</strong>: l&rsquo;identificativo della
-                transazione dello store e cosa è stato acquistato (un pacchetto di
-                suggerimenti, lo Starter Bundle o l&rsquo;abbonamento No Ads)
+                <strong>Le ricevute d&rsquo;acquisto</strong>: l&rsquo;identificativo
+                dell&rsquo;ordine dello store e cosa è stato acquistato (un pacchetto di gemme,
+                lo Starter Bundle o l&rsquo;abbonamento No Ads)
               </td>
               <td>
-                Per darti una sola volta ciò che hai pagato, e sapere se un abbonamento è
-                attivo. <strong>Non vediamo mai i dati della tua carta</strong>.
+                Per darti una sola volta ciò che hai pagato, su ogni dispositivo su cui giochi,
+                e sapere se un abbonamento è attivo.{" "}
+                <strong>Non vediamo mai i dati della tua carta</strong>.
               </td>
               <td>Se acquisti qualcosa</td>
             </tr>
@@ -282,23 +341,25 @@ const doc: LegalDoc = {
                 AdMob
               </td>
               <td>
-                Per mostrare la pubblicità tra i puzzle e i video che scegli di guardare per i
-                suggerimenti. Vedi <a href="#advertising">Pubblicità</a> più sotto.
+                Per mostrare la pubblicità tra una partita e l&rsquo;altra. Vedi{" "}
+                <a href="#advertising">Pubblicità</a> più sotto.
               </td>
               <td>Quando viene richiesta una pubblicità</td>
             </tr>
             <tr>
               <td>
-                <strong>Statistiche di gioco</strong>: eventi come un puzzle iniziato, risolto
-                o ricominciato, con mosse, stelle e tempo impiegato, un suggerimento usato,
-                l&rsquo;accesso e l&rsquo;uscita, con un identificativo del dispositivo e il tuo
+                <strong>Statistiche di gioco</strong>: eventi come un livello iniziato e
+                finito (con punteggio, voto, precisione e tempo impiegato), un livello
+                scaricato, una pubblicità mostrata, una skin indossata, un obiettivo sbloccato o
+                un promemoria aperto, con un identificativo del dispositivo e il tuo
                 identificativo di account
               </td>
               <td>
-                Per capire quali puzzle sono troppo difficili e cosa non funziona. Gestite da
-                Google Analytics for Firebase, con le funzioni pubblicitarie disattivate.
+                Per capire quali livelli sono troppo difficili e cosa non funziona. Gestite da
+                Google Analytics for Firebase, con le funzioni pubblicitarie disattivate. Vedi{" "}
+                <a href="#analytics">Statistiche</a> più sotto.
               </td>
-              <td>Mentre giochi</td>
+              <td>Mentre giochi, con il tuo consenso dove è richiesto</td>
             </tr>
             <tr>
               <td>
@@ -309,18 +370,49 @@ const doc: LegalDoc = {
               <td>Per trovare e correggere i crash. Gestiti da Firebase Crashlytics.</td>
               <td>Se il gioco va in crash</td>
             </tr>
+            <tr>
+              <td>
+                <strong>Un controllo di integrità dell&rsquo;app</strong>: un token di Google
+                Play Integrity (Android) o Apple DeviceCheck (iOS) che conferma che una
+                richiesta arriva dall&rsquo;app originale su un dispositivo reale
+              </td>
+              <td>
+                Per tenere script e app modificate fuori dalle classifiche. Gestito da Firebase
+                App Check; non ci dice nulla di te.
+              </td>
+              <td>Quando il gioco comunica con il nostro server</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Un identificativo di installazione Firebase</strong>, usato per
+                scaricare le impostazioni del gioco
+              </td>
+              <td>
+                Per poter regolare cose come la frequenza della pubblicità senza pubblicare una
+                nuova versione dell&rsquo;app. Gestito da Firebase Remote Config.
+              </td>
+              <td>Di tanto in tanto, quando sei online</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        {bb} non usa l&rsquo;attribuzione delle installazioni, non chiede a iOS il permesso
-        di tracciarti e non raccoglie nulla di quanto elencato più sotto in &laquo;cosa non
-        raccogliamo di proposito&raquo;.
+        Alcune cose {bb} le tiene solo sul tuo telefono e non ce le invia mai: come è stata
+        dosata la pubblicità per te, le impostazioni dei promemoria, se il gioco ti ha già
+        chiesto una recensione nello store, e le tue scelte sul consenso (conservate dal modulo
+        di consenso di Google). I promemoria li programma il telefono stesso: non c&rsquo;è
+        nessun server di notifiche push e nessun token di notifica. {bb} non usa
+        l&rsquo;attribuzione delle installazioni, non chiede a iOS il permesso di tracciarti e
+        non raccoglie nulla di quanto elencato più sotto in &laquo;cosa non raccogliamo di
+        proposito&raquo;.
       </p>
 
       <h3>Cosa non raccogliamo, di proposito</h3>
       <ul>
-        <li>Il tuo nome, a meno che tu non lo scriva come nome da custode.</li>
+        <li>
+          Il tuo nome, a meno che tu non lo scriva come nome da custode in {game} o come
+          nickname in {bb}, o che un servizio di accesso ce lo trasmetta.
+        </li>
         <li>Il tuo indirizzo email, a meno che tu non ci scriva o colleghi un account di accesso.</li>
         <li>I tuoi contatti, foto, microfono, fotocamera o posizione precisa.</li>
         <li>I dati della tua carta di pagamento. Non arrivano mai a noi.</li>
@@ -339,9 +431,10 @@ const doc: LegalDoc = {
           nella classifica pubblica. Tutto questo è facoltativo e tutto si può revocare.
         </li>
         <li>
-          <strong>Legittimo interesse</strong>: far funzionare il gioco, diagnosticare i
-          blocchi, esaminare i nomi segnalati, e prevenire frodi e abusi dell&rsquo;economia di
-          gioco.
+          <strong>Legittimo interesse</strong>: far funzionare i giochi, diagnosticare i
+          blocchi, capire quali livelli sono troppo difficili, mostrare le classifiche e i
+          profili dei giocatori di {bb}, esaminare e filtrare i nomi, verificare le partite prima
+          di metterle in classifica, e prevenire frodi e abusi dell&rsquo;economia di gioco.
         </li>
         <li>
           <strong>Obbligo legale</strong>: conservare i registri degli acquisti per fini fiscali
@@ -378,11 +471,13 @@ const doc: LegalDoc = {
 
       <h3>In {bb}</h3>
       <p>
-        Nessuna pubblicità nei tuoi primi otto puzzle, mai a metà di un puzzle e niente
-        banner. Dopo, uscendo dalla schermata di vittoria, può comparire una pubblicità a
-        schermo intero ogni due puzzle risolti. I video che ti danno due suggerimenti sono
-        sempre una tua scelta. L&rsquo;abbonamento No Ads, e i giorni senza pubblicità dello
-        Starter Bundle, disattivano la pubblicità tra i puzzle.
+        Nessuna pubblicità nelle tue prime sei partite, mai durante una partita e niente
+        banner. Dopo, può comparire una pubblicità a schermo intero quando esci dalla schermata
+        dei risultati di una partita durata almeno 40 secondi: mai più di una ogni 90 secondi,
+        di solito una ogni due o tre partite, e meno dopo una serie di partite andate male o
+        dopo che hai comprato qualcosa. L&rsquo;abbonamento No Ads, e i giorni senza
+        pubblicità dello Starter Bundle, la disattivano. La frequenza della pubblicità è
+        regolata a distanza e conservata sul tuo telefono; non ci viene inviata.
       </p>
       <p>
         La pubblicità di {bb} è fornita solo da <strong>Google AdMob</strong>, titolare
@@ -395,7 +490,8 @@ const doc: LegalDoc = {
         Nello SEE e nel Regno Unito anche {bb} ti chiede prima il consenso, con un modulo
         certificato da Google. Puoi cambiare la tua risposta in qualsiasi momento da{" "}
         <strong>Settings</strong> (Impostazioni) › <strong>Ad privacy choices</strong>; il
-        pulsante compare ovunque la legge lo richieda.
+        pulsante compare ovunque la legge lo richieda. In {bb}, lo stesso modulo riguarda anche
+        le statistiche (vedi più sotto).
       </p>
 
       <h3>La tua scelta, e come cambiarla</h3>
@@ -435,11 +531,17 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        In {bb}, Google Analytics for Firebase non usa mai l&rsquo;archiviazione né la
+        In {bb}, eventi come un livello finito vengono registrati allo stesso scopo, ma le
+        statistiche restano spente finché il gioco non conosce la tua scelta:
+        nell&rsquo;UE e nel Regno Unito partono solo se accetti, nel modulo di consenso di
+        Google, che le informazioni vengano archiviate sul tuo dispositivo e usate per
+        misurare i contenuti e a fini statistici; se non accetti, non viene inviato nulla. In{" "}
+        {bb}, Google Analytics for Firebase non usa mai l&rsquo;archiviazione né la
         personalizzazione pubblicitarie: questi segnali sono disattivati nel gioco, e gli
         eventi servono solo a misurare. {bb} usa anche <strong>Firebase Crashlytics</strong>{" "}
-        per ricevere un rapporto quando il gioco va in crash, così possiamo correggerlo.
-        AppsFlyer è usato solo in {game}.
+        per ricevere un rapporto quando il gioco va in crash, così possiamo correggerlo; i
+        rapporti sui crash non vengono usati per nient&rsquo;altro. AppsFlyer è usato solo in{" "}
+        {game}.
       </p>
 
       <h2 id="sharing">Con chi condividiamo i tuoi dati</h2>
@@ -447,8 +549,10 @@ const doc: LegalDoc = {
       <ul>
         <li>
           <strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Functions,
-          Analytics): l&rsquo;account anonimo, i progressi salvati e la classifica. I dati sono
-          conservati nell&rsquo;Unione europea.
+          Analytics, Crashlytics, App Check, Remote Config): gli account anonimi, i progressi
+          salvati, le classifiche di entrambi i giochi, le verifiche delle partite e gli
+          obiettivi di {bb}, e i rapporti sui crash. I salvataggi sono conservati
+          nell&rsquo;Unione europea, in un progetto separato per ciascun gioco.
         </li>
         <li>
           <strong>Apple e Google</strong>: distribuzione dell&rsquo;app, accesso se lo scegli,
@@ -465,7 +569,14 @@ const doc: LegalDoc = {
           <strong>Google AdMob</strong>: la pubblicità in {bb}, come descritto sopra.
         </li>
         <li>
-          <strong>Cloudflare</strong>: distribuisce i livelli che scarichi in {bb}. Come
+          <strong>Upstash</strong>: conserva l&rsquo;indice delle posizioni nelle classifiche di{" "}
+          {bb} (il tuo identificativo di account, i punteggi, il nickname e il distintivo e il
+          titolo che sfoggi) su server a Francoforte, in Germania. Le partite stesse sono
+          conservate in Firebase.
+        </li>
+        <li>
+          <strong>Cloudflare</strong>: distribuisce i livelli e le skin del cubo che scarichi in{" "}
+          {bb}. Come
           ogni server, vede il tuo indirizzo IP per inviarti i file; non riceve il tuo
           account né i tuoi salvataggi.
         </li>
@@ -510,6 +621,12 @@ const doc: LegalDoc = {
           l&rsquo;account segnalato, per poter dimostrare che l&rsquo;esame è avvenuto.
         </li>
         <li>
+          <strong>Classifiche, profilo e obiettivi di {bb}</strong>: la tua partita migliore in
+          ogni classifica, il tuo nickname e il registro dei tuoi obiettivi sono conservati
+          finché esiste il tuo account. Le classifiche settimanali sono conservate per quattro
+          settimane dopo la fine della loro settimana.
+        </li>
+        <li>
           <strong>Rapporti sui crash</strong> ({bb}): 90 giorni.
         </li>
       </ul>
@@ -543,7 +660,8 @@ const doc: LegalDoc = {
       <p>
         In {bb}, la scelta sulla pubblicità (<strong>Ad privacy choices</strong>) e{" "}
         <strong>Delete account</strong> (elimina account) sono entrambi in{" "}
-        <strong>Settings</strong>.
+        <strong>Settings</strong>, e il nickname si cambia dal tasto del profilo nel menu
+        principale.
       </p>
 
       <h2 id="children">Minori</h2>

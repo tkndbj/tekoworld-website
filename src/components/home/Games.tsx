@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import cover from "../../../public/gemfire/cover.webp";
-import banner from "../../../public/balance-buddies/banner.webp";
+import banner from "../../../public/beat-bash/banner.webp";
 import { Tilt } from "@/components/ui/Tilt";
 import { Arrow } from "@/components/home/Hero";
 import { localePath } from "@/i18n/locales";
 import { Rich } from "@/i18n/rich";
 import { getText } from "@/i18n/server";
-import { balanceBuddies, gemfire } from "@/lib/site";
+import { beatBash, gemfire } from "@/lib/site";
 
 /**
  * The catalogue: one key-art card per game, side by side and leaning toward the pointer,
@@ -77,18 +77,18 @@ export async function Games() {
             </Link>
           </Tilt>
 
-          {/* Balance Buddies */}
+          {/* Beat Bash */}
           <Tilt className="reveal" style={{ "--delay": "160ms" } as React.CSSProperties}>
             <Link
-              href={localePath(locale, balanceBuddies.path)}
+              href={localePath(locale, beatBash.path)}
               className="panel panel-glow card group flex h-full flex-col overflow-hidden"
-              style={{ "--glow": "var(--bb-sky)" } as React.CSSProperties}
+              style={{ "--glow": "var(--bb-pink)" } as React.CSSProperties}
             >
               <span className="tilt-light" />
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#4fb4ff]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1b1450]">
                 <Image
                   src={banner}
-                  alt={g.balanceBuddies.alt}
+                  alt={g.beatBash.alt}
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -97,13 +97,13 @@ export async function Games() {
                   className="absolute inset-0"
                   style={{ background: "linear-gradient(180deg, transparent 55%, rgba(6,7,13,0.85) 100%)" }}
                 />
-                <Chips status={g.balanceBuddies.status} genre={t.balanceBuddies.genre} />
+                <Chips status={g.beatBash.status} genre={t.beatBash.genre} />
               </div>
 
               <div className="relative flex flex-1 flex-col gap-5 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
                 <div>
-                  <h3 className="font-buddies text-buddies text-3xl sm:text-4xl">{balanceBuddies.name}</h3>
-                  <p className="mt-2 max-w-md text-ink-2">{t.balanceBuddies.pitch}</p>
+                  <h3 className="font-beat text-beat text-3xl sm:text-4xl">{beatBash.name}</h3>
+                  <p className="mt-2 max-w-md text-ink-2">{t.beatBash.pitch}</p>
                 </div>
                 <span className="btn btn-gem shrink-0">
                   {g.view}

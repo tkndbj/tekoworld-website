@@ -63,7 +63,7 @@ export const site = {
    * Shown on every policy, in every language. Bump when the text changes in a way that affects
    * a reader. ISO so each language can print it its own way (`formatDate`).
    */
-  updated: "2026-10-30",
+  updated: "2026-11-14",
 } as const;
 
 /** A game the studio publishes: its name, its page, and where to get it. */
@@ -78,7 +78,7 @@ export type Game = {
 };
 
 /**
- * The flagship. Each game keeps its own top-level route (/gemfire, /balance-buddies)
+ * The flagship. Each game keeps its own top-level route (/gemfire, /beat-bash)
  * because those addresses are written into the store listings.
  */
 export const gemfire = {
@@ -102,13 +102,16 @@ export const gemfire = {
   },
 } as const satisfies Game;
 
-/** The second game: a chill physics-and-maths balance puzzle. */
-export const balanceBuddies = {
-  name: "Balance Buddies",
-  slug: "balance-buddies",
-  path: "/balance-buddies",
+/**
+ * The second game: a neon rhythm arcade climb. Its package name is still the one it was
+ * first registered under (com.balancebuddies.game): a bundle id can never move.
+ */
+export const beatBash = {
+  name: "Beat Bash",
+  slug: "beat-bash",
+  path: "/beat-bash",
 
-  /** Both listings are still in testing, so the page says "coming soon". */
+  /** Neither listing is public yet, so the page says "coming soon". Fill these in when they are. */
   stores: {
     android: "",
     ios: "",
@@ -116,12 +119,12 @@ export const balanceBuddies = {
 
   ids: {
     android: "com.balancebuddies.game",
-    ios: "",
+    ios: "6828975831",
   },
 } as const satisfies Game;
 
 /** Every game, newest last. The home page, the sitemap and the policies list them in this order. */
-export const games: readonly Game[] = [gemfire, balanceBuddies];
+export const games: readonly Game[] = [gemfire, beatBash];
 
 /**
  * The support address as a mailto link with a subject already filled in. The subject is the

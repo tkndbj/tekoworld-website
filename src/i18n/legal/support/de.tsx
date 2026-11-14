@@ -4,17 +4,17 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.de.mail;
 const label = gameTextFor("de").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of support/en.tsx. Button names are the game's own German labels. */
 const doc: LegalDoc = {
   title: "Hilfe",
-  description: `Hilfe zu ${game} und ${bb}: verlorener Fortschritt, Käufe, Tipps, Werbung und Konten.`,
+  description: `Hilfe zu ${game} und ${bb}: verlorener Fortschritt, Käufe, Timing, Werbung und Konten.`,
   intro: `Funktioniert etwas in ${game} oder ${bb} nicht? Schreib uns. Ein echter Mensch liest es.`,
   Body: () => (
     <>
@@ -160,12 +160,12 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: häufige Fragen</h2>
+      <h2 id="beat-bash">{bb}: häufige Fragen</h2>
 
       <div className="not-prose">
         <Question q="Nach einer Neuinstallation ist mein Fortschritt weg.">
           <p>
-            Dein Fortschritt wird ab dem ersten Rätsel unter einem anonymen Konto auf diesem
+            Dein Fortschritt wird ab deinem ersten Lauf unter einem anonymen Konto auf diesem
             Gerät in der Cloud gesichert. Eine Neuinstallation beginnt ein neues. Um Fortschritt
             zwischen Installationen oder Handys mitzunehmen, öffne <strong>Settings</strong> und
             melde dich mit Google oder Apple an. Meldest du dich bei der neuen Installation mit
@@ -183,24 +183,65 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="Wie funktionieren Tipps?">
+        <Question q="Meine Tipps fühlen sich spät an, oder die Noten klingen nicht synchron.">
           <p>
-            Du startest mit zehn. Unter zehn kommt alle vier Stunden von selbst einer zurück.
-            Ein Tipp zeigt einen leuchtenden Geist dort, wo der nächste Buddy hingehört; ein
-            bezahlter Schritt bleibt beim nächsten Versuch und auf deinen anderen Geräten
-            kostenlos aufgedeckt.
+            Bluetooth-Kopfhörer und -Lautsprecher bringen eine eigene Verzögerung mit, oft eine
+            Fünftelsekunde, die das Spiel nicht sehen kann. Probier den Lautsprecher des Handys
+            oder Kabelkopfhörer. Auch Energiesparmodi können ein Handy ruckeln lassen; sie für
+            einen Lauf abzuschalten, hilft.
           </p>
           <p>
-            Du kannst auch ein kurzes Video für zwei weitere ansehen oder im Shop ein Paket
-            kaufen. Jedes Rätsel ist auch ohne lösbar.
+            Fühlt es sich auch über den Lautsprecher noch falsch an, schreib uns dein
+            Handymodell: Damit stimmen wir das Timing ab.
           </p>
         </Question>
 
-        <Question q="Warum sehe ich Werbung zwischen den Rätseln?">
+        <Question q="Ein Level lässt sich nicht herunterladen.">
           <p>
-            In deinen ersten acht Rätseln gibt es keine und nie mitten in einem Rätsel. Danach
-            kann nach jedem zweiten gelösten Rätsel eine kurze Werbung laufen; so bleibt das
-            Spiel kostenlos. Das <strong>No Ads</strong>-Abo im Shop oder die 30 werbefreien
+            Die meisten Level werden beim ersten Spielen heruntergeladen und brauchen dafür
+            einmal eine Verbindung. Steht auf der Taste <strong>Try again</strong> (Erneut
+            versuchen), wurde der Download unterbrochen: Prüf deine Verbindung und tippe darauf.
+            Ist der Speicher deines Handys fast voll, schaff etwas Platz; <strong>Settings</strong>{" "}
+            › <strong>Clear</strong> neben <strong>Downloaded levels</strong> entfernt Level,
+            die du schon heruntergeladen hast (sie kommen zurück, wenn du sie wieder spielst).
+          </p>
+        </Question>
+
+        <Question q="Warum steht meine Punktzahl nicht in der Rangliste?">
+          <p>
+            Jeder Lauf wird von unserem Server anhand seiner Tipps nachgespielt, bevor er
+            gewertet wird, und dafür braucht es eine Verbindung. Ein offline gespielter Lauf
+            wartet auf deinem Handy und wird bis zu 14 Tage lang gesendet, sobald du wieder
+            online bist. Eine Rangliste zeigt nur deinen besten Lauf der Woche oder aller
+            Zeiten, ein Lauf unter deinem Bestwert ändert sie also nicht.
+          </p>
+        </Question>
+
+        <Question q="Wie ändere ich meinen Spitznamen?">
+          <p>
+            Tippe im Hauptmenü auf die Profiltaste, gib einen neuen Namen ein und tippe auf{" "}
+            <strong>Save</strong> (Speichern). Namen bestehen aus 3 bis 16 Buchstaben, Ziffern,{" "}
+            <code>_</code> oder <code>-</code>, müssen eindeutig sein und lassen sich einmal am
+            Tag ändern. Ein Name, der beleidigend ist oder sich als jemand anderes ausgibt, wird
+            abgelehnt.
+          </p>
+        </Question>
+
+        <Question q="Wie funktionieren Juwelen und Skins?">
+          <p>
+            Juwelen bekommst du aus den Juwelenpaketen und dem Starter Bundle im Shop sowie
+            durch Erfolge, wöchentliche Quests und die Liga. Gib sie unter{" "}
+            <strong>Skins</strong> für Würfel-Skins aus; ein Skin, den du besitzt, gehört dir
+            auf jedem Gerät, auf dem du dich anmeldest, und funktioniert in jedem Level. Skins
+            ändern nur, wie dein Würfel aussieht, nie deine Punktzahl.
+          </p>
+        </Question>
+
+        <Question q="Warum sehe ich Werbung?">
+          <p>
+            In deinen ersten Läufen gibt es keine und nie eine während eines Laufs. Danach kann
+            ab und zu eine kurze Werbung laufen, wenn du den Ergebnisbildschirm verlässt; so
+            bleibt das Spiel kostenlos. Das <strong>No Ads</strong>-Abo im Shop oder die 30 werbefreien
             Tage des Starter Bundle schalten sie ab.
           </p>
         </Question>
@@ -223,6 +264,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="Wie schalte ich Erinnerungen ein oder aus?">
+          <p>
+            Tippe in <strong>Settings</strong> auf die Glockentaste. Erinnerungen plant dein
+            Handy selbst, anfangs höchstens ein paar am Tag und danach weniger; auch die
+            Benachrichtigungseinstellungen deines Handys können sie abschalten.
+          </p>
+        </Question>
+
         <Question q="Wie ändere ich meine Werbeeinstellung?">
           <p>
             <strong>Settings</strong> › <strong>Ad privacy choices</strong>. Der Knopf erscheint
@@ -235,7 +284,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> › <strong>Delete account</strong> (sichtbar, sobald du
             angemeldet bist). Einzelheiten unter{" "}
-            <Link href={localePath("de", "/delete-account#balance-buddies")}>
+            <Link href={localePath("de", "/delete-account#beat-bash")}>
               Konto und Daten löschen
             </Link>
             .
@@ -244,9 +293,10 @@ const doc: LegalDoc = {
 
         <Question q="Funktioniert das Spiel offline?">
           <p>
-            Ja. Jedes Rätsel läuft ohne Verbindung auf deinem Handy, und dein Fortschritt wird
-            hochgeladen, sobald du wieder online bist. Werbung, der Shop und die Anmeldung
-            brauchen eine Verbindung.
+            Ja, sobald ein Level auf deinem Handy ist. Die Level, die mit der App kommen, laufen
+            ohne Verbindung, ebenso jedes Level, das du schon heruntergeladen hast. Dein
+            Fortschritt und deine Läufe werden gesendet, sobald du wieder online bist. Neue
+            Level, die Ranglisten, der Shop, Werbung und die Anmeldung brauchen eine Verbindung.
           </p>
         </Question>
       </div>
@@ -258,7 +308,8 @@ const doc: LegalDoc = {
       <h2>Ein Sicherheitsproblem melden</h2>
       <p>
         Wenn du einen Weg gefunden hast, die Spielökonomie auszuhebeln, den Spielstand eines
-        anderen zu lesen oder sonst an etwas zu kommen, an das du nicht kommen solltest, sag es
+        anderen zu lesen, eine nicht gespielte Punktzahl in die Ranglisten zu bringen oder
+        sonst an etwas zu kommen, an das du nicht kommen solltest, sag es
         uns bitte unter <a href={mailto(mail.security)}>{site.email}</a>, bevor du es jemand
         anderem erzählst. Wir gehen nicht gegen dich vor, wenn du etwas in gutem Glauben
         meldest.

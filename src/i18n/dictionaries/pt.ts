@@ -1,4 +1,4 @@
-import { balanceBuddies, gemfire, placeName, site } from "@/lib/site";
+import { beatBash, gemfire, placeName, site } from "@/lib/site";
 import { rich } from "@/i18n/rich-text";
 import type { Dictionary } from "./en";
 
@@ -9,12 +9,12 @@ import type { Dictionary } from "./en";
 const pt: Dictionary = {
   site: {
     tagline: "Jogos para celular com fogo por dentro.",
-    description: `A ${site.company} é um estúdio independente de jogos para celular. A casa de ${gemfire.name}, o jogo de combinar três com defesa de torres em que cada combinação dispara uma torre, e de ${balanceBuddies.name}, o quebra-cabeça de equilíbrio tranquilo.`,
+    description: `A ${site.company} é um estúdio independente de jogos para celular. A casa de ${gemfire.name}, o jogo de combinar três com defesa de torres em que cada combinação dispara uma torre, e de ${beatBash.name}, o jogo arcade de ritmo neon.`,
     keywords: [
       "estúdio de jogos para celular",
       "jogo de combinar três",
       "defesa de torres",
-      "quebra-cabeça de equilíbrio",
+      "jogo de ritmo",
       "jogos para celular",
       "estúdio indie",
     ],
@@ -45,7 +45,7 @@ const pt: Dictionary = {
     studio: "Estúdio",
     smallPrint: "As letras miúdas",
     copyright: (year: number) =>
-      `© ${year} ${site.entity}, operando como ${site.company}. ${gemfire.name}, ${balanceBuddies.name} e suas artes são propriedade da ${site.company}.`,
+      `© ${year} ${site.entity}, operando como ${site.company}. ${gemfire.name}, ${beatBash.name} e suas artes são propriedade da ${site.company}.`,
   },
 
   suggest: {
@@ -91,38 +91,38 @@ const pt: Dictionary = {
     hero: {
       chip: "Estúdio independente de jogos para celular",
       title: rich("Fazemos jogos", "\n", "com ", { hl: "fogo" }, " por dentro."),
-      body: `A ${site.company} cria jogos pequenos e honestos na mecânica para o celular no seu bolso. ${gemfire.name} é um tabuleiro de combinar três parafusado na muralha de um castelo, onde cada combinação dispara uma torre. ${balanceBuddies.name} é o tranquilo: solte os amiguinhos até tudo ficar nivelado.`,
+      body: `A ${site.company} cria jogos pequenos e honestos na mecânica para o celular no seu bolso. ${gemfire.name} é um tabuleiro de combinar três parafusado na muralha de um castelo, onde cada combinação dispara uma torre. ${beatBash.name} é o que tem batida: toque no ritmo e suba torres neon ao som da música.`,
       explore: "Veja nossos jogos",
       about: "Sobre o estúdio",
-      stats: ["jogos na forja", "plataformas", "quebra-cabeças para equilibrar", "esqueletos para deter"],
+      stats: ["jogos na forja", "plataformas", "fases para escalar", "esqueletos para deter"],
     },
     ticker: [
       gemfire.name,
       "Combine três e defenda",
-      balanceBuddies.name,
-      "Quebra-cabeças de equilíbrio tranquilos",
+      beatBash.name,
+      "Arcade de ritmo neon",
       "Android",
       "iOS",
       site.company,
       "Defenda a muralha",
-      "Encontre o equilíbrio",
+      "Acerte a batida",
     ],
     games: {
       kicker: "Nossos jogos",
       title: rich("Dois jogos. ", { hl: "Tudo neles." }),
-      body: "Lançamos um jogo de cada vez e continuamos trabalhando em cada um depois do lançamento. Um é barulhento, o outro é tranquilo, e os dois são construídos sobre regras de verdade.",
+      body: "Lançamos um jogo de cada vez e continuamos trabalhando em cada um depois do lançamento. Um é um cerco, o outro é uma canção, e os dois são construídos sobre regras de verdade.",
       view: "Ver o jogo",
       gemfire: {
         alt: `Arte de ${gemfire.name}: quatro torres na muralha de um castelo atirando num exército de esqueletos acima de um tabuleiro de gemas.`,
         status: "Já disponível no Android e iOS",
       },
-      balanceBuddies: {
-        alt: `Arte de ${balanceBuddies.name}: uma torre bamba de amiguinhos monstrinhos coloridos contra um céu azul.`,
+      beatBash: {
+        alt: `Arte de ${beatBash.name}: o logotipo do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus.`,
         status: "Em breve",
       },
       nextKicker: "Espaço 03",
       nextTitle: "O próximo",
-      nextBody: `Tudo o que aprendemos com ${gemfire.name} e ${balanceBuddies.name} vai para o que vier depois deles. Quando houver algo que valha a pena mostrar, vai aparecer aqui primeiro.`,
+      nextBody: `Tudo o que aprendemos com ${gemfire.name} e ${beatBash.name} vai para o que vier depois deles. Quando houver algo que valha a pena mostrar, vai aparecer aqui primeiro.`,
       sealed: "Lacrado",
     },
     studio: {
@@ -326,118 +326,159 @@ const pt: Dictionary = {
     },
   },
 
-  balanceBuddies: {
-    genre: "Quebra-cabeça de equilíbrio tranquilo",
-    pitch: "Solte os amiguinhos. Encontre o equilíbrio. Respire fundo.",
-    description: `${balanceBuddies.name} é um jogo de quebra-cabeça de equilíbrio tranquilo. Arraste os amiguinhos da bandeja para móbiles, gangorras, rodas-gigantes, molas e jangadas até tudo ficar nivelado e parado. Matemática de verdade, física de verdade, sem cronômetro e sem como perder.`,
-    ogAlt: `${balanceBuddies.name}: uma torre alegre de amiguinhos monstrinhos coloridos contra um céu azul.`,
+  beatBash: {
+    genre: "Arcade de ritmo",
+    pitch: "Cada pulo é uma nota. Cada pouso é uma batida.",
+    description: `${beatBash.name} é um jogo arcade de ritmo neon. Toque na batida para subir em torres que giram com a música, e cada pouso toca a próxima nota da canção. Encadeie Perfects em combos enormes enquanto o ritmo sobe até 200 BPM e além, e chegue ao topo dos rankings semanais.`,
+    ogAlt: `${beatBash.name}: o logotipo do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus.`,
     hero: {
-      body: "Cada quebra-cabeça é uma engenhoca que não fica parada: um móbile pendurado, uma gangorra, uma roda-gigante, uma barra presa em duas molas, uma jangada na água. Arraste os amiguinhos da bandeja e solte cada um onde ele equilibra. Sem relógio, sem fim de jogo, só aquele momento tranquilo em que tudo fica nivelado.",
-      chips: ["Grátis", "Android 8.0+", "iOS 15+", "Sem cronômetro", "Sem derrota", "Joga offline"],
-      stats: ["quebra-cabeças de equilíbrio", "tipos de engenhoca", "dicas para começar", "cronômetros"],
-      shotAlt: `${balanceBuddies.name}, First Swing: três amiguinhos pendurados num móbile de dois níveis ao pôr do sol.`,
-      bannerAlt: `Arte de ${balanceBuddies.name}: uma torre bamba de amiguinhos monstrinhos coloridos ao lado do logotipo do jogo, num céu azul cheio de nuvens.`,
+      body: "Uma torre gira um degrau a cada batida. Toque e o seu cubo pula, pousando exatamente uma batida depois no degrau que está à frente dele, e esse pouso toca a próxima nota da canção. Acerte o ritmo e é você quem está fazendo a música. Toda canção começa calma e acelera, fase após fase, até você estar voando.",
+      chips: ["Grátis", "Android 8.0+", "iOS 15+", "Controle com um toque", "Sem vidas", "Música original"],
+      stats: ["fases", "mundos", "BPM no topo", "vidas para perder"],
+      shotAlt: `${beatBash.name}, Starlight Spire: um cubo acertando um pulo Flawless numa torre neon, com um combo de 40 em x3 na parte de baixo.`,
+      bannerAlt: `Arte de ${beatBash.name}: o logotipo grandão amarelo e branco do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus coloridos.`,
     },
     play: {
       kicker: "Como se joga",
-      title: rich("Arraste. Solte. ", { hl: "Equilibre." }),
-      body: "Uma bandeja de amiguinhos, uma engenhoca e uma resposta certa, que a física revela no instante em que você a encontra.",
+      title: rich("Toque. Pouse. ", { hl: "Faça a música." }),
+      body: "Um dedo, uma batida e uma canção que só soa tão bem quanto você joga.",
       steps: {
-        drag: {
-          title: "Escolha um amiguinho",
-          body: "Todo quebra-cabeça começa com uma bandeja de amiguinhos na parte de baixo da tela, cada um com o seu peso escrito. Arraste um para cima e solte onde você acha que ele deve ficar.",
-          alt: "Little Builder: blocos numerados e uma casinha numa viga de madeira equilibrada sobre uma pedra.",
+        tap: {
+          title: "Toque para pular",
+          body: "Cada toque é um pulo que pousa uma batida depois no degrau que a torre girou para a sua frente. Toque de novo no ar para atravessar um buraco. Se você bater num degrau alto demais ou cair da beirada, a partida acaba.",
+          alt: "Crescendo: o cubo pulando por uma torre de luz dourada.",
         },
-        balance: {
-          title: "Encontre o equilíbrio",
-          body: "Pendure num gancho, coloque num pino, faça flutuar numa jangada. Cada engenhoca segue a regra de verdade: num móbile, peso vezes distância tem que bater dos dois lados. O medidor no alto mostra o quanto você está perto.",
-          alt: "First Swing: um móbile pendurado com três amiguinhos em ganchos numerados e um medidor de equilíbrio no alto.",
+        beat: {
+          title: "Pouse na batida",
+          body: "Pouse a um fio da batida para um PERFECT, ou bem no centro dela para um FLAWLESS. Cada pouso toca a próxima nota da canção, sincronizada com precisão de amostra, então uma partida perfeita soa exatamente como a faixa.",
+          alt: "Breakneck: um pouso Flawless numa torre tesla em meio a uma tempestade elétrica.",
         },
-        settle: {
-          title: "Deixe assentar",
-          body: "Quando tudo fica nivelado e parado por um instante, o quebra-cabeça está resolvido. Menos jogadas dão mais estrelas, e o que cai simplesmente desliza de volta para a bandeja.",
-          alt: "Springy: amiguinhos numa barra pendurada em duas molas que esticam quantidades diferentes.",
+        combo: {
+          title: "Encadeie o combo",
+          body: "Perfects seguidos sobem a escada de combo: OVERDRIVE, HYPERDRIVE, STARBURST e SUPERNOVA, multiplicando a sua pontuação até x5, enquanto o rastro do seu cubo cresce a cada nível. Mantenha até 250 e a barra pega fogo em arco-íris.",
+          alt: "Phantom Drift: um combo de 83 em x4, STARBURST, numa torre escura de phonk.",
         },
       },
     },
-    contraptions: {
-      kicker: "As engenhocas",
-      title: rich("Seis jeitos de ", { hl: "pesar a balança." }),
-      body: "Cada uma é uma pequena aula de física de verdade, e os quebra-cabeças mais adiante as misturam: caixas misteriosas, vento, gelo, espinhos e esteiras.",
+    levels: {
+      kicker: "As fases",
+      title: rich("Três mundos. ", { hl: "Uma batida." }),
+      body: "Cada fase tem a sua própria canção, a sua própria torre e os seus próprios céus, e toda canção acelera conforme você sobe: de um começo calmo até 200 BPM, depois 210 e 220 para quem continuar de pé.",
+      worlds: {
+        helix: "Helix Tower",
+        sunset: "Sunset Drive",
+        vertigo: "Vertigo",
+      },
       items: {
-        mobile: {
-          title: "Móbiles",
-          body: "Barras penduradas em barras. Peso vezes distância tem que se anular em cada uma delas.",
-          alt: "Um móbile de dois níveis com amiguinhos pendurados em ganchos numerados.",
+        starlightSpire: {
+          body: "A escalada neon original, onde tudo começa.",
+          alt: "Starlight Spire: uma torre de cristal neon com degraus coloridos e brilhantes.",
         },
-        seesaw: {
-          title: "Gangorras",
-          body: "Blocos de pedra, madeira e metal numa prancha que inclina de verdade. O metal é mais pesado do que parece.",
-          alt: "Heavy Metal: uma gangorra de madeira num suporte com um bloco de metal numa ponta.",
+        phantomDrift: {
+          body: "Drift phonk sombrio com 808s gritando, e buracos por toda parte.",
+          alt: "Phantom Drift: uma torre cromada numa cidade violeta à noite.",
         },
-        wheel: {
-          title: "Rodas-gigantes",
-          body: "Passageiros numa roda que gira. Ela só para nivelada quando os pesos se anulam em volta do eixo.",
-          alt: "Ferris Wheel: dois amiguinhos andando numa roda que saiu do nível.",
+        bassquake: {
+          body: "Uma torre de caixas de som cujos cones pulsam com o grave.",
+          alt: "Bassquake: uma coluna de caixas de som com degraus de cases de amplificador, brilhando em verde.",
         },
-        spring: {
-          title: "Molas",
-          body: "Uma barra em duas molas de rigidez diferente. Carregue até as duas esticarem exatamente a mesma medida.",
-          alt: "Springy: amiguinhos numa barra pendurada em duas molas espirais.",
+        breakneck: {
+          body: "Drum & bass numa tempestade elétrica. Raios caem nos drops.",
+          alt: "Breakneck: uma torre tesla atingida por um raio.",
         },
-        raft: {
-          title: "Jangadas",
-          body: "Caixas numa jangada que flutua de verdade. Carregue de um jeito que ela fique nivelada na água.",
-          alt: "Lazy Raft: caixas de pedra e de madeira empilhadas numa jangada boiando em água calma.",
+        crescendo: {
+          body: "Toque piano numa jornada do céu ao inferno, em treze capítulos.",
+          alt: "Crescendo: um pilar de luz dourada subindo entre as nuvens.",
         },
-        balloon: {
-          title: "Balões",
-          body: "Balões puxam para cima em vez de para baixo. Eles contam contra o peso, e são o truque de mais de um quebra-cabeça.",
-          alt: "Up and Away: dois balões e um amiguinho pendurados numa barra inclinada.",
+        odyssey: {
+          body: "Seja o tambor de guerra numa aventura de treze capítulos.",
+          alt: "Odyssey: uma torre de tambores de guerra sobre um campo de batalha cheio de estandartes.",
+        },
+        ironheart: {
+          body: "Um reator de engrenagens cujas rodas dentadas giram e pistões batem no ritmo.",
+          alt: "Ironheart: uma torre industrial de engrenagens e vigas sobre fogo derretido.",
+        },
+        jackpot: {
+          body: "Uma torre de cassino feita de fichas de pôquer, rolos de caça-níquel e uma roleta girando.",
+          alt: "Jackpot: uma torre de fichas de pôquer e caça-níqueis numa Las Vegas neon.",
+        },
+        jadeSerpent: {
+          body: "Drum & bass tribal da selva num templo envolto por uma serpente de pedra.",
+          alt: "Jade Serpent: uma torre de templo coberta de musgo, envolta por uma serpente de pedra ao lado de uma cachoeira.",
+        },
+        leviathan: {
+          body: "Suba da fossa até a superfície enquanto monstros marinhos avançam nos drops.",
+          alt: "Leviathan: uma torre de espinha de osso no fundo do mar, brilhando com bioluminescência.",
+        },
+        kaleidofunk: {
+          body: "Funk anos 70, em que tudo na torre dança um passo novo a cada drop.",
+          alt: "Kaleidofunk: uma torre funk com globos espelhados e caixas de som sob um globo de discoteca gigante.",
+        },
+        sunsetDrive: {
+          body: "Corra por uma estrada synthwave, pulando espinhos e buracos no ritmo.",
+          alt: "Sunset Drive: uma pista neon correndo em direção a um sol synthwave.",
+        },
+        gravityRiot: {
+          body: "Uma fase feita à mão em que você pula, voa e inverte a gravidade no ritmo.",
+          alt: "Gravity Riot: um rastro de onda brilhante serpenteando entre espinhos rosa sobre uma cidade neon.",
         },
       },
+      more: "Há mais fases do que estas, e as novas são baixadas conforme saem, sem precisar atualizar o app.",
     },
-    hints: {
-      kicker: "Travou?",
-      title: rich("Uma dica, ", { hl: "nunca um muro." }),
-      body: "Uma dica mostra um fantasma brilhante exatamente onde vai o próximo amiguinho. Um passo revelado continua revelado, quando você tenta de novo e no seu outro celular.",
-      points: [
-        "Dez dicas para começar, e uma volta a cada quatro horas.",
-        "Assista a um vídeo curto para ganhar mais duas, quando quiser.",
-        "Ou compre um pacote. Todo quebra-cabeça pode ser resolvido sem isso.",
+    mastery: {
+      kicker: "Maestria",
+      title: rich("Fácil de jogar. ", { hl: "Difícil de dominar." }),
+      body: "As partidas nunca terminam numa tela de FAILED, só numa pontuação para bater. E para quem vive na batida, há muita coisa para correr atrás.",
+      items: [
+        {
+          badge: "S++",
+          title: "Notas e flow",
+          body: "Cada partida recebe uma nota de D a S++ pela sua precisão. Encadeie acertos Flawless num único combo sem quebra para entrar num estado de flow, de 1 a 6.",
+        },
+        {
+          badge: "#1",
+          title: "Rankings",
+          body: "Um ranking semanal e um de todos os tempos para cada fase, além de um ranking geral com todas elas somadas. Escolha o seu próprio apelido e veja onde você está.",
+        },
+        {
+          badge: "119",
+          title: "Conquistas",
+          body: "Insígnias em cinco raridades, títulos para exibir nos rankings, missões semanais e uma liga que paga em gemas. Algumas delas só um punhado de jogadores vai ter.",
+        },
+        {
+          badge: "26",
+          title: "Skins de cubo",
+          body: "Vista o seu cubo como um dado, uma galáxia, uma tempestade numa caixa, um cubo mágico que gira de verdade, e muito mais. Toda skin funciona em todas as fases.",
+        },
       ],
-      hintAlt: "Uma lupa com um botão de play: assista a um vídeo para ganhar dicas.",
-      noAdsAlt: "Uma almofada macia com uma placa AD riscada: a assinatura No Ads.",
-      noAds: "No Ads, mensal",
-      noAdsBody: "Desliga os anúncios entre os quebra-cabeças. Cancele quando quiser pela sua conta da loja.",
     },
     promises: {
       kicker: "Jogo limpo",
-      title: rich("Tranquilo, ", { hl: "de propósito." }),
+      title: rich("Feito sobre ", { hl: "a batida." }),
       list: {
-        timers: {
-          title: "Sem cronômetro, sem fim de jogo",
-          body: "Nada faz contagem regressiva e nada pode ser perdido. O que cai desliza de volta para a bandeja, então dá para tentar de novo na hora.",
+        lives: {
+          title: "Sem vidas, sem espera",
+          body: "Nada para recarregar e nenhum cronômetro entre as partidas. Uma partida que acaba mostra a sua pontuação, e a próxima começa com um toque.",
         },
-        real: {
-          title: "Matemática de verdade, física de verdade",
-          body: "Cada quebra-cabeça se resolve pela regra real, a lei da alavanca, a lei de Hooke ou o empuxo, e não adivinhando o que o designer tinha em mente.",
+        sync: {
+          title: "Em sincronia, até a amostra",
+          body: "O jogo roda no relógio do áudio e avalia cada toque no instante em que o seu dedo tocou a tela, e não quando o próximo quadro calhou de ser desenhado.",
         },
         ads: {
           title: "Anúncios que não atrapalham",
-          body: "Nenhum nos seus primeiros oito quebra-cabeças, nunca no meio de um, e nenhum banner. Depois disso, um anúncio curto pode aparecer entre os quebra-cabeças, e a assinatura No Ads os desliga.",
+          body: "Nenhum nas suas primeiras partidas, nunca durante uma, e nenhum banner. Depois disso, um anúncio curto pode aparecer de vez em quando ao sair da tela de resultados, e a assinatura No Ads os desliga.",
         },
-        offline: {
-          title: "Joga sem sinal",
-          body: "Todos os quebra-cabeças rodam no seu celular. Os anúncios, a loja e o salvamento na nuvem precisam de conexão; os quebra-cabeças não.",
+        fair: {
+          title: "Rankings em que dá para confiar",
+          body: "Nosso servidor repete cada partida toque por toque antes de classificá-la, então a pontuação no ranking é a pontuação que foi jogada de verdade.",
         },
         save: {
           title: "Seu progresso em segurança",
-          body: "O progresso tem cópia de segurança desde o seu primeiro quebra-cabeça, numa conta anônima. Entre com Google ou Apple para levá-lo para outro celular.",
+          body: "O progresso tem cópia de segurança desde a sua primeira partida, numa conta anônima. Entre com Google ou Apple para levá-lo para outro celular.",
         },
-        sound: {
-          title: "Suave para os ouvidos",
-          body: "Sons delicados afinados no mesmo tom musical e música tranquila, feitos para o sofá no fim de um dia longo.",
+        downloads: {
+          title: "Fases novas, sem atualização",
+          body: "As fases novas são baixadas na primeira vez que você as joga e depois ficam no seu celular. Você pode apagá-las em Settings sempre que precisar de espaço.",
         },
       },
     },
@@ -452,27 +493,27 @@ const pt: Dictionary = {
       items: [
         {
           q: "Custa alguma coisa?",
-          a: `Não. ${balanceBuddies.name} é grátis, e todos os quebra-cabeças podem ser resolvidos sem gastar nada. Você pode comprar dicas extras ou uma assinatura que desliga os anúncios.`,
+          a: `Não. ${beatBash.name} é grátis, e todas as fases podem ser jogadas sem gastar nada. Você pode comprar gemas para skins de cubo, um Starter Bundle ou uma assinatura que desliga os anúncios.`,
         },
         {
           q: "Tem anúncios?",
-          a: "Sim, com moderação. Não há nenhum nos seus primeiros oito quebra-cabeças e nunca durante um. Depois disso, um anúncio curto pode aparecer a cada dois quebra-cabeças que você termina. Os vídeos para ganhar dicas extras são sempre escolha sua, e a assinatura No Ads, ou os 30 dias sem anúncios do Starter Bundle, desligam o resto.",
+          a: "Sim, com moderação. Nenhum nas suas primeiras partidas, nunca durante uma partida, e nenhum banner. Depois disso, um anúncio curto pode aparecer de vez em quando ao sair da tela de resultados. A assinatura No Ads, ou os 30 dias sem anúncios do Starter Bundle, os desligam.",
         },
         {
-          q: "E se eu travar?",
-          a: "Use uma dica. Ela mostra um fantasma brilhante onde vai o próximo amiguinho. Você começa com dez, uma volta a cada quatro horas, e um vídeo curto dá mais duas.",
+          q: "Devo usar fones de ouvido?",
+          a: "Ajuda. Cada pouso toca uma nota no tempo da canção, e o jogo compensa o atraso de áudio do próprio celular, mas fones Bluetooth acrescentam um atraso deles que nenhum jogo consegue ver. Fones com fio ou o alto-falante do celular são os mais precisos.",
         },
         {
           q: "Preciso de uma conta ou de conexão?",
-          a: "De nenhuma das duas. Todos os quebra-cabeças rodam no seu celular sem sinal. Uma conta anônima faz cópia de segurança do seu progresso; entre com Google ou Apple só se quiser jogar em outro aparelho.",
+          a: "De conta, não: uma conta anônima faz cópia de segurança do seu progresso, e você pode entrar com Google ou Apple para jogar em outro aparelho. As fases que vêm com o app funcionam offline; uma fase nova precisa de conexão uma vez, para ser baixada. Os rankings também precisam.",
         },
         {
           q: "Vai rodar no meu celular?",
-          a: "Precisa de Android 8.0 ou iOS 15 e pouco mais.",
+          a: "Precisa de Android 8.0 ou iOS 15.",
         },
         {
           q: "É adequado para crianças?",
-          a: "É feito para todo mundo. Não há chat, nem mensagens, nem nada sobre você que outros jogadores possam ver.",
+          a: "É feito para o público em geral. Não há chat nem mensagens. As únicas coisas que outros jogadores podem ver são o seu apelido, as suas pontuações e as insígnias e o título que você exibe nos rankings.",
         },
       ],
     },

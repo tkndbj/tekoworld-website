@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.en.mail;
 const label = gameTextFor("en").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Written against what the game actually does rather than from a template.
@@ -39,7 +39,7 @@ const doc: LegalDoc = {
         <p className="mb-2">
           Adverts are provided by third parties who may use an advertising identifier. In{" "}
           {game} you only ever see one when you choose to watch it; {bb} also shows adverts
-          between puzzles. In the EU and the UK you are asked first, and you can change your
+          between runs. In the EU and the UK you are asked first, and you can change your
           answer at any time from the game&rsquo;s settings screen.
         </p>
         <p>
@@ -60,7 +60,7 @@ const doc: LegalDoc = {
         This policy covers {game} and {bb} on Android and iOS, and this website. The two
         games are separate apps with separate accounts and separate saves: nothing is shared
         between them. What each one collects is listed in its own table, {game}&rsquo;s first
-        and <a href="#balance-buddies">{bb}&rsquo;s</a> after it; everything else in this
+        and <a href="#beat-bash">{bb}&rsquo;s</a> after it; everything else in this
         policy applies to both.
       </p>
 
@@ -211,12 +211,11 @@ const doc: LegalDoc = {
         </table>
       </div>
 
-      <h2 id="balance-buddies">What {bb} collects, and why</h2>
+      <h2 id="beat-bash">What {bb} collects, and why</h2>
       <p>
-        {bb} is built the same way, with less in it: there are no public boards, no player
-        names, no visiting and no messaging. Its data is kept in its own Firebase project,
-        separate from {game}&rsquo;s, and also stored in the European Union. If something is
-        not in this table, {bb} does not collect it.
+        {bb} is built the same way. Its data is kept in its own Firebase project, separate
+        from {game}&rsquo;s, and stored in the European Union. If something is not in this
+        table, {bb} does not collect it.
       </p>
 
       <div className="table-wrap">
@@ -235,23 +234,76 @@ const doc: LegalDoc = {
                 Authentication
               </td>
               <td>
-                So your progress can be backed up from the first puzzle and restored on a new
+                So your progress can be backed up from the first run and restored on a new
                 device. It is a random string, not linked to you unless you link a sign-in.
               </td>
               <td>The first time the game is online</td>
             </tr>
             <tr>
               <td>
-                <strong>Your game progress</strong>: which puzzles you have solved, your best
-                moves and stars, your hint balance and the hint steps you have revealed, any
-                ad-free time you have, where to continue, your settings, and a random
-                identifier for each device you play on
+                <strong>Your game progress</strong>: your best score, grade, accuracy, combo
+                and Flawless hits on each level, your gems (the purchases and rewards that
+                added them, and the skins you unlocked with them), the skin you wear, any
+                ad-free time you have, where to continue, and your settings
               </td>
               <td>
                 So the game can continue where you left off, and so progress from several
                 devices can be merged without losing any of it.
               </td>
               <td>As you play</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Your runs</strong>: for each run of 16 taps or more, the level, the
+                score the game showed, and the exact times of your taps; for your best run on
+                each board, those taps are kept
+              </td>
+              <td>
+                Our server replays every run from its taps before it ranks it or counts it
+                towards an achievement, so the boards only show scores that were really
+                played. Runs played offline wait on your phone until it is online.
+              </td>
+              <td>After each run, when online</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>A public player profile</strong>: your nickname (or a name generated
+                from your account identifier if you have not chosen one), your scores and
+                places on the boards, the badge and title you wear, the badges and titles you
+                have earned, your best combo, number of Flawless hits, top tempo, number of
+                runs, best league finish, weeks ranked, and your play time rounded to the hour
+              </td>
+              <td>
+                So other players can see you on the leaderboards and open your profile from
+                them. This is the only information other players can see. If you would rather
+                not appear on the boards, write to us and we will take you off them.
+              </td>
+              <td>Once you have a run on a board</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Your chosen nickname</strong>, held as a reservation so two players
+                cannot claim the same one
+              </td>
+              <td>
+                To keep names unique and to filter names that are offensive or impersonate
+                someone. You choose this name; please do not use your real name if you would
+                rather it were not public.
+              </td>
+              <td>If you set a nickname</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Your achievements record</strong>: totals from your replayed runs
+                (such as Flawless hits, best combo and play time), your best results on each
+                level, this week&rsquo;s quests, your league division, the badges and titles
+                you have unlocked and when, and short fingerprints of your last runs
+              </td>
+              <td>
+                So our server can award badges, titles, quests and league rewards, and so the
+                same run is never counted twice. It is kept on our server only.
+              </td>
+              <td>As your runs are counted</td>
             </tr>
             <tr>
               <td>
@@ -267,12 +319,12 @@ const doc: LegalDoc = {
             </tr>
             <tr>
               <td>
-                <strong>Purchase records</strong>: the store transaction identifier and what
-                was bought (a hint pack, the Starter Bundle or the No Ads subscription)
+                <strong>Purchase records</strong>: the store order identifier and what was
+                bought (a gem pack, the Starter Bundle or the No Ads subscription)
               </td>
               <td>
-                To give you what you paid for, once, and to know whether a subscription is
-                active. <strong>We never see your card details</strong>.
+                To give you what you paid for, once, on every device you play on, and to know
+                whether a subscription is active. <strong>We never see your card details</strong>.
               </td>
               <td>If you buy something</td>
             </tr>
@@ -282,23 +334,25 @@ const doc: LegalDoc = {
                 AdMob
               </td>
               <td>
-                To show adverts between puzzles and the videos you choose to watch for hints.
-                See <a href="#advertising">Advertising</a> below.
+                To show adverts between runs. See <a href="#advertising">Advertising</a>{" "}
+                below.
               </td>
               <td>When an advert is requested</td>
             </tr>
             <tr>
               <td>
-                <strong>Gameplay analytics</strong>: events such as a puzzle being started,
-                solved or restarted, with the moves, stars and time it took, a hint being
-                used, and signing in or out, with a device-level identifier and your account
-                identifier
+                <strong>Gameplay analytics</strong>: events such as a level being started and
+                finished (with the score, grade, accuracy and how long it took), a level being
+                downloaded, an advert being shown, a skin being worn, an achievement being
+                unlocked or a reminder being opened, with a device-level identifier and your
+                account identifier
               </td>
               <td>
-                To see which puzzles are too hard and what is not working. Handled by Google
-                Analytics for Firebase, with its advertising features switched off.
+                To see which levels are too hard and what is not working. Handled by Google
+                Analytics for Firebase, with its advertising features switched off. See{" "}
+                <a href="#analytics">Analytics</a> below.
               </td>
-              <td>As you play</td>
+              <td>As you play, subject to your consent where required</td>
             </tr>
             <tr>
               <td>
@@ -308,20 +362,47 @@ const doc: LegalDoc = {
               <td>To find and fix crashes. Handled by Firebase Crashlytics.</td>
               <td>If the game crashes</td>
             </tr>
+            <tr>
+              <td>
+                <strong>An app integrity check</strong>: a token from Google Play Integrity
+                (Android) or Apple DeviceCheck (iOS) that confirms a request comes from the
+                genuine app on a real device
+              </td>
+              <td>
+                To keep scripts and modified apps off the leaderboards. Handled by Firebase
+                App Check; it tells us nothing about you.
+              </td>
+              <td>When the game talks to our server</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>A Firebase installation identifier</strong>, used to fetch the
+                game&rsquo;s settings
+              </td>
+              <td>
+                So we can tune things such as how often adverts are shown without releasing a
+                new version of the app. Handled by Firebase Remote Config.
+              </td>
+              <td>From time to time, when online</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        {bb} does not use install attribution, does not ask iOS for permission to track
-        you, and collects nothing listed under &ldquo;what we deliberately do not
-        collect&rdquo; below.
+        Some things {bb} keeps on your phone only and never sends to us: how adverts have been
+        paced for you, your reminder settings, whether the game has asked you for a store
+        review, and your consent choices (stored by Google&rsquo;s consent form).
+        Reminders are scheduled by your phone itself: there is no push server and no
+        notification token. {bb} does not use install attribution, does not ask iOS for
+        permission to track you, and collects nothing listed under &ldquo;what we
+        deliberately do not collect&rdquo; below.
       </p>
 
       <h3>What we deliberately do not collect</h3>
       <ul>
         <li>
-          Your name, unless you type one in as a {game} keeper name or a sign-in provider
-          passes it to us.
+          Your name, unless you type one in as a {game} keeper name or a {bb} nickname, or a
+          sign-in provider passes it to us.
         </li>
         <li>Your email address, unless you email us or link a sign-in account.</li>
         <li>Your contacts, photos, microphone, camera or precise location.</li>
@@ -341,9 +422,10 @@ const doc: LegalDoc = {
           public boards. All of these are optional and all can be withdrawn.
         </li>
         <li>
-          <strong>Legitimate interests</strong>: keeping the game working, diagnosing
-          crashes, measuring which puzzles and levels are too hard, reviewing reported names,
-          and preventing fraud and abuse of the in-game economy.
+          <strong>Legitimate interests</strong>: keeping the games working, diagnosing
+          crashes, measuring which levels are too hard, showing {bb}&rsquo;s leaderboards and
+          player profiles, reviewing and filtering names, verifying runs before they are
+          ranked, and preventing fraud and abuse of the in-game economy.
         </li>
         <li>
           <strong>Legal obligation</strong>: keeping records of purchases for tax and
@@ -382,11 +464,13 @@ const doc: LegalDoc = {
 
       <h3>In {bb}</h3>
       <p>
-        There are no adverts in your first eight puzzles, never one in the middle of a
-        puzzle, and no banners. After that, a full-screen advert may play when you leave the
-        win screen, after every second puzzle you solve. Videos that give you two hints are
-        always your choice. The No Ads subscription, and the ad-free days in the Starter
-        Bundle, turn the adverts between puzzles off.
+        There are no adverts in your first six runs, never one during a run, and no banners.
+        After that, a full-screen advert may play when you leave the results screen of a run
+        that lasted at least 40 seconds: never more than one every 90 seconds, usually one
+        every two or three runs, and fewer after a string of bad runs or once you have bought
+        something. The No Ads subscription, and the ad-free days in the Starter
+        Bundle, turn them off. How often adverts are shown is tuned remotely and kept on your
+        phone; it is not sent to us.
       </p>
       <p>
         {bb}&rsquo;s adverts are served by <strong>Google AdMob</strong> alone, an
@@ -409,7 +493,7 @@ const doc: LegalDoc = {
         (the gear icon on the Home or Profile screen) and choose{" "}
         <strong>{label.privacyChoices}</strong>. In {bb}, open <strong>Settings</strong> and
         choose <strong>Ad privacy choices</strong>, which is shown wherever the law requires
-        it.
+        it. In {bb}, the same form also covers analytics (see below).
       </p>
       <p>
         On iOS, {game} also asks separately whether the app may use the device advertising
@@ -420,16 +504,19 @@ const doc: LegalDoc = {
       <h2 id="analytics">Analytics, crash reports and attribution</h2>
       <p>
         We use <strong>Google Analytics for Firebase</strong> to record gameplay events, such
-        as a siege being started or a chest being opened in {game}, or a puzzle being solved
-        in {bb}, so that we can see where players struggle and what is not working. In{" "}
-        {game}, where consent is required, these events are only recorded after you have
-        given it. In {bb}, analytics never uses advertising storage or personalisation:
+        as a siege being started or a chest being opened in {game}, or a level being finished
+        in {bb}, so that we can see where players struggle and what is not working. Where
+        consent is required, these events are only recorded after you have given it. In{" "}
+        {bb}, analytics is switched off until the game knows your choice: in the EU and the
+        UK it starts only if you agree, in Google&rsquo;s consent form, to information being
+        stored on your device and used to measure content and for statistics; if you do not,
+        nothing is sent. Analytics in {bb} never uses advertising storage or personalisation:
         those signals are switched off in the game, so the events are used for measurement
         only.
       </p>
       <p>
         {bb} uses <strong>Firebase Crashlytics</strong> to receive a report when the game
-        crashes, so we can fix it.
+        crashes, so we can fix it. Crash reports are not used for anything else.
       </p>
       <p>
         {game} uses <strong>AppsFlyer</strong> to learn which advert or link, if any, led to an
@@ -447,9 +534,10 @@ const doc: LegalDoc = {
       <ul>
         <li>
           <strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Functions,
-          Analytics, Crashlytics): the anonymous accounts, the saved progress, {game}&rsquo;s
-          boards, and crash reports. Saves are stored in the European Union, in a separate
-          project for each game.
+          Analytics, Crashlytics, App Check, Remote Config): the anonymous accounts, the saved
+          progress, both games&rsquo; boards, {bb}&rsquo;s run checks and achievements, and
+          crash reports. Saves are stored in the European Union, in a separate project for
+          each game.
         </li>
         <li>
           <strong>Apple and Google</strong>: app distribution, sign-in if you choose it,
@@ -463,7 +551,13 @@ const doc: LegalDoc = {
           <strong>Google AdMob</strong>: advertising in {bb}, as described above.
         </li>
         <li>
-          <strong>Cloudflare</strong>: delivers levels you download in {bb}. Like any
+          <strong>Upstash</strong>: holds the ranking index of {bb}&rsquo;s leaderboards (your
+          account identifier, scores, nickname and the badge and title you wear) on servers
+          in Frankfurt, Germany. The runs themselves are stored in Firebase.
+        </li>
+        <li>
+          <strong>Cloudflare</strong>: delivers the levels and cube skins you download in{" "}
+          {bb}. Like any
           server, it sees your IP address to send you the files; it does not receive your
           account or save data.
         </li>
@@ -497,6 +591,11 @@ const doc: LegalDoc = {
           the boards within a day.
         </li>
         <li>
+          <strong>{bb}&rsquo;s leaderboards, profile and achievements</strong>: your best run
+          on each board, your nickname and your achievements record are kept while your
+          account exists. Weekly rankings are kept for four weeks after their week ends.
+        </li>
+        <li>
           <strong>Crash reports</strong> ({bb}): for 90 days.
         </li>
         <li>
@@ -522,7 +621,8 @@ const doc: LegalDoc = {
         The quickest routes are in the games themselves. In {game}, the boards opt-out is on
         the Profile tab, the advertising choice is in Settings, and account deletion is on
         the Profile tab. In {bb}, the advertising choice and <strong>Delete account</strong>{" "}
-        are both in Settings. For anything else, or to delete everything, see{" "}
+        are both in Settings, and your nickname is changed from the profile key on the main
+        menu. For anything else, or to delete everything, see{" "}
         <Link href={localePath("en", "/delete-account")}>deleting your data</Link> or write to{" "}
         <a href={mailto(mail.privacy)}>{site.email}</a>. We answer within 30 days.
       </p>

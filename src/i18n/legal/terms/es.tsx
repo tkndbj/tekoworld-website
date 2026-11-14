@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.es.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of terms/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -20,7 +20,7 @@ const doc: LegalDoc = {
         <p className="mb-2">
           Juega, no hagas trampas y no te hagas pasar por otra persona en la clasificación.
           Todo lo que compras es una licencia para usarlo dentro del juego en el que lo
-          compraste. Las monedas, las gemas y las pistas no son dinero y no se pueden canjear
+          compraste. Las monedas, las gemas y los aspectos no son dinero y no se pueden canjear
           por dinero. Una suscripción se renueva hasta que la cancelas en tu tienda.
         </p>
         <p>
@@ -92,14 +92,20 @@ const doc: LegalDoc = {
         progreso de tu dispositivo solo se sustituye después de que lo confirmes. Las compras
         hechas en el dispositivo se conservan en cualquier caso.
       </p>
+      <p>
+        En {bb}, el juego también da por hecho que tus partidas son tuyas: cada partida se
+        envía a nuestro servidor con el momento de cada toque, y solo se clasifica o cuenta
+        para un logro una partida que nuestro servidor puede repetir tal como se jugó.
+      </p>
 
-      <h2 id="virtual-items">4. Monedas, gemas, pistas y objetos</h2>
+      <h2 id="virtual-items">4. Monedas, gemas, aspectos y objetos</h2>
       <p>
         Todo lo que reúnes o compras dentro de un juego es una{" "}
         <strong>licencia limitada para usarlo dentro de ese juego</strong>. En {game} eso
         incluye monedas, gemas, corazones, pistas, torres y sus mejoras, la mochila,
         compañeros, piezas del reino, tierras y frascos de corazones más grandes; en {bb}
-        incluye las pistas y el tiempo sin anuncios. No es dinero, ni un valor financiero, ni
+        incluye las gemas, los aspectos de cubo, las insignias, los títulos y el tiempo sin
+        anuncios. No es dinero, ni un valor financiero, ni
         una propiedad. En concreto:
       </p>
       <ul>
@@ -119,8 +125,10 @@ const doc: LegalDoc = {
       </ul>
       <p>
         En {game}, las recompensas de anuncios, cofres diarios, la ruleta y las rachas las
-        conceden nuestros servidores. Cuando una recompensa no se puede verificar, por ejemplo porque se
-        ha modificado una partida guardada, puede rechazarse o revertirse.
+        conceden nuestros servidores. En {bb}, las gemas que se ganan con logros, misiones y la
+        liga también las conceden nuestros servidores. Cuando una recompensa no se puede
+        verificar, por ejemplo porque se ha modificado una partida guardada o una partida no se
+        pudo repetir, puede rechazarse o revertirse.
       </p>
 
       <h2 id="purchases">5. Compras y reembolsos</h2>
@@ -151,8 +159,7 @@ const doc: LegalDoc = {
       <h3>Suscripciones</h3>
       <p>
         La suscripción <strong>No Ads</strong> de {bb} quita los anuncios que aparecen entre
-        puzles mientras está activa. Los vídeos que eliges ver a cambio de pistas siguen
-        disponibles. Se renueva automáticamente cada mes al precio que muestra la tienda, y tu
+        partidas mientras está activa. Se renueva automáticamente cada mes al precio que muestra la tienda, y tu
         tienda te cobra en cada renovación hasta que la canceles. Puedes cancelarla cuando
         quieras desde los ajustes de suscripciones del App Store o de Google Play; seguirá
         activa hasta el final del periodo ya pagado. Borrar la app no la cancela.
@@ -164,13 +171,19 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Nombres, la clasificación y las visitas</h2>
       <p>
-        Este apartado se aplica a {game}. {bb} no tiene nombres de jugador, clasificación ni
-        visitas.
+        En {game}, si eliges un nombre de guardián y dejas activada la clasificación, ese
+        nombre, tu avatar, tu nivel, la puntuación de tu reino y tu liga son visibles para
+        otros jugadores, y otros jugadores pueden visitar tu reino para verlo. Elige en
+        consecuencia.
       </p>
       <p>
-        Si eliges un nombre de guardián y dejas activada la clasificación, ese nombre, tu
-        avatar, tu nivel, la puntuación de tu reino y tu liga son visibles para otros
-        jugadores, y otros jugadores pueden visitar tu reino para verlo. Elige en consecuencia.
+        En {bb}, tu apodo (o un nombre generado), tus puntuaciones y puestos en las
+        clasificaciones y tu perfil público (las insignias y títulos que has conseguido y
+        llevas, y tus estadísticas de juego) son visibles para otros jugadores. Solo se
+        clasifican las partidas que nuestro servidor ha repetido; podemos retirar de las
+        clasificaciones una partida, o las partidas de una cuenta, cuando tengamos motivos
+        fundados para creer que no las jugó una persona, y la liga y sus recompensas siguen a
+        las clasificaciones. El apodo se puede cambiar una vez al día.
       </p>
       <p>Podemos rechazar, cambiar o retirar un nombre que:</p>
       <ul>
@@ -180,15 +193,19 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Un nombre rechazado no se te quita: lo conservas dentro de tu propio juego y en la
-        clasificación apareces con un nombre generado. Otros jugadores pueden denunciar un
-        nombre que crean que incumple estas normas, y revisamos todas las denuncias. Puedes
-        salir por completo de la clasificación desde la pestaña Perfil.
+        clasificación apareces con un nombre generado. En {game}, otros jugadores pueden
+        denunciar un nombre que crean que incumple estas normas, revisamos todas las
+        denuncias, y puedes salir por completo de la clasificación desde la pestaña Perfil. En{" "}
+        {bb}, un nombre que incumple estas normas se rechaza al elegirlo, y puedes pedirnos
+        que te quitemos de las clasificaciones.
       </p>
 
       <h2 id="availability">7. El juego puede cambiar</h2>
       <p>
-        Añadimos capítulos y puzles, ajustamos la dificultad y las recompensas, corregimos fallos y de
-        vez en cuando retiramos cosas que no funcionan. Podemos suspender el servicio por
+        Añadimos capítulos y niveles, ajustamos la dificultad, el tempo y las recompensas,
+        corregimos fallos y de vez en cuando retiramos cosas que no funcionan. Algunos niveles
+        y aspectos de {bb} se descargan la primera vez que los necesitas, y para descargarlos
+        hace falta conexión. Podemos suspender el servicio por
         mantenimiento y, con el tiempo, podríamos retirar el juego, en cuyo caso avisaremos
         con una antelación razonable a través del juego o de esta web cuando sea posible.
       </p>

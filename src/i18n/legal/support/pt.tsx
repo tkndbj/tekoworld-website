@@ -4,17 +4,17 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pt.mail;
 const label = gameTextFor("pt").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of support/en.tsx. Button names are the game's own Portuguese labels. */
 const doc: LegalDoc = {
   title: "Suporte",
-  description: `Ajuda com ${game} e ${bb}: progresso perdido, compras, dicas, anúncios e contas.`,
+  description: `Ajuda com ${game} e ${bb}: progresso perdido, compras, sincronia, anúncios e contas.`,
   intro: `Algo não está funcionando no ${game} ou no ${bb}? Escreva para nós. Uma pessoa de verdade lê.`,
   Body: () => (
     <>
@@ -155,12 +155,12 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: perguntas frequentes</h2>
+      <h2 id="beat-bash">{bb}: perguntas frequentes</h2>
 
       <div className="not-prose">
         <Question q="Perdi meu progresso depois de reinstalar.">
           <p>
-            Seu progresso é salvo na nuvem desde o primeiro quebra-cabeça, em uma conta anônima
+            Seu progresso é salvo na nuvem desde a sua primeira partida, em uma conta anônima
             daquele aparelho. Reinstalar começa uma nova. Para levar o progresso entre
             instalações ou celulares, abra <strong>Settings</strong> e entre com o Google ou a
             Apple. Entre com o mesmo serviço na nova instalação e seu progresso volta.
@@ -177,22 +177,63 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="Como funcionam as dicas?">
+        <Question q="Meus toques parecem atrasados, ou as notas soam fora de sincronia.">
           <p>
-            Você começa com dez. Abaixo de dez, uma volta sozinha a cada quatro horas. Uma dica
-            mostra um fantasma brilhante onde vai o próximo buddy; uma etapa paga continua
-            revelada de graça quando você tenta de novo e nos seus outros aparelhos.
+            Fones e caixas de som Bluetooth acrescentam um atraso próprio, muitas vezes de um
+            quinto de segundo, que o jogo não consegue ver. Experimente o alto-falante do
+            celular ou fones com fio. Os modos de economia de bateria também podem fazer o
+            celular engasgar; desligá-los durante uma partida ajuda.
           </p>
           <p>
-            Você também pode ver um vídeo curto para ganhar mais duas ou comprar um pacote na
-            loja. Todo quebra-cabeça pode ser resolvido sem elas.
+            Se ainda parecer fora no alto-falante, mande para nós o modelo do seu celular: usamos
+            essa informação para ajustar a sincronia.
           </p>
         </Question>
 
-        <Question q="Por que vejo anúncios entre os quebra-cabeças?">
+        <Question q="Uma fase não baixa.">
           <p>
-            Não há nenhum nos seus primeiros oito quebra-cabeças, e nunca no meio de um. Depois
-            disso, um anúncio curto pode aparecer a cada dois quebra-cabeças resolvidos; é
+            A maioria das fases é baixada na primeira vez que você as joga, então elas precisam
+            de conexão uma vez. Se o botão mostrar <strong>Try again</strong>, o download foi
+            interrompido: confira sua conexão e toque nele. Se o seu celular estiver com pouco
+            espaço, libere um pouco; <strong>Settings</strong> › <strong>Clear</strong> ao lado
+            de <strong>Downloaded levels</strong> remove as fases que você já baixou (elas
+            voltam quando você jogá-las de novo).
+          </p>
+        </Question>
+
+        <Question q="Por que minha pontuação não está no ranking?">
+          <p>
+            Cada partida é repetida pelo nosso servidor a partir dos toques antes de ser
+            classificada, o que exige conexão. Uma partida jogada offline espera no seu celular
+            e é enviada quando você volta a ficar online, por até 14 dias. Um ranking só mostra
+            a sua melhor partida da semana ou de todos os tempos, então uma partida abaixo do
+            seu recorde não muda nada.
+          </p>
+        </Question>
+
+        <Question q="Como mudo meu apelido?">
+          <p>
+            Toque no botão de perfil no menu principal, digite um nome novo e toque em{" "}
+            <strong>Save</strong>. Os nomes têm de 3 a 16 letras, dígitos, <code>_</code> ou{" "}
+            <code>-</code>, precisam ser únicos e podem ser trocados uma vez por dia. Um nome
+            ofensivo ou que se passe por outra pessoa é recusado.
+          </p>
+        </Question>
+
+        <Question q="Como funcionam as gemas e as skins?">
+          <p>
+            As gemas vêm dos pacotes de gemas e do Starter Bundle na loja, e também de
+            conquistas, missões semanais e da liga. Gaste-as em skins de cubo em{" "}
+            <strong>Skins</strong>; uma skin que você tem é sua em todos os aparelhos em que
+            você entra na conta, e funciona em todas as fases. As skins mudam só a aparência do
+            seu cubo, nunca a sua pontuação.
+          </p>
+        </Question>
+
+        <Question q="Por que vejo anúncios?">
+          <p>
+            Não há nenhum nas suas primeiras partidas, e nunca durante uma partida. Depois disso,
+            um anúncio curto pode aparecer de vez em quando ao sair da tela de resultados; é
             assim que o jogo continua gratuito. A assinatura <strong>No Ads</strong> da loja, ou
             os 30 dias sem anúncios do Starter Bundle, desligam esses anúncios.
           </p>
@@ -215,6 +256,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="Como ligo ou desligo os lembretes?">
+          <p>
+            Toque no botão do sino em <strong>Settings</strong>. Os lembretes são agendados pelo
+            próprio celular, no máximo uns dois por dia no começo e menos depois disso; as
+            configurações de notificação do seu celular também podem desligá-los.
+          </p>
+        </Question>
+
         <Question q="Como mudo minha escolha de publicidade?">
           <p>
             <strong>Settings</strong> › <strong>Ad privacy choices</strong>. O botão aparece
@@ -226,7 +275,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> › <strong>Delete account</strong> (aparece depois que
             você entra em uma conta). Os detalhes estão em{" "}
-            <Link href={localePath("pt", "/delete-account#balance-buddies")}>
+            <Link href={localePath("pt", "/delete-account#beat-bash")}>
               excluir sua conta e seus dados
             </Link>
             .
@@ -235,8 +284,10 @@ const doc: LegalDoc = {
 
         <Question q="O jogo funciona offline?">
           <p>
-            Sim. Todo quebra-cabeça roda no seu celular sem conexão, e seu progresso é enviado
-            quando você volta a ficar online. Anúncios, a loja e o login precisam de conexão.
+            Sim, depois que a fase está no seu celular. As fases que vêm com o app funcionam
+            sem conexão, assim como qualquer fase que você já baixou. Seu progresso e suas
+            partidas são enviados quando você volta a ficar online. Fases novas, os rankings, a
+            loja, os anúncios e o login precisam de conexão.
           </p>
         </Question>
       </div>
@@ -247,8 +298,8 @@ const doc: LegalDoc = {
 
       <h2>Como relatar um problema de segurança</h2>
       <p>
-        Se você encontrou um jeito de quebrar a economia, ler o progresso salvo de outro jogador
-        ou acessar de alguma outra forma algo que não deveria, conte para nós em{" "}
+        Se você encontrou um jeito de quebrar a economia, ler o progresso salvo de outro jogador,
+        colocar no ranking uma pontuação que não foi jogada ou acessar de alguma outra forma algo que não deveria, conte para nós em{" "}
         <a href={mailto(mail.security)}>{site.email}</a> antes de contar para qualquer outra
         pessoa. Não tomaremos nenhuma medida contra você por relatar algo de boa-fé.
       </p>

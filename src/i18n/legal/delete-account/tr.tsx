@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.tr.mail;
 const label = gameTextFor("tr").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own Turkish labels, so
@@ -38,14 +38,14 @@ const doc: LegalDoc = {
           o cihazdaki kopyayı kaldırır.
         </p>
         <p className="mt-2">
-          {bb}&rsquo;de: <strong>Settings</strong> › <strong>Delete account</strong>.{" "}
-          <a href="#balance-buddies">5. bölüme</a> bak.
+          {bb}&rsquo;te: <strong>Settings</strong> › <strong>Delete account</strong>.{" "}
+          <a href="#beat-bash">5. bölüme</a> bak.
         </p>
 
       </Summary>
       <p>
         İki oyun ayrı hesapları olan ayrı uygulamalardır: birini silmek diğerine dokunmaz. 1-4.
-        bölümler {game} ile ilgilidir; <a href="#balance-buddies">5. bölüm</a> {bb} ile
+        bölümler {game} ile ilgilidir; <a href="#beat-bash">5. bölüm</a> {bb} ile
         ilgilidir.
       </p>
 
@@ -145,11 +145,12 @@ const doc: LegalDoc = {
         kaldırılmasını istiyorsan onlardan istemen gerekir.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Oyunun içinden sil</h3>
       <ol>
         <li>
-          {bb}&rsquo;i aç ve ana menüde <strong>Settings</strong>&rsquo;e (Ayarlar) dokun.
+          {bb}&rsquo;i aç ve ana menüde <strong>Settings</strong>&rsquo;e (Ayarlar; dişli tuşu)
+          dokun.
         </li>
         <li>
           Giriş yapmadıysan önce Google ya da Apple ile giriş yap. Böylece ilerlemen o girişe
@@ -179,8 +180,20 @@ const doc: LegalDoc = {
           izni Apple nezdinde iptal edilir.
         </li>
         <li>
-          Sunucularımızdaki kayıtlı ilerlemen: çözülen bulmacalar, en iyi hamle ve yıldızlar,
-          ipuçların, açılmış ipucu adımları ve reklamsız süren.
+          Sunucularımızdaki kayıtlı ilerlemen: her bölümdeki en iyi sonuçların, mücevherlerin,
+          açtığın ve taktığın kaplamalar ve reklamsız süren.
+        </li>
+        <li>
+          Haftalık ve tüm zamanlar, her sıralamadaki koşuların ve yerlerin, genel
+          sıralamalardaki kaydın.
+        </li>
+        <li>
+          Herkese açık profilin ve takma adın; ad, başkalarının alabilmesi için serbest
+          bırakılır.
+        </li>
+        <li>
+          Başarım kaydın: rozetler, unvanlar, görevler, lig durumu ve bunların sayıldığı
+          toplamlar.
         </li>
         <li>Sildiğin cihazda kayıtlı ilerleme.</li>
       </ul>
@@ -212,12 +225,25 @@ const doc: LegalDoc = {
           adına dokun. Eski ad serbest bırakılır ve sıralamada yenisi görünür.
         </li>
         <li>
-          <strong>{bb}&rsquo;de reklam onayını geri çek</strong>: <strong>Settings</strong> ›{" "}
+          <strong>{bb}&rsquo;te reklam onayını geri çek</strong>: <strong>Settings</strong> ›{" "}
           <strong>Ad privacy choices</strong>.
         </li>
         <li>
           <strong>{bb}&rsquo;i buluta kaydetmeyi durdur</strong>: <strong>Settings</strong> ›{" "}
           <strong>Sign out</strong> (çıkış yap). Cihaz yeni bir misafir olarak devam eder.
+        </li>
+        <li>
+          <strong>{bb} takma adını değiştir</strong>: ana menüdeki profil tuşu. Eski ad serbest
+          bırakılır ve sıralamalarda yenisi görünür.
+        </li>
+        <li>
+          <strong>{bb}&rsquo;in sıralamalarından çık</strong>: bize yaz; hesabının geri kalanını
+          koruyarak koşularını ve profilini sıralamalardan kaldıralım.
+        </li>
+        <li>
+          <strong>{bb}&rsquo;in indirilen bölümlerini temizle</strong>: <strong>Settings</strong>{" "}
+          › <strong>Downloaded levels</strong> yanındaki <strong>Clear</strong>. Bu yalnızca
+          telefonunda yer açar; bölümler bir sonraki oynayışında yeniden indirilir.
         </li>
       </ul>
       <p>

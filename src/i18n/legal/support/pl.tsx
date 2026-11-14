@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pl.mail;
 const label = gameTextFor("pl").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of support/en.tsx. Button names are the game's own Polish labels. Questions
@@ -17,7 +17,7 @@ const bb = balanceBuddies.name;
  */
 const doc: LegalDoc = {
   title: "Pomoc",
-  description: `Pomoc w grach ${game} i ${bb}: utracony postęp, zakupy, podpowiedzi, reklamy i konta.`,
+  description: `Pomoc w grach ${game} i ${bb}: utracony postęp, zakupy, wyczucie rytmu, reklamy i konta.`,
   intro: `Coś nie działa w grze ${game} albo ${bb}? Napisz do nas. Czyta to prawdziwy człowiek.`,
   Body: () => (
     <>
@@ -159,12 +159,12 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: częste pytania</h2>
+      <h2 id="beat-bash">{bb}: częste pytania</h2>
 
       <div className="not-prose">
         <Question q="Po ponownej instalacji straciłem postępy.">
           <p>
-            Twoje postępy są zapisywane w chmurze od pierwszej zagadki, na anonimowym koncie
+            Twoje postępy są zapisywane w chmurze od pierwszego podejścia, na anonimowym koncie
             tego urządzenia. Ponowna instalacja zaczyna nowe. Żeby przenosić postępy między
             instalacjami lub telefonami, otwórz <strong>Settings</strong> i zaloguj się przez
             Google lub Apple. Zaloguj się tym samym dostawcą w nowej instalacji, a postępy
@@ -182,25 +182,65 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="Jak działają podpowiedzi?">
+        <Question q="Stuknięcia wydają się spóźnione albo nuty nie trafiają w rytm.">
           <p>
-            Zaczynasz z dziesięcioma. Gdy masz mniej niż dziesięć, co cztery godziny jedna
-            wraca sama. Podpowiedź pokazuje świecącego ducha tam, gdzie powinien trafić
-            następny kumpel; opłacony krok zostaje odkryty za darmo przy kolejnej próbie i na
-            innych urządzeniach.
+            Słuchawki i głośniki Bluetooth dodają własne opóźnienie, często około jednej piątej
+            sekundy, którego gra nie widzi. Spróbuj głośnika telefonu albo słuchawek
+            przewodowych. Tryby oszczędzania baterii też mogą powodować zacięcia; wyłączenie ich
+            na czas gry pomaga.
           </p>
           <p>
-            Możesz też obejrzeć krótki film, by dostać dwie kolejne, albo kupić pakiet w
-            sklepie. Każdą zagadkę da się rozwiązać bez nich.
+            Jeśli na głośniku telefonu nadal coś jest nie tak, napisz do nas, podając model
+            telefonu: na tej podstawie dostrajamy synchronizację.
           </p>
         </Question>
 
-        <Question q="Dlaczego widzę reklamy między zagadkami?">
+        <Question q="Poziom nie chce się pobrać.">
           <p>
-            W pierwszych ośmiu zagadkach nie ma żadnych i nigdy w trakcie zagadki. Potem po co
-            drugiej rozwiązanej zagadce może się pojawić krótka reklama; dzięki temu gra jest
-            darmowa. Subskrypcja <strong>No Ads</strong> w sklepie albo 30 dni bez reklam ze
-            Starter Bundle je wyłączają.
+            Większość poziomów pobiera się przy pierwszej grze, więc raz potrzebują połączenia.
+            Jeśli na przycisku widać <strong>Try again</strong> (spróbuj ponownie), pobieranie
+            zostało przerwane: sprawdź połączenie i go dotknij. Jeśli w telefonie brakuje
+            miejsca, zwolnij trochę; <strong>Settings</strong> › <strong>Clear</strong> obok{" "}
+            <strong>Downloaded levels</strong> usuwa już pobrane poziomy (wrócą, gdy znów w nie
+            zagrasz).
+          </p>
+        </Question>
+
+        <Question q="Dlaczego mojego wyniku nie ma w rankingu?">
+          <p>
+            Każde podejście jest odtwarzane przez nasz serwer z jego stuknięć, zanim trafi do
+            rankingu, a do tego potrzebne jest połączenie. Podejście rozegrane offline czeka na
+            telefonie i zostaje wysłane, gdy znów będziesz online, przez maksymalnie 14 dni.
+            Ranking pokazuje tylko twoje najlepsze podejście w danym tygodniu lub w ogóle, więc
+            słabsze podejście niczego w nim nie zmienia.
+          </p>
+        </Question>
+
+        <Question q="Jak zmienić pseudonim?">
+          <p>
+            Dotknij przycisku profilu w menu głównym, wpisz nową nazwę i dotknij{" "}
+            <strong>Save</strong> (zapisz). Nazwa ma od 3 do 16 znaków: liter, cyfr,{" "}
+            <code>_</code> lub <code>-</code>, musi być unikalna i można ją zmieniać raz
+            dziennie. Nazwa obraźliwa lub podszywająca się pod kogoś zostanie odrzucona.
+          </p>
+        </Question>
+
+        <Question q="Jak działają klejnoty i skórki?">
+          <p>
+            Klejnoty pochodzą z pakietów klejnotów i Starter Bundle w sklepie oraz z osiągnięć,
+            cotygodniowych zadań i ligi. Wydajesz je na skórki kostki w{" "}
+            <strong>Skins</strong>; skórka, którą masz, jest twoja na każdym urządzeniu, na
+            którym się zalogujesz, i działa na każdym poziomie. Skórki zmieniają tylko wygląd
+            kostki, nigdy wynik.
+          </p>
+        </Question>
+
+        <Question q="Dlaczego widzę reklamy?">
+          <p>
+            W pierwszych podejściach nie ma żadnych i nigdy w trakcie podejścia. Potem od czasu
+            do czasu, gdy opuszczasz ekran wyników, może się pojawić krótka reklama; dzięki temu
+            gra jest darmowa. Subskrypcja <strong>No Ads</strong> w sklepie albo 30 dni bez
+            reklam ze Starter Bundle je wyłączają.
           </p>
         </Question>
 
@@ -221,6 +261,14 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="Jak włączyć lub wyłączyć przypomnienia?">
+          <p>
+            Dotknij przycisku z dzwonkiem w <strong>Settings</strong>. Przypomnienia planuje sam
+            telefon, najwyżej kilka dziennie na początku i rzadziej później; możesz je też
+            wyłączyć w ustawieniach powiadomień telefonu.
+          </p>
+        </Question>
+
         <Question q="Jak zmienić wybór dotyczący reklam?">
           <p>
             <strong>Settings</strong> › <strong>Ad privacy choices</strong>. Przycisk pojawia
@@ -232,7 +280,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> › <strong>Delete account</strong> (widoczne po
             zalogowaniu). Szczegóły znajdziesz w{" "}
-            <Link href={localePath("pl", "/delete-account#balance-buddies")}>
+            <Link href={localePath("pl", "/delete-account#beat-bash")}>
               usuwaniu konta i danych
             </Link>
             .
@@ -241,8 +289,10 @@ const doc: LegalDoc = {
 
         <Question q="Czy gra działa offline?">
           <p>
-            Tak. Każda zagadka działa na telefonie bez połączenia, a postępy są wysyłane, gdy
-            znów będziesz online. Reklamy, sklep i logowanie wymagają połączenia.
+            Tak, gdy poziom jest już na telefonie. Poziomy dołączone do aplikacji działają bez
+            połączenia, podobnie jak każdy już pobrany poziom. Postępy i podejścia są wysyłane,
+            gdy znów będziesz online. Nowe poziomy, rankingi, sklep, reklamy i logowanie
+            wymagają połączenia.
           </p>
         </Question>
       </div>
@@ -253,7 +303,8 @@ const doc: LegalDoc = {
 
       <h2>Zgłaszanie problemu z bezpieczeństwem</h2>
       <p>
-        Jeśli znasz sposób na złamanie ekonomii gry, odczytanie zapisu innego gracza albo
+        Jeśli znasz sposób na złamanie ekonomii którejś z gier, odczytanie zapisu innego
+        gracza, umieszczenie w rankingu wyniku, który nie został zagrany, albo
         dostanie się w inny sposób do czegoś, do czego nie powinno być dostępu, napisz do nas na{" "}
         <a href={mailto(mail.security)}>{site.email}</a>, zanim powiesz o tym komukolwiek
         innemu. Nie podejmiemy żadnych kroków przeciwko osobie, która zgłasza coś w dobrej

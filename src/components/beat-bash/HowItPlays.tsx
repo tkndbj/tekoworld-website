@@ -1,20 +1,20 @@
 import Image from "next/image";
 import { Rich } from "@/i18n/rich";
 import { getText } from "@/i18n/server";
-import { steps } from "@/lib/balance-buddies";
+import { steps } from "@/lib/beat-bash";
 
 /** The loop in three beats, each with its screenshot in a phone; alternating sides, stacked on a phone. */
 export async function HowItPlays() {
   const { locale, t } = await getText();
-  const p = t.balanceBuddies.play;
+  const p = t.beatBash.play;
 
   return (
     <section id="play" className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="reveal max-w-2xl">
           <p className="kicker">{p.kicker}</p>
-          <h2 className="font-buddies mt-4 text-4xl sm:text-5xl">
-            <Rich value={p.title} locale={locale} hl="text-buddies" />
+          <h2 className="font-beat mt-4 text-4xl sm:text-5xl">
+            <Rich value={p.title} locale={locale} hl="text-beat" />
           </h2>
           <p className="mt-5 text-lg text-ink-2">{p.body}</p>
         </div>
@@ -29,12 +29,12 @@ export async function HowItPlays() {
             >
               <div>
                 <span
-                  className="font-buddies text-7xl leading-none"
+                  className="font-beat text-7xl leading-none"
                   style={{ color: s.color, textShadow: `0 0 30px ${s.color}` }}
                 >
                   {s.n}
                 </span>
-                <h3 className="font-buddies mt-4 text-3xl sm:text-4xl">{p.steps[s.id].title}</h3>
+                <h3 className="font-beat mt-4 text-3xl sm:text-4xl">{p.steps[s.id].title}</h3>
                 <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-2">{p.steps[s.id].body}</p>
               </div>
               <div className="relative mx-auto w-full max-w-[17rem]">

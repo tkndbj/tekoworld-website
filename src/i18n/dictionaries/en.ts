@@ -1,4 +1,4 @@
-import { balanceBuddies, gemfire, placeName, site } from "@/lib/site";
+import { beatBash, gemfire, placeName, site } from "@/lib/site";
 import { rich } from "@/i18n/rich-text";
 
 /**
@@ -13,8 +13,8 @@ import { rich } from "@/i18n/rich-text";
 const en = {
   site: {
     tagline: "Mobile games with fire in them.",
-    description: `${site.company} is an independent mobile game studio. Home of ${gemfire.name}, the match-3 tower-defence game where every match fires a turret, and ${balanceBuddies.name}, the chill balance puzzle.`,
-    keywords: ["mobile game studio", "match-3 tower defence", "balance puzzle", "mobile games", "indie game studio"],
+    description: `${site.company} is an independent mobile game studio. Home of ${gemfire.name}, the match-3 tower-defence game where every match fires a turret, and ${beatBash.name}, the neon rhythm arcade game.`,
+    keywords: ["mobile game studio", "match-3 tower defence", "rhythm game", "mobile games", "indie game studio"],
     ogAlt: `${site.company}: turrets on a castle wall firing at a skeleton horde over a gem board.`,
     skip: "Skip to content",
   },
@@ -42,7 +42,7 @@ const en = {
     studio: "Studio",
     smallPrint: "The small print",
     copyright: (year: number) =>
-      `© ${year} ${site.entity}, trading as ${site.company}. ${gemfire.name}, ${balanceBuddies.name} and their artwork are the property of ${site.company}.`,
+      `© ${year} ${site.entity}, trading as ${site.company}. ${gemfire.name}, ${beatBash.name} and their artwork are the property of ${site.company}.`,
   },
 
   /** Offered on a page in another language when the browser prefers this one. Written in this language. */
@@ -90,38 +90,38 @@ const en = {
     hero: {
       chip: "Independent mobile game studio",
       title: rich("We make games", "\n", "with ", { hl: "fire" }, " in them."),
-      body: `${site.company} builds small, mechanically honest games for the phone in your pocket. ${gemfire.name} is a match-3 board bolted to a castle wall, where every match fires a turret. ${balanceBuddies.name} is the quiet one: drop the buddies until everything hangs level.`,
+      body: `${site.company} builds small, mechanically honest games for the phone in your pocket. ${gemfire.name} is a match-3 board bolted to a castle wall, where every match fires a turret. ${beatBash.name} is the one with a beat: tap in time and climb neon towers to the music.`,
       explore: "See our games",
       about: "About the studio",
-      stats: ["games in the forge", "platforms", "puzzles to balance", "skeletons to stop"],
+      stats: ["games in the forge", "platforms", "levels to climb", "skeletons to stop"],
     },
     ticker: [
       gemfire.name,
       "Match-3 tower defence",
-      balanceBuddies.name,
-      "Chill balance puzzles",
+      beatBash.name,
+      "Neon rhythm arcade",
       "Android",
       "iOS",
       site.company,
       "Hold the wall",
-      "Find the balance",
+      "Hit the beat",
     ],
     games: {
       kicker: "Our games",
       title: rich("Two games. ", { hl: "All in." }),
-      body: "We ship one game at a time and keep working on each after launch. One is loud, one is calm, and both are built on real rules.",
+      body: "We ship one game at a time and keep working on each after launch. One is a siege, one is a song, and both are built on real rules.",
       view: "View game",
       gemfire: {
         alt: `${gemfire.name} key art: four turrets on a castle wall firing at a skeleton army over a gem board.`,
         status: "Out now on Android and iOS",
       },
-      balanceBuddies: {
-        alt: `${balanceBuddies.name} key art: a wobbly tower of colourful monster buddies against a blue sky.`,
+      beatBash: {
+        alt: `${beatBash.name} key art: the game's logo beside a neon tower, a glowing cube hopping up its steps.`,
         status: "Coming soon",
       },
       nextKicker: "Slot 03",
       nextTitle: "The next one",
-      nextBody: `Everything we learn from ${gemfire.name} and ${balanceBuddies.name} goes into what comes after them. When there is something worth showing, it will show up here first.`,
+      nextBody: `Everything we learn from ${gemfire.name} and ${beatBash.name} goes into what comes after them. When there is something worth showing, it will show up here first.`,
       sealed: "Sealed",
     },
     studio: {
@@ -326,118 +326,159 @@ const en = {
     },
   },
 
-  balanceBuddies: {
-    genre: "Chill balance puzzle",
-    pitch: "Drop the buddies. Find the balance. Breathe out.",
-    description: `${balanceBuddies.name} is a calm balance puzzle game. Drag the buddies from the tray onto mobiles, seesaws, Ferris wheels, springs and rafts until everything hangs level and holds still. Real maths, real physics, no timers and no way to fail.`,
-    ogAlt: `${balanceBuddies.name}: a happy tower of colourful monster buddies against a blue sky.`,
+  beatBash: {
+    genre: "Rhythm arcade",
+    pitch: "Every jump is a note. Every landing is a beat.",
+    description: `${beatBash.name} is a neon rhythm arcade game. Tap on the beat to hop up towers that turn to the music, and every landing plays the next note of the song. Chain Perfects into huge combos as the tempo climbs to 200 BPM and beyond, and top the weekly leaderboards.`,
+    ogAlt: `${beatBash.name}: the game's logo beside a neon tower, a glowing cube hopping up its steps.`,
     hero: {
-      body: "Every puzzle is a contraption that will not sit still: a hanging mobile, a seesaw, a Ferris wheel, a bar on two springs, a raft on the water. Drag the buddies up from the tray and drop each one where it balances. No clock, no game over, just the quiet moment when everything comes level.",
-      chips: ["Free to play", "Android 8.0+", "iOS 15+", "No timers", "No fail state", "Plays offline"],
-      stats: ["balance puzzles", "kinds of contraption", "hints to start", "timers"],
-      shotAlt: `${balanceBuddies.name}, First Swing: three buddies hanging from a two-tier mobile at sunset.`,
-      bannerAlt: `${balanceBuddies.name} key art: a wobbly tower of colourful monster buddies beside the game's logo, in a blue sky full of clouds.`,
+      body: "A tower turns one step per beat. Tap and your cube hops, landing exactly one beat later on the step in front of it, and that landing plays the next note of the song. Hit the rhythm and you are making the music. Every song starts calm and speeds up, stage by stage, until you are flying.",
+      chips: ["Free to play", "Android 8.0+", "iOS 15+", "One-tap controls", "No lives", "Original music"],
+      stats: ["levels", "worlds", "BPM at the top", "lives to lose"],
+      shotAlt: `${beatBash.name}, Starlight Spire: a cube landing a Flawless hop on a neon tower, a combo of 40 at x3 at the bottom.`,
+      bannerAlt: `${beatBash.name} key art: the game's chunky yellow and white logo beside a neon tower, a glowing cube hopping up its coloured steps.`,
     },
     play: {
       kicker: "How it plays",
-      title: rich("Drag. Drop. ", { hl: "Balance." }),
-      body: "One tray of buddies, one contraption, and one right answer, which the physics tells you about the moment you find it.",
+      title: rich("Tap. Land. ", { hl: "Make the music." }),
+      body: "One finger, one beat, and a song that only plays as well as you do.",
       steps: {
-        drag: {
-          title: "Pick a buddy",
-          body: "Every puzzle starts with a tray of buddies at the bottom of the screen, each with its weight printed on it. Drag one up and drop it where you think it belongs.",
-          alt: "Little Builder: number blocks and a little house on a wooden beam balanced on a rock.",
+        tap: {
+          title: "Tap to hop",
+          body: "Every tap is a hop that lands one beat later on whatever step the tower has turned in front of you. Tap again in mid-air to clear a gap. Walk into a step that is too high, or fall off the edge, and the run is over.",
+          alt: "Crescendo: the cube hopping up a tower of golden light.",
         },
-        balance: {
-          title: "Find the balance",
-          body: "Hang it from a hook, sit it on a peg, float it on a raft. Every contraption follows the real rule: on a mobile, weight times distance has to match on both sides. The meter at the top tells you how close you are.",
-          alt: "First Swing: a hanging mobile with three buddies on numbered hooks and a balance meter at the top.",
+        beat: {
+          title: "Land on the beat",
+          body: "Land within a hair of the beat for a PERFECT, or right at its heart for a FLAWLESS. Every landing plays the next note of the song, scheduled to the sample, so a perfect run sounds exactly like the track.",
+          alt: "Breakneck: a Flawless landing on a tesla tower in an electric storm.",
         },
-        settle: {
-          title: "Let it settle",
-          body: "When everything is level and holds still for a moment, the puzzle is solved. Fewer moves earn more stars, and anything that falls off simply glides back to the tray.",
-          alt: "Springy: buddies on a bar hung from two springs that stretch by different amounts.",
+        combo: {
+          title: "Chain the combo",
+          body: "Perfects in a row climb the combo ladder: OVERDRIVE, HYPERDRIVE, STARBURST and SUPERNOVA, multiplying your score up to x5, while your cube's trail grows with every tier. Keep it going to 250 and the bar burns rainbow.",
+          alt: "Phantom Drift: a combo of 83 at x4, STARBURST, on a dark phonk tower.",
         },
       },
     },
-    contraptions: {
-      kicker: "The contraptions",
-      title: rich("Six ways to ", { hl: "tip the scales." }),
-      body: "Each one is a small lesson in real physics, and the later puzzles mix them: mystery crates, wind, ice, thorns and conveyor belts.",
+    levels: {
+      kicker: "The levels",
+      title: rich("Three worlds. ", { hl: "One beat." }),
+      body: "Every level has its own song, its own tower and its own skies, and every song speeds up as you climb: from a calm start to 200 BPM, then 210 and 220 for anyone still standing.",
+      worlds: {
+        helix: "Helix Tower",
+        sunset: "Sunset Drive",
+        vertigo: "Vertigo",
+      },
       items: {
-        mobile: {
-          title: "Mobiles",
-          body: "Bars hanging from bars. Weight times distance has to cancel out on every one of them.",
-          alt: "A two-tier mobile with buddies hanging from numbered hooks.",
+        starlightSpire: {
+          body: "The original neon climb, where it all starts.",
+          alt: "Starlight Spire: a neon crystal tower with glowing coloured steps.",
         },
-        seesaw: {
-          title: "Seesaws",
-          body: "Stone, wood and metal blocks on a real tilting plank. Metal is heavier than it looks.",
-          alt: "Heavy Metal: a wooden seesaw on a stand with a metal block at one end.",
+        phantomDrift: {
+          body: "Dark drift phonk with screaming 808s, and gaps everywhere.",
+          alt: "Phantom Drift: a chrome tower in a violet city at night.",
         },
-        wheel: {
-          title: "Ferris wheels",
-          body: "Riders on a turning wheel. It only comes to rest level when their weights cancel around the hub.",
-          alt: "Ferris Wheel: two buddies riding a wheel that has swung off level.",
+        bassquake: {
+          body: "A tower of speakers whose cones throw with the bass.",
+          alt: "Bassquake: a speaker column with amp-case steps, glowing green.",
         },
-        spring: {
-          title: "Springs",
-          body: "A bar on two springs of different stiffness. Load it until both stretch by exactly the same amount.",
-          alt: "Springy: buddies on a bar hung from two coiled springs.",
+        breakneck: {
+          body: "Drum & bass in an electric storm. Lightning strikes on the drops.",
+          alt: "Breakneck: a tesla tower struck by lightning.",
         },
-        raft: {
-          title: "Rafts",
-          body: "Crates on a raft that really floats. Load it so it rides level on the water.",
-          alt: "Lazy Raft: stone and wooden crates piled on a raft floating on calm water.",
+        crescendo: {
+          body: "Play the piano through a journey from heaven to hell, in thirteen chapters.",
+          alt: "Crescendo: a pillar of golden light rising through the clouds.",
         },
-        balloon: {
-          title: "Balloons",
-          body: "Balloons pull up instead of down. They count against the weight, and they are the trick in more than one puzzle.",
-          alt: "Up and Away: two balloons and a buddy hanging from a tilted bar.",
+        odyssey: {
+          body: "Be the war drummer across a thirteen-chapter adventure.",
+          alt: "Odyssey: a tower of war drums over a battlefield of banners.",
+        },
+        ironheart: {
+          body: "A clockwork reactor whose gears tick and pistons stamp on the beat.",
+          alt: "Ironheart: a factory tower of gears and girders over molten fire.",
+        },
+        jackpot: {
+          body: "A casino tower of poker chips, slot reels and a spinning roulette wheel.",
+          alt: "Jackpot: a tower of poker chips and slot machines in neon Vegas.",
+        },
+        jadeSerpent: {
+          body: "Tribal jungle drum & bass in a temple coiled by a stone serpent.",
+          alt: "Jade Serpent: a mossy temple tower wrapped by a stone serpent beside a waterfall.",
+        },
+        leviathan: {
+          body: "Rise from the trench to the surface while sea monsters surge in on the drops.",
+          alt: "Leviathan: a bone spine tower in the deep sea, glowing with bioluminescence.",
+        },
+        kaleidofunk: {
+          body: "70s funk, where everything on the tower dances a new move on every drop.",
+          alt: "Kaleidofunk: a funk tower with mirror balls and speakers under a giant disco ball.",
+        },
+        sunsetDrive: {
+          body: "Race down a synthwave highway, hopping spikes and gaps to the beat.",
+          alt: "Sunset Drive: a neon track running toward a synthwave sun.",
+        },
+        gravityRiot: {
+          body: "A hand-built level where you jump, fly and flip gravity to the beat.",
+          alt: "Gravity Riot: a glowing wave trail weaving between pink spikes over a neon city.",
         },
       },
+      more: "There are more levels than these, and new ones are downloaded as they come out, without updating the app.",
     },
-    hints: {
-      kicker: "Stuck?",
-      title: rich("A hint, ", { hl: "never a wall." }),
-      body: "A hint shows a glowing ghost exactly where the next buddy goes. A step you have revealed stays revealed, on a retry and on your other phone.",
-      points: [
-        "Ten hints to start, and one comes back every four hours.",
-        "Watch a short video for two more, whenever you like.",
-        "Or buy a pack. Every puzzle can be solved without one.",
+    mastery: {
+      kicker: "Mastery",
+      title: rich("Easy to play. ", { hl: "Hard to master." }),
+      body: "Runs never end with a FAILED screen, just a score to beat. And for the players who live on the beat, there is a lot to chase.",
+      items: [
+        {
+          badge: "S++",
+          title: "Grades and flow",
+          body: "Every run is graded from D to S++ on your accuracy. Chain Flawless hits in one unbroken combo to enter a flow state, from 1 up to 6.",
+        },
+        {
+          badge: "#1",
+          title: "Leaderboards",
+          body: "A weekly and an all-time board for every level, plus an overall board for all of them combined. Pick your own nickname and see where you stand.",
+        },
+        {
+          badge: "119",
+          title: "Achievements",
+          body: "Badges in five rarities, titles to wear on the boards, weekly quests and a league that pays in gems. Some of them only a handful of players will ever own.",
+        },
+        {
+          badge: "26",
+          title: "Cube skins",
+          body: "Dress your cube as a die, a galaxy, a storm in a box, a puzzle cube that really turns, and more. Every skin works in every level.",
+        },
       ],
-      hintAlt: "A magnifying glass with a play button: watch a video for hints.",
-      noAdsAlt: "A soft cushion with a crossed-out AD sign: the No Ads subscription.",
-      noAds: "No Ads, monthly",
-      noAdsBody: "Turns off the adverts between puzzles. Cancel any time from your store account.",
     },
     promises: {
       kicker: "Fair play",
-      title: rich("Calm, ", { hl: "on purpose." }),
+      title: rich("Built on ", { hl: "the beat." }),
       list: {
-        timers: {
-          title: "No timers, no game over",
-          body: "Nothing counts down and nothing can be lost. Whatever falls off glides back to the tray, so you can try again straight away.",
+        lives: {
+          title: "No lives, no waiting",
+          body: "Nothing to refill and no timers between runs. A run that ends shows your score, and the next one starts with a tap.",
         },
-        real: {
-          title: "Real maths, real physics",
-          body: "Every puzzle is solved by the actual rule, the lever law, Hooke's law or buoyancy, not by guessing what the designer had in mind.",
+        sync: {
+          title: "In sync, to the sample",
+          body: "The game runs on the audio clock and judges each tap at the moment your finger touched the screen, not when the next frame happened to draw.",
         },
         ads: {
           title: "Adverts that keep out of the way",
-          body: "None in your first eight puzzles, never in the middle of one, and no banners. After that a short advert may play between puzzles, and a No Ads subscription switches them off.",
+          body: "None in your first runs, never during one, and no banners. After that a short advert may play now and then as you leave the results screen, and a No Ads subscription switches them off.",
         },
-        offline: {
-          title: "Plays without a signal",
-          body: "Every puzzle runs on your phone. Adverts, the shop and cloud saving need a connection; the puzzles do not.",
+        fair: {
+          title: "Boards you can trust",
+          body: "Our server replays every run tap by tap before it is ranked, so the score on the board is the score that was really played.",
         },
         save: {
           title: "Your progress, kept safe",
-          body: "Progress is backed up from your first puzzle under an anonymous account. Sign in with Google or Apple to carry it to another phone.",
+          body: "Progress is backed up from your first run under an anonymous account. Sign in with Google or Apple to carry it to another phone.",
         },
-        sound: {
-          title: "Soft on the ears",
-          body: "Gentle sounds tuned to the same musical key, and calm music, made for the sofa at the end of a long day.",
+        downloads: {
+          title: "New levels, no update",
+          body: "New levels are downloaded the first time you play them and then stay on your phone. You can clear them from Settings whenever you need the space.",
         },
       },
     },
@@ -452,27 +493,27 @@ const en = {
       items: [
         {
           q: "Does it cost anything?",
-          a: `No. ${balanceBuddies.name} is free, and every puzzle can be solved without spending anything. You can buy extra hints, or a subscription that switches the adverts off.`,
+          a: `No. ${beatBash.name} is free, and every level can be played without spending anything. You can buy gems for cube skins, a Starter Bundle, or a subscription that switches the adverts off.`,
         },
         {
           q: "Are there adverts?",
-          a: "Yes, gently. There are none in your first eight puzzles and never during one. After that, a short advert may play after every second puzzle you finish. Videos for extra hints are always your choice, and the No Ads subscription, or the Starter Bundle's 30 ad-free days, turns the rest off.",
+          a: "Yes, gently. None in your first runs, never during a run, and no banners. After that, a short advert may play now and then as you leave the results screen. The No Ads subscription, or the Starter Bundle's 30 ad-free days, turns them off.",
         },
         {
-          q: "What if I get stuck?",
-          a: "Use a hint. It shows a glowing ghost where the next buddy goes. You start with ten, one comes back every four hours, and a short video gives you two more.",
+          q: "Should I wear headphones?",
+          a: "It helps. Every landing plays a note in time with the song, and the game allows for your phone's own audio delay, but Bluetooth headphones add a delay of their own that no game can see. Wired headphones or the phone's speaker are the most precise.",
         },
         {
           q: "Do I need an account or a connection?",
-          a: "Neither. Every puzzle runs on your phone with no signal. An anonymous account backs up your progress; sign in with Google or Apple only if you want to play on another device.",
+          a: "No account: an anonymous one backs up your progress, and you can sign in with Google or Apple to play on another device. The levels that come with the app play offline; a new level needs a connection once, to download. The leaderboards need one too.",
         },
         {
           q: "Will it run on my phone?",
-          a: "It needs Android 8.0 or iOS 15 and not much else.",
+          a: "It needs Android 8.0 or iOS 15.",
         },
         {
           q: "Is it suitable for children?",
-          a: "It is made for everyone. There is no chat, no messaging, and nothing about you that other players can see.",
+          a: "It is made for a general audience. There is no chat and no messaging. The only things other players can see are your nickname, your scores, and the badges and title you wear on the boards.",
         },
       ],
     },

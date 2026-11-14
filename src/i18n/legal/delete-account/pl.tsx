@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pl.mail;
 const label = gameTextFor("pl").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of delete-account/en.tsx. Button names are the game's own Polish labels, so
@@ -39,13 +39,13 @@ const doc: LegalDoc = {
         </p>
         <p className="mt-2">
           W {bb}: <strong>Settings</strong> › <strong>Delete account</strong>. Zobacz{" "}
-          <a href="#balance-buddies">sekcję 5</a>.
+          <a href="#beat-bash">sekcję 5</a>.
         </p>
 
       </Summary>
       <p>
         Obie gry to osobne aplikacje z osobnymi kontami: usunięcie jednej nie rusza drugiej.
-        Sekcje 1–4 dotyczą {game}; <a href="#balance-buddies">sekcja 5</a> dotyczy {bb}.
+        Sekcje 1–4 dotyczą {game}; <a href="#beat-bash">sekcja 5</a> dotyczy {bb}.
       </p>
 
       <h2 id="in-app">1. Usuń je w grze</h2>
@@ -145,11 +145,12 @@ const doc: LegalDoc = {
         chcesz ją usunąć, trzeba zwrócić się do nich.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Usuń je w grze</h3>
       <ol>
         <li>
-          Otwórz {bb} i dotknij <strong>Settings</strong> (Ustawienia) w menu głównym.
+          Otwórz {bb} i dotknij <strong>Settings</strong> (Ustawienia, przycisk z kołem
+          zębatym) w menu głównym.
         </li>
         <li>
           Jeśli nie jesteś zalogowany, najpierw zaloguj się przez Google lub Apple. Twoje
@@ -183,8 +184,19 @@ const doc: LegalDoc = {
           się przez Apple&rdquo; jest odwoływana w Apple.
         </li>
         <li>
-          Twoje postępy zapisane na naszych serwerach: rozwiązane zagadki, najlepsze wyniki i
-          gwiazdki, podpowiedzi, odkryte kroki podpowiedzi i czas bez reklam.
+          Twoje postępy zapisane na naszych serwerach: najlepsze wyniki na każdym poziomie,
+          klejnoty, odblokowane i noszone skórki oraz czas bez reklam.
+        </li>
+        <li>
+          Twoje podejścia i miejsca we wszystkich rankingach, tygodniowych i ogólnych, oraz
+          twój wpis w rankingach łącznych.
+        </li>
+        <li>
+          Twój publiczny profil i pseudonim, który staje się wolny dla innych graczy.
+        </li>
+        <li>
+          Zapis twoich osiągnięć: odznaki, tytuły, zadania, miejsce w lidze i sumy, z których
+          je liczono.
         </li>
         <li>Postępy zapisane na urządzeniu, z którego usuwasz konto.</li>
       </ul>
@@ -222,6 +234,20 @@ const doc: LegalDoc = {
         <li>
           <strong>Wyłączenie zapisu {bb} w chmurze</strong>: <strong>Settings</strong> ›{" "}
           <strong>Sign out</strong> (wyloguj). Urządzenie gra dalej jako nowy gość.
+        </li>
+        <li>
+          <strong>Zmiana pseudonimu w {bb}</strong>: przycisk profilu w menu głównym. Stary
+          pseudonim staje się wolny, a rankingi pokazują nowy.
+        </li>
+        <li>
+          <strong>Wyjście z rankingów {bb}</strong>: napisz do nas, a usuniemy twoje podejścia
+          i profil z rankingów, zostawiając resztę konta.
+        </li>
+        <li>
+          <strong>Usunięcie pobranych poziomów {bb}</strong>: <strong>Settings</strong> ›{" "}
+          <strong>Clear</strong> (wyczyść) obok <strong>Downloaded levels</strong> (pobrane
+          poziomy). To tylko zwalnia miejsce na telefonie; poziomy pobiorą się ponownie, gdy
+          znów w nie zagrasz.
         </li>
       </ul>
       <p>

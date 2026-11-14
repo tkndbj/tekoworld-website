@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { balanceBuddies, formatDate, gemfire, site } from "@/lib/site";
+import { beatBash, formatDate, gemfire, site } from "@/lib/site";
 import { Mark, Wordmark } from "@/components/ui/Wordmark";
 import { MobileNav } from "@/components/ui/MobileNav";
 import { LanguageMenu } from "@/components/ui/LanguageMenu";
@@ -11,7 +11,7 @@ function nav(t: Dictionary, locale: Locale) {
   return [
     { href: localePath(locale, "/#games"), label: t.nav.games },
     { href: localePath(locale, gemfire.path), label: gemfire.name },
-    { href: localePath(locale, balanceBuddies.path), label: balanceBuddies.name },
+    { href: localePath(locale, beatBash.path), label: beatBash.name },
     { href: localePath(locale, "/#studio"), label: t.nav.studio },
     { href: localePath(locale, "/support"), label: t.nav.support },
   ];

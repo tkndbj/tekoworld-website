@@ -1,10 +1,10 @@
 import { localePath } from "@/i18n/locales";
-import { Sources, buddiesSections, sections, type BuddiesUsed, type Used } from "@/i18n/legal/credits/sources";
+import { Sources, beatSections, sections, type BeatUsed, type Used } from "@/i18n/legal/credits/sources";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, site } from "@/lib/site";
+import { beatBash, gemfire, site } from "@/lib/site";
 
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 const used: Used = {
   craftpix:
@@ -21,12 +21,15 @@ const used: Used = {
     "Todas as palavras do jogo usam esta fonte. Publicada sob a SIL Open Font License; a cópia que distribuímos acrescenta letras acentuadas para nomes turcos, poloneses, tchecos e húngaros, e por isso tem outro nome.",
 };
 
-const buddiesUsed: BuddiesUsed = {
-  craftpix: "Os próprios buddies, do kit de jogo Onet, e os botões, painéis e ícones ao redor deles.",
-  envato:
-    "As pedras, tábuas, blocos de metal, bolas e gelo de um conjunto de blocos para jogos de física: tudo o que não é buddy e mesmo assim precisa ficar em equilíbrio.",
-  gameburp: "O clique dos botões, o estouro dos balões e o balanço da mola.",
-  lilita: "Cada palavra do jogo. Publicada sob a SIL Open Font License.",
+const beatUsed: BeatUsed = {
+  gabriel:
+    "As explosões e faíscas quando o seu cubo pousa, e o ruído a partir do qual são desenhados o fogo e a luz dos pilares.",
+  layerlab: "As artes de gemas na loja e na tela de skins.",
+  lilita: "As letras grandes dos menus. Publicada sob a SIL Open Font License.",
+  unbounded:
+    "As pontuações, as avaliações de acerto e o resto das palavras dos menus. Publicadas sob a SIL Open Font License.",
+  levelFonts:
+    "A fonte de título própria de cada fase: Audiowide, Cinzel, Almendra, Saira Stencil One, Orbitron, Bungee, Rubik Dirt, Iceberg, Creepster, Pirata One, Black Ops One e Shrikhand. Todas publicadas sob a SIL Open Font License.",
 };
 
 /** Translation of credits/en.tsx. */
@@ -61,28 +64,31 @@ const doc: LegalDoc = {
         <a href={localePath("pt", "/privacy")}>política de privacidade</a>.
       </p>
 
-      <h2 id="balance-buddies">{bb}</h2>
+      <h2 id="beat-bash">{bb}</h2>
 
       <h3>Arte</h3>
-      <Sources ids={buddiesSections.art} used={buddiesUsed} />
-      <p>Céus, colinas, água, mecanismos e a arte principal foram feitos para o jogo.</p>
+      <Sources ids={beatSections.art} used={beatUsed} />
+      <p>
+        As torres, o cubo, os céus, as criaturas, as skins e a arte principal foram feitos para
+        o jogo.
+      </p>
 
       <h3>Som e música</h3>
-      <Sources ids={buddiesSections.sound} used={buddiesUsed} />
       <p>
-        Os outros sons, os sinos suaves afinados em um único tom e a música foram criados ou
-        gravados para o jogo.
+        Todas as músicas, todos os instrumentos dos pousos e todos os efeitos sonoros do {bb}{" "}
+        foram feitos para o jogo.
       </p>
 
       <h3>Tipografia</h3>
-      <Sources ids={buddiesSections.type} used={buddiesUsed} />
+      <Sources ids={beatSections.type} used={beatUsed} />
 
       <h3>Software</h3>
       <p>
-        Feito com <strong>Unity</strong>, sobre o <strong>Google Firebase</strong>. Os anúncios
-        vêm do <strong>Google AdMob</strong>, e o consentimento é coletado pela User Messaging
-        Platform do Google. Veja a{" "}
-        <a href={localePath("pt", "/privacy#balance-buddies")}>política de privacidade</a>.
+        Feito com <strong>Unity</strong>, sobre o <strong>Google Firebase</strong>, com o{" "}
+        <strong>Upstash</strong> para os rankings e a <strong>Cloudflare</strong> para os
+        downloads. Os anúncios vêm do <strong>Google AdMob</strong>, e o consentimento é
+        coletado pela User Messaging Platform do Google. Veja a{" "}
+        <a href={localePath("pt", "/privacy#beat-bash")}>política de privacidade</a>.
       </p>
 
       <h2>Faltou alguém?</h2>

@@ -25,7 +25,7 @@ const grotesk = Space_Grotesk({
 });
 
 /*
- * Lilita One is Balance Buddies' own face (the game's UI is set in it), used only for that
+ * Lilita One is Beat Bash's own face (the game's menus are set in it), used only for that
  * game's name and headings so its page reads as the game rather than as the studio.
  */
 const lilita = Lilita_One({

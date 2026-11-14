@@ -4,20 +4,20 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.es.mail;
 const label = gameTextFor("es").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of support/en.tsx. Gemfire button names are the game's own Spanish labels;
- * Balance Buddies is English-only, so its button names stay in English.
+ * Beat Bash is English-only, so its button names stay in English.
  */
 const doc: LegalDoc = {
   title: "Ayuda",
-  description: `Ayuda con ${game} y ${bb}: progreso perdido, compras, pistas, anuncios y cuentas.`,
+  description: `Ayuda con ${game} y ${bb}: progreso perdido, compras, sincronización, anuncios y cuentas.`,
   intro: `¿Algo no funciona en ${game} o en ${bb}? Escríbenos. Lo lee una persona de verdad.`,
   Body: () => (
     <>
@@ -163,20 +163,18 @@ const doc: LegalDoc = {
         </Question>
       </div>
 
-      <h2 id="balance-buddies">{bb}: preguntas frecuentes</h2>
+      <h2 id="beat-bash">{bb}: preguntas frecuentes</h2>
 
       <div className="not-prose">
         <Question q="He perdido mi progreso al reinstalar.">
           <p>
-            Tu progreso se guarda en la nube desde el primer puzle, con una cuenta anónima en
+            Tu progreso se guarda en la nube desde tu primera partida, con una cuenta anónima en
             ese dispositivo. Al reinstalar se empieza una nueva, así que para llevarte el
             progreso entre instalaciones o móviles, abre <strong>Settings</strong> (Ajustes) e
             inicia sesión con Google o Apple. Inicia sesión con el mismo proveedor en la nueva
             instalación y tu progreso volverá.
           </p>
-          <p>
-            Si no vuelve, escríbenos desde la dirección con la que iniciaste sesión.
-          </p>
+          <p>Si no vuelve, escríbenos desde la dirección con la que iniciaste sesión.</p>
         </Question>
 
         <Question q="He iniciado sesión y mi progreso ha cambiado.">
@@ -188,22 +186,64 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
-        <Question q="¿Cómo funcionan las pistas?">
+        <Question q="Mis toques parecen ir tarde, o las notas suenan desincronizadas.">
           <p>
-            Empiezas con diez. Por debajo de diez, una vuelve sola cada cuatro horas. Una
-            pista muestra un fantasma brillante donde va el siguiente amiguito; un paso por el
-            que ya has pagado sigue revelado gratis al reintentar y en tus otros dispositivos.
+            Los auriculares y altavoces Bluetooth añaden un retardo propio, a menudo de una
+            quinta parte de segundo, que el juego no puede ver. Prueba con el altavoz del
+            móvil o con auriculares con cable. Los modos de ahorro de batería también pueden
+            hacer que el móvil dé tirones; desactivarlos mientras juegas ayuda.
           </p>
           <p>
-            También puedes ver un vídeo corto para conseguir dos más o comprar un paquete en la
-            tienda. Todos los puzles se pueden resolver sin ellas.
+            Si con el altavoz sigue sin ir bien, escríbenos con el modelo de tu móvil: lo usamos
+            para ajustar la sincronización.
           </p>
         </Question>
 
-        <Question q="¿Por qué veo anuncios entre puzles?">
+        <Question q="Un nivel no se descarga.">
           <p>
-            No hay ninguno en tus primeros ocho puzles y nunca durante un puzle. Después, puede
-            salir un anuncio corto cada dos puzles que resuelvas; así es como el juego sigue
+            La mayoría de los niveles se descargan la primera vez que los juegas, así que
+            necesitan conexión una vez. Si el botón dice <strong>Try again</strong> (reintentar),
+            la descarga se interrumpió: comprueba tu conexión y tócalo. Si tu móvil anda corto
+            de almacenamiento, libera algo de espacio; <strong>Settings</strong> ›{" "}
+            <strong>Clear</strong> (borrar), junto a <strong>Downloaded levels</strong> (niveles
+            descargados), quita los niveles que ya has descargado (vuelven cuando los juegas de
+            nuevo).
+          </p>
+        </Question>
+
+        <Question q="¿Por qué mi puntuación no aparece en la clasificación?">
+          <p>
+            Nuestro servidor repite cada partida a partir de sus toques antes de clasificarla,
+            y para eso hace falta conexión. Una partida jugada sin conexión espera en tu móvil
+            y se envía cuando vuelves a estar en línea, durante un máximo de 14 días. Una
+            clasificación solo muestra tu mejor partida de esa semana o de siempre, así que una
+            partida por debajo de tu mejor marca no la cambia.
+          </p>
+        </Question>
+
+        <Question q="¿Cómo cambio mi apodo?">
+          <p>
+            Toca el botón de perfil del menú principal, escribe un nombre nuevo y toca{" "}
+            <strong>Save</strong> (guardar). Los nombres tienen de 3 a 16 letras, cifras,{" "}
+            <code>_</code> o <code>-</code>, deben ser únicos y se pueden cambiar una vez al
+            día. Un nombre ofensivo o que suplante a alguien se rechaza.
+          </p>
+        </Question>
+
+        <Question q="¿Cómo funcionan las gemas y los aspectos?">
+          <p>
+            Las gemas se consiguen con los paquetes de gemas y el Starter Bundle de la tienda,
+            y con logros, misiones semanales y la liga. Gástalas en aspectos de cubo en{" "}
+            <strong>Skins</strong>; un aspecto que tienes es tuyo en todos los dispositivos en
+            los que inicies sesión y funciona en todos los niveles. Los aspectos solo cambian
+            cómo se ve tu cubo, nunca tu puntuación.
+          </p>
+        </Question>
+
+        <Question q="¿Por qué veo anuncios?">
+          <p>
+            No hay ninguno en tus primeras partidas y nunca durante una partida. Después, puede
+            salir de vez en cuando un anuncio corto al salir de la pantalla de resultados; así es como el juego sigue
             siendo gratis. La suscripción <strong>No Ads</strong> de la tienda, o los 30 días
             sin anuncios del Starter Bundle, los quitan.
           </p>
@@ -226,6 +266,15 @@ const doc: LegalDoc = {
           </p>
         </Question>
 
+        <Question q="¿Cómo activo o desactivo los recordatorios?">
+          <p>
+            Toca el botón de la campana en <strong>Settings</strong> (Ajustes). Los
+            recordatorios los programa tu propio móvil, como mucho un par al día al principio y
+            menos después; los ajustes de notificaciones de tu móvil también pueden
+            desactivarlos.
+          </p>
+        </Question>
+
         <Question q="¿Cómo cambio mi elección sobre publicidad?">
           <p>
             <strong>Settings</strong> (Ajustes) y después{" "}
@@ -238,7 +287,7 @@ const doc: LegalDoc = {
           <p>
             <strong>Settings</strong> y después <strong>Delete account</strong> (Borrar
             cuenta), que aparece una vez que has iniciado sesión. Consulta{" "}
-            <Link href={localePath("es", "/delete-account#balance-buddies")}>
+            <Link href={localePath("es", "/delete-account#beat-bash")}>
               cómo borrar tu cuenta y tus datos
             </Link>{" "}
             para más detalles.
@@ -247,9 +296,10 @@ const doc: LegalDoc = {
 
         <Question q="¿El juego funciona sin conexión?">
           <p>
-            Sí. Cada puzle funciona en tu móvil sin conexión, y tu progreso se sube cuando
-            vuelves a estar en línea. Los anuncios, la tienda y el inicio de sesión necesitan
-            conexión.
+            Sí, una vez que el nivel está en tu móvil. Los niveles que vienen con la app se
+            juegan sin conexión, igual que cualquier nivel que ya hayas descargado. Tu progreso
+            y tus partidas se envían cuando vuelves a estar en línea. Los niveles nuevos, las
+            clasificaciones, la tienda, los anuncios y el inicio de sesión necesitan conexión.
           </p>
         </Question>
       </div>
@@ -260,8 +310,8 @@ const doc: LegalDoc = {
 
       <h2>Informar de un problema de seguridad</h2>
       <p>
-        Si has encontrado una forma de romper la economía de cualquiera de los dos juegos, leer la partida de otro jugador o
-        acceder de cualquier otro modo a algo a lo que no deberías, cuéntanoslo en{" "}
+        Si has encontrado una forma de romper la economía de cualquiera de los dos juegos, leer la partida de otro jugador,
+        colar en las clasificaciones una puntuación que no se jugó o acceder de cualquier otro modo a algo a lo que no deberías, cuéntanoslo en{" "}
         <a href={mailto(mail.security)}>{site.email}</a> antes de contárselo a nadie más. No
         tomaremos medidas contra ti por informar de algo de buena fe.
       </p>

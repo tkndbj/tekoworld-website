@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.en.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** The original. Every translation beside it says so and links here. */
 const doc: LegalDoc = {
@@ -20,7 +20,7 @@ const doc: LegalDoc = {
         <p className="mb-2">
           Play the games, do not cheat them, and do not pretend to be someone else on the
           boards. Anything you buy is a licence to use it inside the game you bought it in.
-          Coins, gems and hints are not money and cannot be cashed out. A subscription renews
+          Coins, gems and skins are not money and cannot be cashed out. A subscription renews
           until you cancel it in your store.
         </p>
         <p>
@@ -90,13 +90,19 @@ const doc: LegalDoc = {
         account; the progress on your device is replaced only after you confirm. Purchases
         made on the device are kept either way.
       </p>
+      <p>
+        In {bb}, the game also counts on your runs being yours: a run is sent to our server
+        with the times of its taps, and only a run our server can replay as it was played is
+        ranked or counted towards an achievement.
+      </p>
 
-      <h2 id="virtual-items">4. Coins, gems, hints and items</h2>
+      <h2 id="virtual-items">4. Coins, gems, skins and items</h2>
       <p>
         Everything you collect or buy inside a game is a{" "}
         <strong>limited licence to use it inside that game</strong>. In {game} that includes
         coins, gems, hearts, whispers, turrets and their upgrades, kit, companions, kingdom
-        pieces, land and larger heart flasks; in {bb} it includes hints and ad-free time. It
+        pieces, land and larger heart flasks; in {bb} it includes gems, cube skins, badges,
+        titles and ad-free time. It
         is not money, not a security, and not property. Specifically:
       </p>
       <ul>
@@ -116,9 +122,9 @@ const doc: LegalDoc = {
       </ul>
       <p>
         In {game}, rewards from adverts, daily chests, the wheel and streaks are granted by
-        our servers.
-        Where a reward cannot be verified, for example because a save file was modified, it
-        may be declined or reversed.
+        our servers. In {bb}, gems earned from achievements, quests and the league are granted
+        by our servers too. Where a reward cannot be verified, for example because a save
+        file was modified or a run could not be replayed, it may be declined or reversed.
       </p>
 
       <h2 id="purchases">5. Purchases and refunds</h2>
@@ -148,8 +154,7 @@ const doc: LegalDoc = {
       <h3>Subscriptions</h3>
       <p>
         {bb}&rsquo;s <strong>No Ads</strong> subscription turns off the adverts shown
-        between puzzles while it is active. Videos you choose to watch for hints stay
-        available. It renews automatically each month at the price shown in the store, and
+        between runs while it is active. It renews automatically each month at the price shown in the store, and
         your store charges you at each renewal until you cancel. You can cancel at any time
         in your App Store or Google Play subscription settings; it then stays active until
         the end of the period already paid for. Deleting the app does not cancel it.
@@ -161,12 +166,17 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Names, the boards and visiting</h2>
       <p>
-        This section applies to {game}. {bb} has no player names, boards or visiting.
+        In {game}, if you choose a keeper name and leave the boards enabled, that name, your
+        avatar, your level, your kingdom&rsquo;s score and your league are visible to other
+        players, and other players may visit your kingdom to look at it. Choose accordingly.
       </p>
       <p>
-        If you choose a keeper name and leave the boards enabled, that name, your avatar,
-        your level, your kingdom&rsquo;s score and your league are visible to other players,
-        and other players may visit your kingdom to look at it. Choose accordingly.
+        In {bb}, your nickname (or a generated name), your scores and places on the
+        leaderboards, and your public profile (the badges and titles you have earned and
+        wear, and your play statistics) are visible to other players. Only runs our server
+        has replayed are ranked; we may remove from the boards a run, or an account&rsquo;s
+        runs, that we have good reason to believe were not played by a person, and the
+        league and its rewards follow the boards. A nickname can be changed once a day.
       </p>
       <p>We may refuse, change or remove a name that:</p>
       <ul>
@@ -176,15 +186,17 @@ const doc: LegalDoc = {
       </ul>
       <p>
         A refused name is not taken away from you: you keep it inside your own game and are
-        shown on the boards under a generated handle instead. Other players can report a
-        name they believe breaks these rules, and we review every report. You can leave the
-        boards entirely from the Profile tab.
+        shown on the boards under a generated handle instead. In {game}, other players can
+        report a name they believe breaks these rules, and we review every report, and you can
+        leave the boards entirely from the Profile tab. In {bb}, a name that breaks these
+        rules is refused when you choose it, and you can ask us to take you off the boards.
       </p>
 
       <h2 id="availability">7. The game may change</h2>
       <p>
-        We add chapters and puzzles, retune difficulty and rewards, fix defects and
-        occasionally remove things that are not working. We may suspend the service for maintenance, and we may
+        We add chapters and levels, retune difficulty, tempo and rewards, fix defects and
+        occasionally remove things that are not working. Some of {bb}&rsquo;s levels and skins
+        are downloaded when you first need them, and they need a connection to download. We may suspend the service for maintenance, and we may
         eventually discontinue the game, in which case we will give reasonable notice
         through the game or this site where we can.
       </p>

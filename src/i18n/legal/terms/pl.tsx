@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pl.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Translation of terms/en.tsx. Where the two differ, the English text applies. The reader
@@ -22,8 +22,8 @@ const doc: LegalDoc = {
       <Summary>
         <p className="mb-2">
           Graj, nie oszukuj i nie podszywaj się w rankingu pod nikogo innego. Wszystko, co
-          kupujesz, to licencja na używanie tego w grze. Monety i klejnoty nie są pieniędzmi i
-          nie można ich wypłacić.
+          kupujesz, to licencja na używanie tego w grze. Monety, klejnoty i skórki nie są
+          pieniędzmi i nie można ich wypłacić.
         </p>
         <p>
           Zwrotami zajmują się Apple i Google, a nie my. Jeśli coś pójdzie nie tak, napisz do
@@ -98,8 +98,13 @@ const doc: LegalDoc = {
         twoim urządzeniu są zastępowane dopiero po twoim potwierdzeniu. Zakupy zrobione na
         urządzeniu zostają w każdym przypadku.
       </p>
+      <p>
+        W {bb} gra zakłada też, że twoje podejścia są twoje: podejście trafia na nasz serwer
+        razem z czasami stuknięć i tylko podejście, które nasz serwer potrafi odtworzyć tak, jak
+        zostało zagrane, trafia do rankingu lub jest liczone do osiągnięcia.
+      </p>
 
-      <h2 id="virtual-items">4. Monety, klejnoty, serca i przedmioty</h2>
+      <h2 id="virtual-items">4. Monety, klejnoty, skórki i przedmioty</h2>
       <p>
         Wszystko, co zbierasz lub kupujesz w grze, w tym monety, klejnoty, serca, podpowiedzi,
         wieże i ich ulepszenia, plecak, towarzysze, elementy królestwa, ziemie i większe flakony
@@ -119,15 +124,16 @@ const doc: LegalDoc = {
         </li>
       </ul>
       <p>
-        Nagrody z reklam, codziennych skrzyń, koła i serii przyznają nasze serwery. Jeśli nagrody
-        nie da się zweryfikować, na przykład z powodu zmodyfikowanego zapisu gry, może zostać
-        odrzucona lub cofnięta.
+        W {game} nagrody z reklam, codziennych skrzyń, koła i serii przyznają nasze serwery. W{" "}
+        {bb} klejnoty zdobyte za osiągnięcia, zadania i ligę również przyznają nasze serwery.
+        Jeśli nagrody nie da się zweryfikować, na przykład z powodu zmodyfikowanego zapisu gry
+        albo podejścia, którego nie dało się odtworzyć, może zostać odrzucona lub cofnięta.
       </p>
 
       <p>
-        To samo dotyczy podpowiedzi i czasu bez reklam w {bb}: to ograniczona licencja na
-        używanie ich w {bb}, poza grą nie mają wartości i nie da się ich przenosić między
-        naszymi grami.
+        To samo dotyczy klejnotów, skórek kostki, odznak, tytułów i czasu bez reklam w {bb}: to
+        ograniczona licencja na używanie ich w {bb}, poza grą nie mają wartości i nie da się
+        ich przenosić między naszymi grami.
       </p>
 
       <h2 id="purchases">5. Zakupy i zwroty</h2>
@@ -155,9 +161,8 @@ const doc: LegalDoc = {
 
       <h3>Subskrypcje</h3>
       <p>
-        Subskrypcja <strong>No Ads</strong> w {bb} wyłącza reklamy między zagadkami, dopóki
-        jest aktywna. Filmy, które oglądasz w zamian za podpowiedzi, pozostają dostępne.
-        Odnawia się automatycznie co miesiąc po cenie podanej w sklepie, a sklep pobiera
+        Subskrypcja <strong>No Ads</strong> w {bb} wyłącza reklamy między podejściami, dopóki
+        jest aktywna. Odnawia się automatycznie co miesiąc po cenie podanej w sklepie, a sklep pobiera
         opłatę przy każdym odnowieniu, dopóki jej nie anulujesz. Możesz ją anulować w każdej
         chwili w ustawieniach subskrypcji App Store lub Google Play; pozostaje wtedy aktywna do
         końca opłaconego okresu. Usunięcie aplikacji jej nie anuluje.
@@ -169,12 +174,17 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Imiona, ranking i odwiedziny</h2>
       <p>
-        Ta sekcja dotyczy {game}. W {bb} nie ma nazw graczy, rankingów ani odwiedzin.
+        W {game}, jeśli wybierzesz imię strażnika i zostawisz włączony ranking, to imię, twój
+        awatar, poziom, wynik twojego królestwa i liga są widoczne dla innych graczy, a inni
+        gracze mogą odwiedzić i obejrzeć twoje królestwo. Wybieraj z rozwagą.
       </p>
       <p>
-        Jeśli wybierzesz imię strażnika i zostawisz włączony ranking, to imię, twój awatar,
-        poziom, wynik twojego królestwa i liga są widoczne dla innych graczy, a inni gracze
-        mogą odwiedzić i obejrzeć twoje królestwo. Wybieraj z rozwagą.
+        W {bb} dla innych graczy widoczne są twój pseudonim (albo wygenerowana nazwa), twoje
+        wyniki i miejsca w rankingach oraz twój publiczny profil (zdobyte i noszone odznaki i
+        tytuły oraz statystyki gry). Do rankingów trafiają tylko podejścia odtworzone przez nasz
+        serwer; możemy usunąć z rankingów podejście albo podejścia danego konta, jeśli mamy
+        uzasadnione powody sądzić, że nie zagrał ich człowiek, a liga i jej nagrody idą za
+        rankingami. Pseudonim można zmieniać raz dziennie.
       </p>
       <p>Możemy odrzucić, zmienić lub usunąć imię, które:</p>
       <ul>
@@ -184,15 +194,18 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Odrzucone imię nie zostaje ci odebrane: zachowujesz je w swojej grze, a w rankingu
-        pojawiasz się pod wygenerowanym imieniem. Inni gracze mogą zgłosić imię, które ich
-        zdaniem łamie te zasady, a my sprawdzamy każde zgłoszenie. Z rankingu możesz całkowicie
-        wyjść w zakładce Profil.
+        pojawiasz się pod wygenerowanym imieniem. W {game} inni gracze mogą zgłosić imię, które
+        ich zdaniem łamie te zasady, a my sprawdzamy każde zgłoszenie, a z rankingu możesz
+        całkowicie wyjść w zakładce Profil. W {bb} nazwa łamiąca te zasady jest odrzucana już
+        przy wyborze, a o usunięcie z rankingów możesz nas poprosić.
       </p>
 
       <h2 id="availability">7. Gra może się zmieniać</h2>
       <p>
-        Dodajemy rozdziały, zmieniamy poziom trudności i nagrody, naprawiamy błędy i czasem
-        usuwamy to, co nie działa. Możemy wstrzymać usługę na czas konserwacji, a kiedyś możemy
+        Dodajemy rozdziały i poziomy, zmieniamy poziom trudności, tempo i nagrody, naprawiamy
+        błędy i czasem usuwamy to, co nie działa. Część poziomów i skórek w {bb} pobiera się
+        dopiero wtedy, gdy są potrzebne, a do ich pobrania potrzebne jest połączenie. Możemy
+        wstrzymać usługę na czas konserwacji, a kiedyś możemy
         zakończyć grę; wtedy, o ile to możliwe, uprzedzimy o tym z rozsądnym wyprzedzeniem w grze
         lub na tej stronie.
       </p>

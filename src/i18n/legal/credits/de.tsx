@@ -1,10 +1,10 @@
 import { localePath } from "@/i18n/locales";
-import { Sources, buddiesSections, sections, type BuddiesUsed, type Used } from "@/i18n/legal/credits/sources";
+import { Sources, beatSections, sections, type BeatUsed, type Used } from "@/i18n/legal/credits/sources";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, site } from "@/lib/site";
+import { beatBash, gemfire, site } from "@/lib/site";
 
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 const used: Used = {
   craftpix:
@@ -21,12 +21,15 @@ const used: Used = {
     "Jedes Wort im Spiel ist darin gesetzt. Veröffentlicht unter der SIL Open Font License; unsere Version ergänzt Buchstaben mit Akzenten für türkische, polnische, tschechische und ungarische Namen und trägt deshalb einen anderen Namen.",
 };
 
-const buddiesUsed: BuddiesUsed = {
-  craftpix: "Die Buddies selbst, aus dem Onet-Spielkit, und die Knöpfe, Fenster und Symbole um sie herum.",
-  envato:
-    "Die Steine, Bretter, Metallblöcke, Kugeln und das Eis aus einem Physik-Blockset: alles, was kein Buddy ist und trotzdem ausbalanciert werden muss.",
-  gameburp: "Das Klicken der Knöpfe, das Platzen der Ballons und das Schwingen der Feder.",
-  lilita: "Jedes Wort im Spiel. Veröffentlicht unter der SIL Open Font License.",
+const beatUsed: BeatUsed = {
+  gabriel:
+    "Die Explosionen und Funken, wenn dein Würfel landet, und das Rauschen, aus dem Feuer und Licht der Säulen gezeichnet werden.",
+  layerlab: "Die Juwelengrafiken im Shop und auf dem Skins-Bildschirm.",
+  lilita: "Die große Schrift der Menüs. Veröffentlicht unter der SIL Open Font License.",
+  unbounded:
+    "Die Punktzahlen, die Bewertungen und die übrigen Wörter der Menüs. Veröffentlicht unter der SIL Open Font License.",
+  levelFonts:
+    "Die eigene Titelschrift jedes Levels: Audiowide, Cinzel, Almendra, Saira Stencil One, Orbitron, Bungee, Rubik Dirt, Iceberg, Creepster, Pirata One, Black Ops One und Shrikhand. Alle veröffentlicht unter der SIL Open Font License.",
 };
 
 /** Translation of credits/en.tsx. */
@@ -62,28 +65,31 @@ const doc: LegalDoc = {
         <a href={localePath("de", "/privacy")}>Datenschutzerklärung</a>.
       </p>
 
-      <h2 id="balance-buddies">{bb}</h2>
+      <h2 id="beat-bash">{bb}</h2>
 
       <h3>Grafik</h3>
-      <Sources ids={buddiesSections.art} used={buddiesUsed} />
-      <p>Himmel, Hügel, Wasser, Mechanismen und das Titelbild wurden für das Spiel gemacht.</p>
+      <Sources ids={beatSections.art} used={beatUsed} />
+      <p>
+        Die Türme, der Würfel, die Himmel, die Kreaturen, die Skins und das Titelbild wurden für
+        das Spiel gemacht.
+      </p>
 
       <h3>Sound und Musik</h3>
-      <Sources ids={buddiesSections.sound} used={buddiesUsed} />
       <p>
-        Die übrigen Klänge, die sanften, auf eine Tonart gestimmten Glockentöne und die Musik
-        wurden für das Spiel gemacht oder aufgenommen.
+        Jeder Song, jedes Landeinstrument und jeder Soundeffekt in {bb} wurde für das Spiel
+        gemacht.
       </p>
 
       <h3>Schrift</h3>
-      <Sources ids={buddiesSections.type} used={buddiesUsed} />
+      <Sources ids={beatSections.type} used={beatUsed} />
 
       <h3>Software</h3>
       <p>
-        Gebaut mit <strong>Unity</strong>, auf <strong>Google Firebase</strong>. Werbung liefert{" "}
-        <strong>Google AdMob</strong>, die Einwilligung wird über Googles User Messaging
-        Platform eingeholt. Siehe die{" "}
-        <a href={localePath("de", "/privacy#balance-buddies")}>Datenschutzerklärung</a>.
+        Gebaut mit <strong>Unity</strong>, auf <strong>Google Firebase</strong>, mit{" "}
+        <strong>Upstash</strong> für die Ranglisten und <strong>Cloudflare</strong> für die
+        Downloads. Werbung liefert <strong>Google AdMob</strong>, die Einwilligung wird über
+        Googles User Messaging Platform eingeholt. Siehe die{" "}
+        <a href={localePath("de", "/privacy#beat-bash")}>Datenschutzerklärung</a>.
       </p>
 
       <h2>Fehlt jemand?</h2>

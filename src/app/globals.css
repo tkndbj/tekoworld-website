@@ -821,54 +821,57 @@
 }
 
 /* --------------------------------------------------------------------------
-   Balance Buddies
+   Beat Bash
    --------------------------------------------------------------------------
-   The second game is daylight where Gemfire is fire: its sky blue, the warm
-   orange of its logo, and its own rounded face (Lilita One). Scoped to the
-   classes below, so the studio's void stays the frame around it.
+   The second game is neon where Gemfire is fire: the toy-arcade colours of its
+   menus (hot pink, cyan, sunny yellow on navy and indigo) and its own chunky
+   face (Lilita One, the game's lettering). Scoped to the classes below, so the
+   studio's void stays the frame around it.
    -------------------------------------------------------------------------- */
 
 :root {
-  --bb-sky: #4fb4ff;
-  --bb-sky-deep: #2a7fe0;
-  --bb-sun: #ffb23e;
-  --bb-mint: #7be3a8;
-  --bb-pink: #ff7eb6;
-  --grad-bb: linear-gradient(180deg, #ffd36b 0%, #ffa531 100%);
-  --grad-bb-sky: linear-gradient(180deg, #6cc4ff 0%, #3d9cf2 55%, #2a7fe0 100%);
+  --bb-pink: #ff3ea5;
+  --bb-cyan: #2ee6ff;
+  --bb-yellow: #ffd23f;
+  --bb-violet: #a46bff;
+  --bb-lime: #b6ff3b;
+  --bb-orange: #ff8a2b;
+  --bb-navy: #1b1f5e;
+  --grad-bb: linear-gradient(180deg, #fff27a 0%, #ffd23f 45%, #ffa51f 100%);
+  --grad-bb-stage: radial-gradient(120% 90% at 70% 40%, #3a1d8f 0%, #1b1450 45%, #0b0a24 100%);
 }
 
 @layer components {
-  .font-buddies {
+  .font-beat {
     font-family: var(--font-lilita), "Lilita One", system-ui, sans-serif;
     font-weight: 400;
     letter-spacing: 0.01em;
   }
 
-  /* The logo treatment: warm gradient letters with the game's dark outline. */
-  .text-buddies {
+  /* The logo treatment: sunny letters, a navy outline and a hot-pink drop, like the game's. */
+  .text-beat {
     background: var(--grad-bb);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    -webkit-text-stroke: 0.035em #4a2a12;
+    -webkit-text-stroke: 0.035em var(--bb-navy);
     paint-order: stroke fill;
-    filter: drop-shadow(0 0.06em 0 #4a2a12);
+    filter: drop-shadow(0 0.07em 0 var(--bb-pink));
   }
 
-  .text-sky {
-    color: var(--bb-sky);
+  .text-neon {
+    color: var(--bb-cyan);
   }
 
-  /* A daylight panel: the game's sky, for art that was painted on blue. */
-  .sky-panel {
+  /* A night-stage panel: the game's indigo, for art painted on neon. */
+  .stage-panel {
     position: relative;
     overflow: hidden;
     border-radius: 1.75rem;
-    background: var(--grad-bb-sky);
+    background: var(--grad-bb-stage);
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.18),
-      0 40px 90px -40px rgba(79, 180, 255, 0.55);
+      0 0 0 1px rgba(255, 62, 165, 0.28),
+      0 40px 90px -40px rgba(164, 107, 255, 0.6);
   }
 
   /* Modern phones are taller than 9:16; the game's screenshots are 9:19.5. */

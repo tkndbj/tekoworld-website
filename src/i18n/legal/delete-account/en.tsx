@@ -4,12 +4,12 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { gameTextFor } from "@/i18n/game-text";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.en.mail;
 const label = gameTextFor("en").labels;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /**
  * Google Play requires a publicly reachable URL where a player can request deletion of
@@ -27,7 +27,7 @@ const bb = balanceBuddies.name;
  * section at the bottom is not optional.
  *
  * Button names are the game's own (`label`), in every language, so the steps can be
- * followed on the screen they describe. Balance Buddies is English-only, so its button
+ * followed on the screen they describe. Beat Bash is English-only, so its button
  * names are written in English in every translation.
  */
 const doc: LegalDoc = {
@@ -58,7 +58,7 @@ const doc: LegalDoc = {
       <p>
         The two games are separate apps with separate accounts, so deleting one leaves the
         other untouched. Sections 1 to 4 are about {game};{" "}
-        <a href="#balance-buddies">section 5</a> is about {bb}.
+        <a href="#beat-bash">section 5</a> is about {bb}.
       </p>
 
       <h2 id="in-app">1. Delete it from inside the game</h2>
@@ -158,11 +158,11 @@ const doc: LegalDoc = {
         want those removed, you will need to ask them.
       </p>
 
-      <h2 id="balance-buddies">5. {bb}</h2>
+      <h2 id="beat-bash">5. {bb}</h2>
       <h3>Delete it from inside the game</h3>
       <ol>
         <li>
-          Open {bb} and tap <strong>Settings</strong> on the main menu.
+          Open {bb} and tap <strong>Settings</strong> (the gear key) on the main menu.
         </li>
         <li>
           If you have not signed in, sign in with Google or Apple first. This attaches your
@@ -194,8 +194,19 @@ const doc: LegalDoc = {
           revoked with Apple.
         </li>
         <li>
-          Your saved progress on our servers: solved puzzles, best moves and stars, your
-          hints, revealed hint steps and ad-free time.
+          Your saved progress on our servers: your bests on every level, your gems, the skins
+          you unlocked and wear, and your ad-free time.
+        </li>
+        <li>
+          Your runs and places on every leaderboard, weekly and all-time, and your entry on
+          the overall boards.
+        </li>
+        <li>
+          Your public profile and your nickname, which is released for anyone else to claim.
+        </li>
+        <li>
+          Your achievements record: badges, titles, quests, league standing and the totals
+          they were counted from.
         </li>
         <li>The progress saved on the device you delete from.</li>
       </ul>
@@ -226,6 +237,19 @@ const doc: LegalDoc = {
         <li>
           <strong>Stop syncing {bb} to the cloud</strong>: <strong>Settings</strong>, then{" "}
           <strong>Sign out</strong>. The device carries on as a fresh guest.
+        </li>
+        <li>
+          <strong>Change your {bb} nickname</strong>: the profile key on the main menu. The old
+          name is released and the boards show the new one.
+        </li>
+        <li>
+          <strong>Leave {bb}&rsquo;s boards</strong>: write to us and we will remove your runs
+          and profile from the leaderboards, keeping the rest of your account.
+        </li>
+        <li>
+          <strong>Clear {bb}&rsquo;s downloaded levels</strong>: <strong>Settings</strong>, then{" "}
+          <strong>Clear</strong> beside <strong>Downloaded levels</strong>. This only frees
+          space on your phone; they download again when you next play them.
         </li>
         <li>
           <strong>Change your keeper name</strong> ({game}): the <strong>Profile</strong> tab, then

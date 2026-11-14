@@ -3,11 +3,11 @@ import { Summary } from "@/components/SiteChrome";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localePath } from "@/i18n/locales";
 import type { LegalDoc } from "@/i18n/legal/types";
-import { balanceBuddies, gemfire, mailto, site } from "@/lib/site";
+import { beatBash, gemfire, mailto, site } from "@/lib/site";
 
 const mail = dictionaries.pt.mail;
 const game = gemfire.name;
-const bb = balanceBuddies.name;
+const bb = beatBash.name;
 
 /** Translation of terms/en.tsx. Where the two differ, the English text applies. */
 const doc: LegalDoc = {
@@ -19,8 +19,8 @@ const doc: LegalDoc = {
       <Summary>
         <p className="mb-2">
           Jogue, não trapaceie e não finja ser outra pessoa no ranking. Tudo o que você compra
-          é uma licença para usar dentro do jogo. Moedas e gemas não são dinheiro e não podem
-          ser trocadas por dinheiro.
+          é uma licença para usar dentro do jogo. Moedas, gemas e skins não são dinheiro e não
+          podem ser trocadas por dinheiro.
         </p>
         <p>
           Reembolsos são feitos pela Apple e pelo Google, não por nós. Se algo der errado,
@@ -94,8 +94,14 @@ const doc: LegalDoc = {
         do seu aparelho só é substituído depois que você confirma. As compras feitas no
         aparelho são mantidas de qualquer forma.
       </p>
+      <p>
+        No {bb}, o jogo também conta com que as suas partidas sejam suas: cada partida é
+        enviada ao nosso servidor com os instantes dos seus toques, e só uma partida que nosso
+        servidor consiga repetir tal como foi jogada é classificada ou contada para uma
+        conquista.
+      </p>
 
-      <h2 id="virtual-items">4. Moedas, gemas, corações e itens</h2>
+      <h2 id="virtual-items">4. Moedas, gemas, skins e itens</h2>
       <p>
         Tudo o que você coleta ou compra dentro do jogo, incluindo moedas, gemas, corações,
         dicas, torres e suas melhorias, a mochila, companheiros, peças do reino, terras e
@@ -122,9 +128,12 @@ const doc: LegalDoc = {
       </p>
 
       <p>
-        O mesmo vale para as dicas e o tempo sem anúncios do {bb}: são uma licença limitada de
-        uso dentro do {bb}, não têm valor fora do jogo e não podem ser transferidos entre os
-        nossos jogos.
+        O mesmo vale para as gemas, as skins de cubo, as insígnias, os títulos e o tempo sem
+        anúncios do {bb}: são uma licença limitada de uso dentro do {bb}, não têm valor fora do
+        jogo e não podem ser transferidos entre os nossos jogos. As gemas ganhas com
+        conquistas, missões e a liga também são concedidas pelos nossos servidores. Quando uma
+        recompensa não puder ser verificada, por exemplo porque um arquivo salvo foi modificado
+        ou uma partida não pôde ser repetida, ela pode ser recusada ou revertida.
       </p>
 
       <h2 id="purchases">5. Compras e reembolsos</h2>
@@ -153,9 +162,8 @@ const doc: LegalDoc = {
 
       <h3>Assinaturas</h3>
       <p>
-        A assinatura <strong>No Ads</strong> do {bb} desliga os anúncios entre os
-        quebra-cabeças enquanto estiver ativa. Os vídeos que você escolhe ver em troca de dicas
-        continuam disponíveis. Ela é renovada automaticamente todo mês pelo preço mostrado na
+        A assinatura <strong>No Ads</strong> do {bb} desliga os anúncios entre as partidas
+        enquanto estiver ativa. Ela é renovada automaticamente todo mês pelo preço mostrado na
         loja, e a loja cobra você a cada renovação até que você cancele. Você pode cancelar a
         qualquer momento nas configurações de assinatura da App Store ou do Google Play; ela
         continua ativa até o fim do período já pago. Excluir o app não cancela a assinatura.
@@ -167,12 +175,19 @@ const doc: LegalDoc = {
 
       <h2 id="boards">6. Nomes, o ranking e visitas</h2>
       <p>
-        Esta seção vale para o {game}. O {bb} não tem nomes de jogadores, placares nem visitas.
+        No {game}, se você escolher um nome de guardião e deixar o ranking ativado, esse nome,
+        seu avatar, seu nível, a pontuação do seu reino e sua liga ficam visíveis para outros
+        jogadores, e outros jogadores podem visitar seu reino para vê-lo. Escolha pensando
+        nisso.
       </p>
       <p>
-        Se você escolher um nome de guardião e deixar o ranking ativado, esse nome, seu avatar,
-        seu nível, a pontuação do seu reino e sua liga ficam visíveis para outros jogadores, e
-        outros jogadores podem visitar seu reino para vê-lo. Escolha pensando nisso.
+        No {bb}, seu apelido (ou um nome gerado), suas pontuações e posições nos rankings e seu
+        perfil público (as insígnias e os títulos que você conquistou e exibe, e suas
+        estatísticas de jogo) ficam visíveis para outros jogadores. Só as partidas que nosso
+        servidor repetiu são classificadas; podemos remover dos rankings uma partida, ou as
+        partidas de uma conta, quando tivermos bons motivos para acreditar que não foram
+        jogadas por uma pessoa, e a liga e suas recompensas seguem os rankings. O apelido pode
+        ser trocado uma vez por dia.
       </p>
       <p>Podemos recusar, alterar ou remover um nome que:</p>
       <ul>
@@ -182,15 +197,19 @@ const doc: LegalDoc = {
       </ul>
       <p>
         Um nome recusado não é tirado de você: você o mantém dentro do seu próprio jogo e
-        aparece no ranking com um nome gerado. Outros jogadores podem denunciar um nome que
-        acreditem violar estas regras, e analisamos todas as denúncias. Você pode sair
-        totalmente do ranking pela aba Perfil.
+        aparece no ranking com um nome gerado. No {game}, outros jogadores podem denunciar um
+        nome que acreditem violar estas regras, e analisamos todas as denúncias, e você pode
+        sair totalmente do ranking pela aba Perfil. No {bb}, um nome que viole estas regras é
+        recusado no momento em que você o escolhe, e você pode nos pedir para tirar você dos
+        rankings.
       </p>
 
       <h2 id="availability">7. O jogo pode mudar</h2>
       <p>
-        Adicionamos capítulos, reajustamos dificuldade e recompensas, corrigimos defeitos e às
-        vezes removemos coisas que não estão funcionando. Podemos suspender o serviço para
+        Adicionamos capítulos e fases, reajustamos dificuldade, ritmo e recompensas, corrigimos
+        defeitos e às vezes removemos coisas que não estão funcionando. Algumas fases e skins
+        do {bb} são baixadas quando você precisa delas pela primeira vez, e precisam de
+        conexão para isso. Podemos suspender o serviço para
         manutenção e, um dia, podemos descontinuar o jogo; nesse caso avisaremos com
         antecedência razoável pelo jogo ou por este site, sempre que possível.
       </p>

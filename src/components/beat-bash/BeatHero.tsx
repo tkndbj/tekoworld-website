@@ -1,19 +1,19 @@
 import Image from "next/image";
-import buddy from "../../../public/balance-buddies/buddy.webp";
+import icon from "../../../public/beat-bash/icon.webp";
 import { StoreButtons } from "@/components/ui/StoreButtons";
 import { Tilt } from "@/components/ui/Tilt";
 import { getText } from "@/i18n/server";
-import { shots, stats } from "@/lib/balance-buddies";
-import { balanceBuddies } from "@/lib/site";
+import { shots, stats } from "@/lib/beat-bash";
+import { beatBash } from "@/lib/site";
 
 /**
- * The Balance Buddies hero: the name in the game's own face and colours, the pitch, the
- * store buttons, and the first puzzle standing in a phone. Daylight glows (sky, sun) instead
- * of Gemfire's fire, so the two pages are told apart at a glance.
+ * The Beat Bash hero: the name in the game's own face and colours, the pitch, the store
+ * buttons, and a real run of Starlight Spire standing in a phone. Neon glows (pink, cyan)
+ * instead of Gemfire's fire, so the two pages are told apart at a glance.
  */
-export async function BuddiesHero() {
+export async function BeatHero() {
   const { t } = await getText();
-  const b = t.balanceBuddies;
+  const b = t.beatBash;
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -21,26 +21,26 @@ export async function BuddiesHero() {
       <div
         aria-hidden
         className="orb -z-10"
-        style={{ "--x": "72%", "--y": "40%", "--c": "var(--bb-sky)", "--s": "60rem" } as React.CSSProperties}
+        style={{ "--x": "72%", "--y": "40%", "--c": "var(--bb-violet)", "--s": "60rem" } as React.CSSProperties}
       />
       <div
         aria-hidden
         className="orb -z-10"
-        style={{ "--x": "8%", "--y": "25%", "--c": "var(--bb-sun)", "--s": "42rem" } as React.CSSProperties}
+        style={{ "--x": "8%", "--y": "25%", "--c": "var(--bb-pink)", "--s": "42rem" } as React.CSSProperties}
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-20 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-24">
         <div>
           <p className="chip reveal">
-            <Image src={buddy} alt="" aria-hidden className="h-5 w-5 rounded-md" />
+            <Image src={icon} alt="" aria-hidden className="h-5 w-5 rounded-md" />
             {b.genre}
           </p>
 
           <h1
-            className="reveal font-buddies text-buddies mt-7 text-[3.6rem] leading-[0.95] sm:text-8xl lg:text-[6.5rem]"
+            className="reveal font-beat text-beat mt-7 text-[3.6rem] leading-[0.95] sm:text-8xl lg:text-[6.5rem]"
             style={{ "--delay": "80ms" } as React.CSSProperties}
           >
-            {balanceBuddies.name}
+            {beatBash.name}
           </h1>
 
           <p
@@ -57,7 +57,7 @@ export async function BuddiesHero() {
           </p>
 
           <div className="reveal mt-9" style={{ "--delay": "280ms" } as React.CSSProperties}>
-            <StoreButtons game={balanceBuddies} size="btn-lg" />
+            <StoreButtons game={beatBash} size="btn-lg" />
           </div>
 
           <ul
@@ -77,7 +77,7 @@ export async function BuddiesHero() {
           >
             {stats.map((s, i) => (
               <div key={i} className="border-l-2 pl-4" style={{ borderColor: s.color }}>
-                <dd className="font-buddies text-4xl" style={{ color: s.color }}>
+                <dd className="font-beat text-4xl" style={{ color: s.color }}>
                   {s.value}
                 </dd>
                 <dt className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-3">
@@ -93,8 +93,8 @@ export async function BuddiesHero() {
           max={10}
           style={{ "--delay": "200ms" } as React.CSSProperties}
         >
-          <div className="phone phone-tall anim-float" style={{ "--glow": "var(--bb-sky)" } as React.CSSProperties}>
-            <Image src={shots.firstSwing} alt={b.hero.shotAlt} sizes="(min-width: 1024px) 19rem, 80vw" preload />
+          <div className="phone phone-tall anim-float" style={{ "--glow": "var(--bb-pink)" } as React.CSSProperties}>
+            <Image src={shots.starlightSpire} alt={b.hero.shotAlt} sizes="(min-width: 1024px) 19rem, 80vw" preload />
           </div>
         </Tilt>
       </div>
