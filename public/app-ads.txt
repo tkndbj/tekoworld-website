@@ -15,6 +15,7 @@
 #   ironSource  - publisher id: LevelPlay > Account > API; resellers: Unity docs "App-Ads.txt"
 #   Unity Ads   - cloud.unity.com > Monetization > Settings > Organization > App-ads.txt
 #   AdMob       - AdMob > Apps > app-ads.txt (id matches the app ids' pub- segment)
+#   Liftoff     - publisher.vungle.com (Beat Bash, 2026-12-05: Liftoff Monetize bids in AdMob)
 #
 # Verify after deploying: AdMob > Apps > app-ads.txt > Check for updates.
 
@@ -24,6 +25,7 @@ OWNERDOMAIN=tekoworld.com
 ironsrc.com, 676127, DIRECT
 unity.com, 137877980, DIRECT, 96cabb5fbdde37a7
 google.com, pub-4604184534032643, DIRECT, f08c47fec0942fa0
+vungle.com, 6b135664379020c8399f8479, DIRECT, c107d686becd2d77
 
 # ---------------------------------------------------------------- resellers
 adwmg.com, 159512, RESELLER, c9688a22012618e7
