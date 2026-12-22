@@ -277,8 +277,10 @@ const doc: LegalDoc = {
         peuvent les faire valoir contre toi.
       </p>
 
-      <h2 id="youtube">12. YouTube</h2>
+      <h2 id="youtube">12. YouTube &amp; TikTok</h2>
       <p>Notre outil vidéo interne utilise les services d’API YouTube. Lorsque vous regardez nos vidéos sur YouTube, les Conditions d’utilisation de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) s’appliquent.</p>
+
+      <p>Lorsque vous regardez nos vidéos sur TikTok, les Conditions d’utilisation de TikTok (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) s’appliquent.</p>
 
       <h2 id="contact">13. Contact</h2>
       <p>

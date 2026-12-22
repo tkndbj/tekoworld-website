@@ -669,6 +669,12 @@ const doc: LegalDoc = {
       <p>No accede, recopila ni guarda información de ningún otro usuario o canal de YouTube, y no comparte datos de YouTube con nadie.</p>
       <p>El uso de YouTube a través de esta herramienta está sujeto a los Términos de servicio de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) y a la Política de privacidad de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). El propietario del canal puede revocar el acceso de la herramienta en cualquier momento en la configuración de seguridad de Google: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">Nuestra herramienta de publicación en TikTok</h2>
+      <p>BB Studio, la misma herramienta interna, también publica nuestros vídeos cortos en una cuenta de TikTok propia, mediante Login Kit, Content Posting API y Display API de TikTok. Solo la usa nuestro equipo y solo inicia sesión en nuestra propia cuenta.</p>
+      <p>Accede al perfil básico de esa cuenta (para confirmar que es nuestra), publica vídeos que hacemos nosotros mismos y lee las estadísticas públicas de esos vídeos (visualizaciones, me gusta, comentarios, veces compartido). Usamos estas cifras solo para decidir qué vídeos hacer a continuación. Se quedan en nuestro ordenador y las actualizamos o eliminamos en un plazo de 30 días.</p>
+      <p>No accede a información de ningún otro usuario de TikTok y no comparte datos de TikTok con nadie.</p>
+      <p>El uso de TikTok a través de esta herramienta está sujeto a los Términos de servicio (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) y la Política de privacidad (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>) de TikTok. El titular de la cuenta puede quitar el acceso de la herramienta en cualquier momento en la app de TikTok: Ajustes y privacidad › Seguridad y permisos › Apps y servicios.</p>
+
       <h2 id="this-website">Esta web</h2>
       <p>
         Esta web es estática. No instala cookies, no usa analítica y no te rastrea. Lo único

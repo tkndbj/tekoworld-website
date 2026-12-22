@@ -258,8 +258,10 @@ const doc: LegalDoc = {
         lehtarlarıdır ve bu koşulları sana karşı uygulayabilirler.
       </p>
 
-      <h2 id="youtube">12. YouTube</h2>
+      <h2 id="youtube">12. YouTube &amp; TikTok</h2>
       <p>Dahili video aracımız YouTube API Hizmetlerini kullanır. Videolarımızı YouTube’da izlediğinizde YouTube Hizmet Şartları (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) geçerlidir.</p>
+
+      <p>Videolarımızı TikTok'ta izlediğinizde TikTok Hizmet Şartları (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) geçerlidir.</p>
 
       <h2 id="contact">13. İletişim</h2>
       <p>

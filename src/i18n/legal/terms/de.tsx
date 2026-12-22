@@ -272,8 +272,10 @@ const doc: LegalDoc = {
         sind begünstigte Dritte dieser Bedingungen und können sie dir gegenüber durchsetzen.
       </p>
 
-      <h2 id="youtube">12. YouTube</h2>
+      <h2 id="youtube">12. YouTube &amp; TikTok</h2>
       <p>Unser internes Videowerkzeug nutzt YouTube-API-Dienste. Wenn Sie unsere Videos auf YouTube ansehen, gelten die YouTube-Nutzungsbedingungen (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>).</p>
+
+      <p>Wenn Sie unsere Videos auf TikTok ansehen, gelten die Nutzungsbedingungen von TikTok (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>).</p>
 
       <h2 id="contact">13. Kontakt</h2>
       <p>

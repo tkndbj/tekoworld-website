@@ -666,6 +666,12 @@ const doc: LegalDoc = {
       <p>Nie uzyskuje dostępu do informacji o innych użytkownikach ani kanałach YouTube, nie zbiera ich ani nie przechowuje i nie udostępnia nikomu żadnych danych z YouTube.</p>
       <p>Korzystanie z YouTube za pomocą tego narzędzia podlega Warunkom korzystania z usługi YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) oraz Polityce prywatności Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Właściciel kanału może w każdej chwili cofnąć dostęp narzędzia w ustawieniach zabezpieczeń Google: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">Nasze narzędzie do publikowania w TikToku</h2>
+      <p>BB Studio, to samo wewnętrzne narzędzie, publikuje też nasze krótkie filmy na należącym do nas koncie TikTok, za pomocą Login Kit, Content Posting API i Display API TikToka. Używa go tylko nasz zespół i loguje się wyłącznie do naszego konta.</p>
+      <p>Ma dostęp do podstawowego profilu tego konta (aby potwierdzić, że jest nasze), publikuje filmy, które sami tworzymy, i odczytuje publiczne statystyki tych filmów (wyświetlenia, polubienia, komentarze, udostępnienia). Używamy tych liczb wyłącznie do decydowania, jakie filmy tworzyć dalej. Pozostają na naszym komputerze, a my odświeżamy je lub usuwamy w ciągu 30 dni.</p>
+      <p>Nie ma dostępu do informacji o innych użytkownikach TikToka i nie udostępnia nikomu danych z TikToka.</p>
+      <p>Korzystanie z TikToka za pomocą tego narzędzia podlega Warunkom korzystania z usługi (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) oraz Polityce prywatności (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>) TikToka. Właściciel konta może w każdej chwili odebrać narzędziu dostęp w aplikacji TikTok: Ustawienia i prywatność › Bezpieczeństwo i uprawnienia › Aplikacje i usługi.</p>
+
       <h2 id="this-website">Ta strona</h2>
       <p>
         Ta strona jest statyczna. Nie zapisuje plików cookie, nie korzysta z analityki i cię

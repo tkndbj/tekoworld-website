@@ -63,7 +63,7 @@ export const site = {
    * Shown on every policy, in every language. Bump when the text changes in a way that affects
    * a reader. ISO so each language can print it its own way (`formatDate`).
    */
-  updated: "2026-12-22",
+  updated: "2026-12-23",
 } as const;
 
 /** A game the studio publishes: its name, its page, and where to get it. */

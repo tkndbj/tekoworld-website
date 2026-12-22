@@ -261,8 +261,10 @@ const doc: LegalDoc = {
         beneficiarios de estos términos y pueden hacerlos valer frente a ti.
       </p>
 
-      <h2 id="youtube">12. YouTube</h2>
+      <h2 id="youtube">12. YouTube &amp; TikTok</h2>
       <p>Nuestra herramienta interna de vídeo usa los servicios de la API de YouTube. Cuando ves nuestros vídeos en YouTube, se aplican los Términos de servicio de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>).</p>
+
+      <p>Cuando ves nuestros vídeos en TikTok, se aplican los Términos de servicio de TikTok (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>).</p>
 
       <h2 id="contact">13. Contacto</h2>
       <p>

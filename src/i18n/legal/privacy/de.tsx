@@ -680,6 +680,12 @@ const doc: LegalDoc = {
       <p>Es greift auf keine Informationen über andere YouTube-Nutzer oder -Kanäle zu, erhebt oder speichert keine, und es gibt keine YouTube-Daten an andere weiter.</p>
       <p>Die Nutzung von YouTube über dieses Werkzeug unterliegt den YouTube-Nutzungsbedingungen (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) und der Datenschutzerklärung von Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Der Kanalinhaber kann den Zugriff des Werkzeugs jederzeit in den Google-Sicherheitseinstellungen widerrufen: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">Unser TikTok-Veröffentlichungswerkzeug</h2>
+      <p>BB Studio, dasselbe interne Werkzeug, veröffentlicht unsere selbst produzierten Kurzvideos auch auf einem eigenen TikTok-Konto, über TikToks Login Kit, Content Posting API und Display API. Es wird nur von unserem eigenen Team verwendet und meldet sich nur bei unserem eigenen Konto an.</p>
+      <p>Es greift auf das Basisprofil dieses Kontos zu (um zu bestätigen, dass es unseres ist), veröffentlicht selbst produzierte Videos und liest die öffentlichen Statistiken dieser Videos (Aufrufe, Likes, Kommentare, Teilungen). Wir nutzen diese Zahlen nur, um zu entscheiden, welche Videos wir als Nächstes machen. Sie bleiben auf unserem eigenen Computer, und wir aktualisieren oder löschen sie innerhalb von 30 Tagen.</p>
+      <p>Es greift auf keine Informationen über andere TikTok-Nutzer zu und gibt keine TikTok-Daten an andere weiter.</p>
+      <p>Die Nutzung von TikTok über dieses Werkzeug unterliegt den Nutzungsbedingungen (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) und der Datenschutzerklärung (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>) von TikTok. Der Kontoinhaber kann den Zugriff des Werkzeugs jederzeit in der TikTok-App entfernen: Einstellungen und Datenschutz › Sicherheit und Berechtigungen › Apps und Dienste.</p>
+
       <h2 id="this-website">Diese Website</h2>
       <p>
         Diese Website ist statisch. Sie setzt keine Cookies, nutzt keine Analysewerkzeuge und

@@ -664,6 +664,12 @@ const doc: LegalDoc = {
       <p>Başka hiçbir YouTube kullanıcısı veya kanalı hakkında bilgiye erişmez, toplamaz ya da saklamaz ve YouTube verilerini kimseyle paylaşmaz.</p>
       <p>YouTube’un bu araç üzerinden kullanımı YouTube Hizmet Şartları’na (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) ve Google Gizlilik Politikası’na (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) tabidir. Kanal sahibi, aracın erişimini Google güvenlik ayarlarından istediği zaman iptal edebilir: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">TikTok yayın aracımız</h2>
+      <p>Aynı dahili araç olan BB Studio, kendi ürettiğimiz kısa videoları bize ait bir TikTok hesabında da yayınlar; bunu TikTok'un Login Kit, Content Posting API ve Display API hizmetleriyle yapar. Yalnızca kendi ekibimiz kullanır ve yalnızca kendi hesabımızda oturum açar.</p>
+      <p>O hesabın temel profiline (bize ait olduğunu doğrulamak için) erişir, kendi ürettiğimiz videoları yayınlar ve bu videoların herkese açık istatistiklerini (görüntülenme, beğeni, yorum, paylaşım) okur. Bu sayıları yalnızca sıradaki videolara karar vermek için kullanırız. Kendi bilgisayarımızda kalırlar ve 30 gün içinde güncellenir ya da silinirler.</p>
+      <p>Başka hiçbir TikTok kullanıcısı hakkında bilgiye erişmez ve TikTok verilerini kimseyle paylaşmaz.</p>
+      <p>TikTok'un bu araç üzerinden kullanımı TikTok Hizmet Şartları'na (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) ve Gizlilik Politikası'na (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>) tabidir. Hesap sahibi, aracın erişimini TikTok uygulamasından istediği zaman kaldırabilir: Ayarlar ve gizlilik › Güvenlik ve izinler › Uygulamalar ve hizmetler.</p>
+
       <h2 id="this-website">Bu web sitesi</h2>
       <p>
         Bu site statiktir. Çerez kullanmaz, analitik çalıştırmaz ve seni takip etmez. Senin

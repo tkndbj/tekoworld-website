@@ -651,6 +651,12 @@ const doc: LegalDoc = {
       <p>It does not access, collect or store information about any other YouTube user or channel, and it shares no YouTube data with anyone.</p>
       <p>Using YouTube through this tool is subject to the YouTube Terms of Service (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) and Google’s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). The channel owner can revoke the tool’s access at any time in Google’s security settings: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">Our TikTok publishing tool</h2>
+      <p>BB Studio, the same internal tool, also publishes our own short videos to a TikTok account we own, through TikTok's Login Kit, Content Posting API and Display API. Only our own team uses it and it signs in only to our own account.</p>
+      <p>It accesses that account’s basic profile (to confirm it is ours), publishes videos we made ourselves, and reads the public statistics of those videos (views, likes, comments, shares). We use these numbers only to decide which videos to make next. They stay on our own computer, and we refresh or delete them within 30 days.</p>
+      <p>It does not access information about any other TikTok user, and it shares no TikTok data with anyone.</p>
+      <p>Using TikTok through this tool is subject to TikTok’s Terms of Service (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) and Privacy Policy (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>). The account owner can remove the tool’s access at any time in the TikTok app: Settings and privacy › Security & permissions › Apps and services.</p>
+
       <h2 id="this-website">This website</h2>
       <p>
         This site is static. It sets no cookies, runs no analytics, and does not track you.

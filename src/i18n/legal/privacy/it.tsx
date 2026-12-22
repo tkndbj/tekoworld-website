@@ -684,6 +684,12 @@ const doc: LegalDoc = {
       <p>Non accede, raccoglie né conserva informazioni su altri utenti o canali YouTube e non condivide dati di YouTube con nessuno.</p>
       <p>L’uso di YouTube tramite questo strumento è soggetto ai Termini di servizio di YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) e alle Norme sulla privacy di Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Il proprietario del canale può revocare l’accesso dello strumento in qualsiasi momento dalle impostazioni di sicurezza di Google: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
 
+      <h2 id="tiktok">Il nostro strumento di pubblicazione su TikTok</h2>
+      <p>BB Studio, lo stesso strumento interno, pubblica anche i nostri brevi video su un account TikTok di nostra proprietà, tramite Login Kit, Content Posting API e Display API di TikTok. Lo usa solo il nostro team e accede solo al nostro account.</p>
+      <p>Accede al profilo di base di quell’account (per confermare che è nostro), pubblica video realizzati da noi e legge le statistiche pubbliche di quei video (visualizzazioni, Mi piace, commenti, condivisioni). Usiamo questi numeri solo per decidere quali video realizzare. Restano sul nostro computer e li aggiorniamo o eliminiamo entro 30 giorni.</p>
+      <p>Non accede a informazioni su altri utenti di TikTok e non condivide dati di TikTok con nessuno.</p>
+      <p>L’uso di TikTok tramite questo strumento è soggetto ai Termini di servizio (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>) e all’Informativa sulla privacy (<a href="https://www.tiktok.com/legal/privacy-policy">https://www.tiktok.com/legal/privacy-policy</a>) di TikTok. Il titolare dell’account può rimuovere l’accesso dello strumento in qualsiasi momento nell’app TikTok: Impostazioni e privacy › Sicurezza e autorizzazioni › App e servizi.</p>
+
       <h2 id="this-website">Questo sito</h2>
       <p>
         Questo sito è statico. Non imposta cookie, non usa strumenti di statistica e non ti

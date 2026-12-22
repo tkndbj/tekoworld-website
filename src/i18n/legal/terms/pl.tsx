@@ -259,8 +259,10 @@ const doc: LegalDoc = {
         regulaminu i mogą go wobec ciebie egzekwować.
       </p>
 
-      <h2 id="youtube">12. YouTube</h2>
+      <h2 id="youtube">12. YouTube &amp; TikTok</h2>
       <p>Nasze wewnętrzne narzędzie wideo korzysta z usług API YouTube. Gdy oglądasz nasze filmy w YouTube, obowiązują Warunki korzystania z usługi YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>).</p>
+
+      <p>Gdy oglądasz nasze filmy w TikToku, obowiązują Warunki korzystania z usługi TikTok (<a href="https://www.tiktok.com/legal/terms-of-service">https://www.tiktok.com/legal/terms-of-service</a>).</p>
 
       <h2 id="contact">13. Kontakt</h2>
       <p>
