@@ -663,6 +663,12 @@ const doc: LegalDoc = {
         publicitarios.
       </p>
 
+      <h2 id="youtube">Nuestra herramienta de publicación en YouTube</h2>
+      <p>Además de los juegos, usamos una herramienta interna, BB Studio, para publicar vídeos cortos que hacemos nosotros mismos en un canal de YouTube propio y ver cómo funcionan. BB Studio usa los servicios de la API de YouTube. Solo la usa nuestro equipo, solo inicia sesión en nuestro propio canal y no se ofrece a nadie más.</p>
+      <p>A través de la YouTube Data API y la YouTube Analytics API accede únicamente a los vídeos de ese canal y a sus estadísticas (visualizaciones, tiempo de reproducción, me gusta, número de comentarios y de veces compartido, suscriptores ganados). Usamos estas cifras solo para decidir qué vídeos hacer a continuación. Se quedan en nuestro propio ordenador y las actualizamos o eliminamos en un plazo de 30 días.</p>
+      <p>No accede, recopila ni guarda información de ningún otro usuario o canal de YouTube, y no comparte datos de YouTube con nadie.</p>
+      <p>El uso de YouTube a través de esta herramienta está sujeto a los Términos de servicio de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) y a la Política de privacidad de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). El propietario del canal puede revocar el acceso de la herramienta en cualquier momento en la configuración de seguridad de Google: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+
       <h2 id="this-website">Esta web</h2>
       <p>
         Esta web es estática. No instala cookies, no usa analítica y no te rastrea. Lo único

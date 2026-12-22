@@ -694,6 +694,12 @@ const doc: LegalDoc = {
         partenaires publicitaires.
       </p>
 
+      <h2 id="youtube">Notre outil de publication sur YouTube</h2>
+      <p>En plus des jeux, nous utilisons un outil interne, BB Studio, pour publier de courtes vidéos que nous réalisons nous-mêmes sur une chaîne YouTube qui nous appartient, et pour voir comment elles sont reçues. BB Studio utilise les services d’API YouTube. Seule notre équipe l’utilise, il ne se connecte qu’à notre propre chaîne et il n’est proposé à personne d’autre.</p>
+      <p>Via la YouTube Data API et la YouTube Analytics API, il n’accède qu’aux vidéos de cette chaîne et à leurs statistiques (vues, durée de visionnage, « j’aime », nombre de commentaires et de partages, abonnés gagnés). Nous utilisons ces chiffres uniquement pour décider quelles vidéos faire ensuite. Ils restent sur notre propre ordinateur, et nous les actualisons ou les supprimons sous 30 jours.</p>
+      <p>Il n’accède à aucune information sur d’autres utilisateurs ou chaînes YouTube, n’en collecte ni n’en conserve, et ne partage aucune donnée YouTube avec qui que ce soit.</p>
+      <p>L’utilisation de YouTube via cet outil est soumise aux Conditions d’utilisation de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) et aux Règles de confidentialité de Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Le propriétaire de la chaîne peut révoquer l’accès de l’outil à tout moment dans les paramètres de sécurité de Google : <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+
       <h2 id="this-website">Ce site</h2>
       <p>
         Ce site est statique. Il ne dépose aucun cookie, n&rsquo;utilise aucun outil de

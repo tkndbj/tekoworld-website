@@ -268,7 +268,10 @@ const doc: LegalDoc = {
         beneficiari di questi termini e possono farli valere nei tuoi confronti.
       </p>
 
-      <h2 id="contact">12. Contatti</h2>
+      <h2 id="youtube">12. YouTube</h2>
+      <p>Il nostro strumento video interno utilizza i servizi API di YouTube. Quando guardi i nostri video su YouTube, si applicano i Termini di servizio di YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>).</p>
+
+      <h2 id="contact">13. Contatti</h2>
       <p>
         {site.entity}, che opera come {site.company}
         <br />

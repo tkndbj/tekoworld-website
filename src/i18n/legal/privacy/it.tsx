@@ -678,6 +678,12 @@ const doc: LegalDoc = {
         registrato come app per bambini presso i nostri partner pubblicitari.
       </p>
 
+      <h2 id="youtube">Il nostro strumento di pubblicazione su YouTube</h2>
+      <p>Oltre ai giochi, usiamo uno strumento interno, BB Studio, per pubblicare brevi video realizzati da noi su un canale YouTube di nostra proprietà e per vedere come vanno. BB Studio utilizza i servizi API di YouTube. Lo usa solo il nostro team, accede solo al nostro canale e non è offerto a nessun altro.</p>
+      <p>Tramite la YouTube Data API e la YouTube Analytics API accede solo ai video di quel canale e alle loro statistiche (visualizzazioni, tempo di visualizzazione, Mi piace, numero di commenti e condivisioni, iscritti acquisiti). Usiamo questi numeri solo per decidere quali video realizzare. Restano sul nostro computer e li aggiorniamo o eliminiamo entro 30 giorni.</p>
+      <p>Non accede, raccoglie né conserva informazioni su altri utenti o canali YouTube e non condivide dati di YouTube con nessuno.</p>
+      <p>L’uso di YouTube tramite questo strumento è soggetto ai Termini di servizio di YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) e alle Norme sulla privacy di Google (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). Il proprietario del canale può revocare l’accesso dello strumento in qualsiasi momento dalle impostazioni di sicurezza di Google: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+
       <h2 id="this-website">Questo sito</h2>
       <p>
         Questo sito è statico. Non imposta cookie, non usa strumenti di statistica e non ti

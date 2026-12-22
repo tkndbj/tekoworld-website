@@ -645,6 +645,12 @@ const doc: LegalDoc = {
         <a href={mailto(mail.child)}>{site.email}</a> and we will delete it.
       </p>
 
+      <h2 id="youtube">Our YouTube publishing tool</h2>
+      <p>Besides the games, we use an internal tool, BB Studio, to publish short videos we make ourselves to a YouTube channel we own, and to see how those videos perform. BB Studio uses YouTube API Services. Only our own team uses it, it signs in only to our own channel, and it is not offered to anyone else.</p>
+      <p>Through the YouTube Data API and the YouTube Analytics API it accesses only that channel’s own videos and their statistics (views, watch time, likes, comment and share counts, subscribers gained). We use these numbers only to decide which videos to make next. They stay on our own computer, and we refresh or delete them within 30 days.</p>
+      <p>It does not access, collect or store information about any other YouTube user or channel, and it shares no YouTube data with anyone.</p>
+      <p>Using YouTube through this tool is subject to the YouTube Terms of Service (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) and Google’s Privacy Policy (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>). The channel owner can revoke the tool’s access at any time in Google’s security settings: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+
       <h2 id="this-website">This website</h2>
       <p>
         This site is static. It sets no cookies, runs no analytics, and does not track you.

@@ -277,7 +277,10 @@ const doc: LegalDoc = {
         peuvent les faire valoir contre toi.
       </p>
 
-      <h2 id="contact">12. Contact</h2>
+      <h2 id="youtube">12. YouTube</h2>
+      <p>Notre outil vidéo interne utilise les services d’API YouTube. Lorsque vous regardez nos vidéos sur YouTube, les Conditions d’utilisation de YouTube (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) s’appliquent.</p>
+
+      <h2 id="contact">13. Contact</h2>
       <p>
         {site.entity}, sous le nom commercial {site.company}
         <br />

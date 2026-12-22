@@ -658,6 +658,12 @@ const doc: LegalDoc = {
         değildir.
       </p>
 
+      <h2 id="youtube">YouTube yayın aracımız</h2>
+      <p>Oyunların yanı sıra, kendi ürettiğimiz kısa videoları bize ait bir YouTube kanalında yayınlamak ve bu videoların nasıl performans gösterdiğini görmek için BB Studio adlı dahili bir araç kullanıyoruz. BB Studio, YouTube API Hizmetlerini kullanır. Yalnızca kendi ekibimiz kullanır, yalnızca kendi kanalımızda oturum açar ve başka hiç kimseye sunulmaz.</p>
+      <p>YouTube Data API ve YouTube Analytics API aracılığıyla yalnızca o kanalın kendi videolarına ve bunların istatistiklerine (görüntülenme, izlenme süresi, beğeniler, yorum ve paylaşım sayıları, kazanılan aboneler) erişir. Bu sayıları yalnızca sıradaki videolara karar vermek için kullanırız. Kendi bilgisayarımızda kalırlar ve 30 gün içinde güncellenir ya da silinirler.</p>
+      <p>Başka hiçbir YouTube kullanıcısı veya kanalı hakkında bilgiye erişmez, toplamaz ya da saklamaz ve YouTube verilerini kimseyle paylaşmaz.</p>
+      <p>YouTube’un bu araç üzerinden kullanımı YouTube Hizmet Şartları’na (<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>) ve Google Gizlilik Politikası’na (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) tabidir. Kanal sahibi, aracın erişimini Google güvenlik ayarlarından istediği zaman iptal edebilir: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+
       <h2 id="this-website">Bu web sitesi</h2>
       <p>
         Bu site statiktir. Çerez kullanmaz, analitik çalıştırmaz ve seni takip etmez. Senin
