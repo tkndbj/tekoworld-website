@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { beatBash, formatDate, gemfire, site } from "@/lib/site";
-import { Mark, Wordmark } from "@/components/ui/Wordmark";
+import { Letters, Wordmark } from "@/components/ui/Wordmark";
 import { MobileNav } from "@/components/ui/MobileNav";
+import { NavLink } from "@/components/ui/NavLink";
 import { LanguageMenu } from "@/components/ui/LanguageMenu";
 import { dictionaries, type Dictionary } from "@/i18n/dictionaries";
 import { defaultLocale, localeInfo, localePath, type Locale } from "@/i18n/locales";
@@ -9,7 +10,6 @@ import { getText } from "@/i18n/server";
 
 function nav(t: Dictionary, locale: Locale) {
   return [
-    { href: localePath(locale, "/#games"), label: t.nav.games },
     { href: localePath(locale, gemfire.path), label: gemfire.name },
     { href: localePath(locale, beatBash.path), label: beatBash.name },
     { href: localePath(locale, "/#studio"), label: t.nav.studio },
@@ -31,33 +31,18 @@ function legal(t: Dictionary, locale: Locale) {
  */
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
-  const NAV = nav(t, locale);
-  const LEGAL = legal(t, locale);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-xl">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{ background: "var(--grad-edge)" }}
-      />
-      <nav
-        aria-label={t.nav.main}
-        className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6"
-      >
+    <header className="site-header sticky top-0 z-50 bg-paper">
+      <nav aria-label={t.nav.main} className="wrap flex min-h-18 items-center gap-8">
         <Link href={localePath(locale, "/")} className="shrink-0" aria-label={t.nav.home}>
-          <Wordmark id="hdr" />
+          <Wordmark />
         </Link>
 
-        <ul className="ml-auto hidden items-center gap-1 lg:flex">
-          {NAV.map((item) => (
+        <ul className="ml-auto hidden items-center gap-8 lg:flex">
+          {nav(t, locale).map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className="font-display px-3.5 py-2 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-ink-2 transition-colors hover:text-cyan"
-              >
-                {item.label}
-              </Link>
+              <NavLink href={item.href}>{item.label}</NavLink>
             </li>
           ))}
         </ul>
@@ -66,15 +51,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           <LanguageMenu current={locale} label={t.nav.language} />
         </div>
 
-        <Link
-          href={localePath(locale, "/#games")}
-          className="btn btn-fire btn-sm ml-auto hidden xs:inline-flex lg:ml-0"
-        >
-          {t.nav.play}
-        </Link>
-
         <MobileNav
-          items={[...NAV, ...LEGAL]}
+          items={[...nav(t, locale), ...legal(t, locale).map((item) => ({ ...item, minor: true }))]}
           current={locale}
           words={{
             menu: t.nav.menu,
@@ -90,98 +68,79 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
-  const NAV = nav(t, locale);
-  const LEGAL = legal(t, locale);
+  /*
+   * Credits and app-ads.txt are only here, not in the mobile menu with the other small print:
+   * neither is something a player is looking for.
+   */
+  const small = [
+    ...legal(t, locale),
+    { href: localePath(locale, "/credits"), label: t.nav.credits },
+  ];
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-line">
-      <div className="orb" style={{ "--x": "10%", "--y": "120%", "--c": "var(--violet)", "--s": "50rem" } as React.CSSProperties} />
-      <div className="orb" style={{ "--x": "90%", "--y": "110%", "--c": "var(--ember)", "--s": "44rem" } as React.CSSProperties} />
+    <footer className="mt-auto bg-ink text-white">
+      <div className="wrap pb-10 pt-20 sm:pt-24">
+        <Letters className="h-auto w-full max-w-[34rem]" />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.2fr]">
+        <div className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.7fr_0.8fr_0.9fr_1.2fr]">
           <div>
-            <Wordmark id="ftr" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-2">{t.footer.blurb}</p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:underline"
-            >
+            <p className="max-w-sm text-white/75">{t.footer.blurb}</p>
+            <a href={`mailto:${site.email}`} className="link mt-6 inline-block font-semibold">
               {site.email}
             </a>
           </div>
 
-          <div>
-            <h2 className="kicker mb-4 text-ink-3">{t.footer.studio}</h2>
-            <ul className="space-y-2.5 text-sm">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="font-medium text-ink-2 transition-colors hover:text-ink"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title={t.footer.studio} items={nav(t, locale)} />
+
+          <Column title={t.footer.smallPrint} items={small}>
+            <li>
+              <a href="/app-ads.txt" className="inline-block py-1.5 opacity-70 transition-opacity hover:opacity-100">
+                app-ads.txt
+              </a>
+            </li>
+          </Column>
 
           <div>
-            <h2 className="kicker mb-4 text-ink-3">{t.footer.smallPrint}</h2>
-            <ul className="space-y-2.5 text-sm">
-              {LEGAL.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="font-medium text-ink-2 transition-colors hover:text-ink"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              {/*
-                Credits and app-ads.txt sit here rather than in LEGAL, which is spread into
-                the mobile menu as well as the footer. Neither is something a player is
-                looking for: the credits list is a courtesy no licence obliges us to publish,
-                and putting it two taps from the front page would give it more prominence
-                than the games have.
-              */}
-              <li>
-                <Link
-                  href={localePath(locale, "/credits")}
-                  className="font-medium text-ink-2 transition-colors hover:text-ink"
-                >
-                  {t.nav.credits}
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/app-ads.txt"
-                  className="font-medium text-ink-2 transition-colors hover:text-ink"
-                >
-                  app-ads.txt
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="kicker mb-4 text-ink-3">{t.nav.language}</h2>
+            <h2 className="mb-2 font-bold">{t.nav.language}</h2>
             <LanguageMenu current={locale} label={t.nav.language} variant="list" />
           </div>
         </div>
 
-        <div className="rule mt-14" />
-        <div className="mt-6 flex flex-col gap-3 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-white/20 pt-6 text-sm text-white/65 sm:flex-row sm:justify-between sm:gap-10">
           <p>{t.footer.copyright(new Date().getFullYear())}</p>
-          <p className="inline-flex items-center gap-2">
-            <Mark className="h-4 w-4" id="ftr-mini" />
-            {site.address}
-          </p>
+          <p className="shrink-0">{site.address}</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+function Column({
+  title,
+  items,
+  children,
+}: {
+  title: string;
+  items: { href: string; label: string }[];
+  children?: React.ReactNode;
+}) {
+  return (
+    <div>
+      <h2 className="mb-2 font-bold">{title}</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className="inline-block py-1.5 opacity-70 transition-opacity hover:opacity-100"
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+        {children}
+      </ul>
+    </div>
   );
 }
 
@@ -206,46 +165,32 @@ export async function LegalPage({
   const { locale, t } = await getText();
 
   return (
-    <main className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] overflow-hidden"
-      >
-        <div className="orb" style={{ "--x": "20%", "--y": "0%", "--c": "var(--cyan)", "--s": "50rem" } as React.CSSProperties} />
-        <div className="orb" style={{ "--x": "85%", "--y": "10%", "--c": "var(--violet)", "--s": "40rem" } as React.CSSProperties} />
-      </div>
-
-      <div className="relative mx-auto w-full max-w-3xl px-5 py-16 sm:px-6 sm:py-20">
-        <header className="border-b border-line pb-10">
-          <p className="kicker mb-5">{site.company}</p>
-          <h1 className="text-4xl sm:text-5xl">{title}</h1>
-          <p className="chip mt-5">
-            <span className="chip-dot" />
-            {t.legal.lastUpdated} {formatDate(site.updated, localeInfo[locale].tag)}
+    <main className="wrap pb-28 pt-12 sm:pt-20">
+      <header className="max-w-5xl">
+        <h1 className="display">{title}</h1>
+        {intro ? <p className="lede mt-8 max-w-2xl text-ink-2">{intro}</p> : null}
+        <p className="mt-6 text-ink-3">
+          {t.legal.lastUpdated} {formatDate(site.updated, localeInfo[locale].tag)}
+        </p>
+        {/*
+          A translated policy says that it is one, and points at the original. The policies
+          are legal documents written in English; a translation is there to be understood,
+          and where the two differ the English text is the one that was agreed.
+        */}
+        {locale !== defaultLocale ? (
+          <p className="mt-2 max-w-2xl text-ink-3">
+            {t.legal.translated}{" "}
+            <a
+              href={localePath(defaultLocale, path)}
+              hrefLang={localeInfo[defaultLocale].tag}
+              className="font-semibold text-gem underline underline-offset-4"
+            >
+              {t.legal.original}
+            </a>
           </p>
-          {intro ? (
-            <p className="mt-6 text-lg leading-relaxed text-ink-2">{intro}</p>
-          ) : null}
-          {/*
-            A translated policy says that it is one, and points at the original. The policies
-            are legal documents written in English; a translation is there to be understood,
-            and where the two differ the English text is the one that was agreed.
-          */}
-          {locale !== defaultLocale ? (
-            <p className="mt-6 border-l-2 border-line-2 pl-4 text-sm leading-relaxed text-ink-3">
-              {t.legal.translated}{" "}
-              <a
-                href={localePath(defaultLocale, path)}
-                hrefLang={localeInfo[defaultLocale].tag}
-                className="text-cyan underline underline-offset-4"
-              >
-                {t.legal.original}
-              </a>
-            </p>
-          ) : null}
-        </header>
-        <div className="prose-legal mt-10">{children}</div>
-      </div>
+        ) : null}
+      </header>
+      <div className="prose-legal mt-14 max-w-3xl border-t border-line pt-12">{children}</div>
     </main>
   );
 }
@@ -255,9 +200,9 @@ export async function Summary({ children }: { children: React.ReactNode }) {
   const { t } = await getText();
 
   return (
-    <aside className="panel panel-sm panel-glow not-prose p-6">
-      <p className="kicker mb-3">{t.legal.inShort}</p>
-      <div className="text-[0.95rem] leading-relaxed text-ink-2">{children}</div>
+    <aside className="not-prose rounded-3xl bg-wash p-7 sm:p-9">
+      <p className="heading mb-3">{t.legal.inShort}</p>
+      <div className="text-ink-2">{children}</div>
     </aside>
   );
 }

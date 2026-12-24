@@ -1,42 +1,22 @@
-import { Chakra_Petch, Lilita_One, Space_Grotesk } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 
 /*
- * Chakra Petch is the squared-off, slightly technical display face the headings
- * and buttons are set in - it carries the futuristic register without tipping
- * into sci-fi costume. Space Grotesk carries body text, because a whole privacy
- * policy set in a display face is a punishment.
+ * One family for the whole site. Mona Sans has a width axis, so headings are the same letters
+ * set wide and heavy (beside the studio's own wide wordmark) and long text is set at normal
+ * width. The widths are in globals.css.
  *
- * `latin-ext` is not optional: Turkish (ş ğ ı İ) and Polish (ą ę ł ń ś ź ż) are
- * outside `latin`, and without it those letters fall back to a system face in the
- * middle of a word.
+ * `latin-ext` is not optional: Turkish (ş ğ ı İ) and Polish (ą ę ł ń ś ź ż) are outside
+ * `latin`, and without it those letters fall back to a system face in the middle of a word.
  */
-const chakra = Chakra_Petch({
-  variable: "--font-chakra",
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-/*
- * Lilita One is Beat Bash's own face (the game's menus are set in it), used only for that
- * game's name and headings so its page reads as the game rather than as the studio.
- */
-const lilita = Lilita_One({
-  variable: "--font-lilita",
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  display: "swap",
-});
-
-/** The class list `<html>` carries on every page. */
-export const fontClasses = `${chakra.variable} ${grotesk.variable} ${lilita.variable} h-full antialiased`;
+/** The class list `<html>` carries on every public page. */
+export const fontClasses = `${mona.variable} antialiased`;
 
 /**
  * Marks the document as scripted before first paint, which is what the

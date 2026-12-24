@@ -19,13 +19,13 @@ export function CreditSource({
 }) {
   return (
     <li className="border-b border-line py-4 last:border-b-0">
-      <p className="font-display text-base font-semibold text-ink">
+      <p className="font-bold text-ink">
         {href ? (
           <a
             href={href}
             rel="noopener noreferrer"
             target="_blank"
-            className="transition-colors hover:text-cyan"
+            className="transition-colors hover:text-gem"
           >
             {name}
           </a>

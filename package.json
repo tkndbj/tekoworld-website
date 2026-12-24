@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "images": "python scripts/build-images.py"
+    "art": "python scripts/build-art.py"
   },
   "dependencies": {
     "firebase": "12.19.0",

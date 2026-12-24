@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { BeatHero } from "@/components/beat-bash/BeatHero";
-import { Showcase } from "@/components/beat-bash/Showcase";
-import { HowItPlays } from "@/components/beat-bash/HowItPlays";
-import { Levels } from "@/components/beat-bash/Levels";
-import { Mastery } from "@/components/beat-bash/Mastery";
-import { Promises } from "@/components/beat-bash/Promises";
-import { GetIt } from "@/components/beat-bash/GetIt";
-import { Faq } from "@/components/ui/GameFaq";
+import { Faq, Promises } from "@/components/games/Shared";
+import { Hero, Play, Levels, Mastery, Get } from "@/components/beat-bash/Sections";
 import { localeInfo, localePath } from "@/i18n/locales";
 import { pageAlternates, pageOpenGraph } from "@/i18n/metadata";
 import { getText } from "@/i18n/server";
+import { promises } from "@/lib/beat-bash";
 import { beatBash, site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,8 +42,8 @@ async function StructuredData() {
     description: t.beatBash.description,
     applicationCategory: "GameApplication",
     genre: ["Rhythm", "Music", "Arcade"],
-    gamePlatform: ["Android", "iOS"],
-    operatingSystem: "Android 8.0+, iOS 15+",
+    gamePlatform: ["Android"],
+    operatingSystem: "Android 8.0+",
     publisher: { "@type": "Organization", name: site.company, url: site.url },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     mainEntity: {
@@ -68,18 +63,20 @@ async function StructuredData() {
   );
 }
 
-export default function BeatBashPage() {
+export default async function BeatBashPage() {
+  const { t } = await getText();
+  const p = t.beatBash.promises;
+
   return (
     <main>
       <StructuredData />
-      <BeatHero />
-      <Showcase />
-      <HowItPlays />
+      <Hero />
+      <Play />
       <Levels />
       <Mastery />
-      <Promises />
+      <Promises title={p.title} items={promises.map((id) => p.list[id])} />
       <Faq game="beatBash" />
-      <GetIt />
+      <Get />
     </main>
   );
 }

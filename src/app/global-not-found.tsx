@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06070d",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function GlobalNotFound() {
@@ -33,7 +33,7 @@ export default function GlobalNotFound() {
       <head>
         <script dangerouslySetInnerHTML={{ __html: markScripted }} />
       </head>
-      <body className="grain flex min-h-full flex-col font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <SiteHeader locale={defaultLocale} />
         <div id="content" className="flex flex-1 flex-col">
           <NotFoundBody locale={defaultLocale} />

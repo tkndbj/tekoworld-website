@@ -1,62 +1,47 @@
 /**
- * The shape of the Gemfire page: which chapters, turrets, kit and companions it shows, in
- * what order and in what colour. No words live here.
+ * The shape of the Gemfire page: which chapters, turrets, kit, bosses and companions it shows,
+ * and in what order. No words live here.
  *
  * The names are the game's own, in the game's own translation, generated into
  * `src/i18n/game-text.ts` by `scripts/sync-game-text.py`; the site's descriptions of them are
- * in the dictionaries. The ids below are the keys of both, so a turret added here and missing
- * from either fails the build.
+ * in the dictionaries. The ids below are the keys of both, and the file names of the sprites
+ * scripts/build-art.py cuts from the game.
  */
 
 export const chapters = [
-  { id: "thornwatch", color: "var(--emerald)" },
-  { id: "broodmarch", color: "var(--violet)" },
-  { id: "barrowfell", color: "var(--ruby)" },
+  "thornwatch", "broodmarch", "barrowfell", "ashenhold", "thundercrag", "dustcrown", "bonereach",
+  "cloudkeep", "cogspire", "windwreck", "neonhaven", "ironbastion", "wyrmforge", "rustwaste",
+  "cinderworks", "anchorhold",
 ] as const;
 
-export type ChapterId = (typeof chapters)[number]["id"];
+export const bosses = ["gorgon", "colossus", "sunlord", "clad", "thunder", "caller", "snare"] as const;
 
-export const endlessColor = "var(--cyan)";
-
-/** The twenty turrets, in unlock order. Tier I is bought with coins, tier II with gems. */
-export const turrets = [
-  { id: "bolt", tier: 1 },
-  { id: "siphon", tier: 1 },
-  { id: "beacon", tier: 1 },
-  { id: "ember", tier: 1 },
-  { id: "rime", tier: 1 },
-  { id: "cleaver", tier: 1 },
-  { id: "prism", tier: 1 },
-  { id: "lance", tier: 1 },
-  { id: "mortar", tier: 1 },
-  { id: "spark", tier: 1 },
-  { id: "leech", tier: 2 },
-  { id: "lighthouse", tier: 2 },
-  { id: "pyre", tier: 2 },
-  { id: "glacier", tier: 2 },
-  { id: "breaker", tier: 2 },
-  { id: "spectrum", tier: 2 },
-  { id: "harpoon", tier: 2 },
-  { id: "howitzer", tier: 2 },
-  { id: "arcstorm", tier: 2 },
-  { id: "apex", tier: 2 },
+/** Every turret, tier by tier, in the order the game unlocks them. */
+export const turretTiers = [
+  ["bolt", "siphon", "beacon", "ember", "rime", "cleaver", "prism", "lance", "mortar", "spark"],
+  ["leech", "lighthouse", "pyre", "glacier", "breaker", "spectrum", "harpoon", "howitzer", "arcstorm", "apex"],
+  ["ricochet", "tempest", "wellspring", "sunderer", "stasis", "pyroclast", "permafrost", "starfall", "railgun", "eclipse"],
 ] as const;
 
 /** The consumables - what the game calls the Kit. */
-export const kit = [
-  { id: "firepot", color: "var(--ember)" },
-  { id: "mending", color: "var(--emerald)" },
-  { id: "surge", color: "var(--cyan)" },
-  { id: "stormcall", color: "var(--violet)" },
-] as const;
+export const kit = ["firepot", "mending", "surge", "stormcall", "wall", "gravityhole", "revive"] as const;
 
 /** Special gems that appear on the board. */
 export const charms = ["prism", "lance", "stormglass"] as const;
 
-/** The stats strip. Deliberately verifiable: every number is in the game's content files. */
-export const stats = [
-  { value: "31", color: "var(--gold)" },
-  { value: "20", color: "var(--cyan)" },
-  { value: "31", color: "var(--emerald)" },
-  { value: "0", color: "var(--ruby)" },
+export const companions = [
+  "monarch", "sprocket", "thistle", "puff", "boulder", "timber", "cinder", "quill", "dewdrop", "toadstool",
+  "thorn", "shell", "peep", "marrow", "saffron", "tadpole", "wisp", "clementine", "pebble", "bramble",
+  "indigo", "button", "gourd", "fizz", "olive", "frond", "coral", "flit", "plum", "sorrel", "rust",
 ] as const;
+
+export const steps = [
+  { id: "match", clip: "gemfire-match" },
+  { id: "power", clip: "gemfire-power" },
+  { id: "defend", clip: "gemfire-boss" },
+] as const;
+
+export const promises = ["ads", "offline", "save", "grind", "chat", "phone"] as const;
+
+/** The figures under the hero; their labels are `gemfire.hero.stats`, in this order. */
+export const stats = ["200+", "30", "31", "0"] as const;

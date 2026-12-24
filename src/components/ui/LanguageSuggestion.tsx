@@ -50,14 +50,14 @@ export function LanguageSuggestion({
       role="region"
       aria-label={localeInfo[offer].name}
       lang={localeInfo[offer].tag}
-      className="panel panel-glow fixed inset-x-3 bottom-3 z-[65] flex flex-wrap items-center gap-3 bg-panel-solid px-4 py-3 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-[65] flex flex-wrap items-center gap-3 rounded-2xl bg-ink py-3 pl-5 pr-3 text-white shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:max-w-md"
     >
-      <p className="min-w-0 flex-1 text-sm text-ink-2">{words.text}</p>
+      <p className="min-w-0 flex-1 text-[0.95rem] leading-snug">{words.text}</p>
       <div className="flex shrink-0 items-center gap-2">
-        <a href={href(offer)} hrefLang={localeInfo[offer].tag} onClick={dismiss} className="btn btn-fire btn-sm">
+        <a href={href(offer)} hrefLang={localeInfo[offer].tag} onClick={dismiss} className="flex h-11 items-center rounded-xl bg-white px-4 text-[0.95rem] font-semibold text-ink transition-colors hover:bg-sun">
           {words.action}
         </a>
-        <button type="button" onClick={dismiss} className="btn btn-sm px-3">
+        <button type="button" onClick={dismiss} className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-white/15">
           <span className="sr-only">{words.dismiss}</span>
           <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden>
             <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

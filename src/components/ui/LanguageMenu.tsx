@@ -72,7 +72,7 @@ export function LanguageMenu({
 
   if (variant === "list") {
     return (
-      <ul className="grid grid-cols-2 gap-1" aria-label={label}>
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-1" aria-label={label}>
         {locales.map((l) => (
           <li key={l}>
             <a
@@ -81,8 +81,8 @@ export function LanguageMenu({
               lang={localeInfo[l].tag}
               onClick={rememberChoice}
               aria-current={l === current ? "true" : undefined}
-              className={`block px-4 py-2.5 text-base font-semibold transition-colors hover:bg-panel-2 hover:text-cyan ${
-                l === current ? "text-cyan" : "text-ink-2"
+              className={`inline-block py-1.5 transition-opacity hover:opacity-100 ${
+                l === current ? "font-bold" : "opacity-70"
               }`}
             >
               {localeInfo[l].name}
@@ -100,40 +100,41 @@ export function LanguageMenu({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="btn btn-sm gap-2 px-3"
+        className="flex h-11 items-center gap-2 rounded-xl bg-wash px-3.5 text-[0.95rem] font-semibold transition-colors hover:bg-line"
       >
         <Globe />
-        <span className="font-display text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
-          {current}
-        </span>
+        <span className="uppercase">{current}</span>
         <span className="sr-only">{label}</span>
       </button>
 
-      {open && (
-        <div className="panel panel-glow absolute right-0 top-full z-[60] mt-2 w-52 bg-panel-solid p-2">
-          <ul aria-label={label}>
-            {locales.map((l) => (
-              <li key={l}>
-                <a
-                  href={href(l)}
-                  hrefLang={localeInfo[l].tag}
-                  lang={localeInfo[l].tag}
-                  onClick={rememberChoice}
-                  aria-current={l === current ? "true" : undefined}
-                  className={`flex items-center justify-between px-3 py-2 text-sm font-semibold transition-colors hover:bg-panel-2 hover:text-cyan ${
-                    l === current ? "text-cyan" : "text-ink-2"
-                  }`}
-                >
-                  {localeInfo[l].name}
-                  <span className="font-display text-[0.7rem] uppercase tracking-[0.14em] text-ink-3">
-                    {l}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Always in the page, so it can ease open and shut; hidden from everyone while shut. */}
+      <div
+        className={`absolute right-0 top-full z-[60] mt-2 w-56 origin-top-right rounded-2xl bg-ink p-2 text-white shadow-2xl transition-[opacity,scale,visibility] duration-200 ${
+          open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
+        }`}
+      >
+        <ul aria-label={label}>
+          {locales.map((l) => (
+            <li key={l}>
+              <a
+                href={href(l)}
+                hrefLang={localeInfo[l].tag}
+                lang={localeInfo[l].tag}
+                onClick={rememberChoice}
+                aria-current={l === current ? "true" : undefined}
+                className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.95rem] font-semibold transition-colors hover:bg-white/12"
+              >
+                {localeInfo[l].name}
+                {l === current ? (
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+                    <path d="m2 7.5 3.5 3.5L12 3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : null}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

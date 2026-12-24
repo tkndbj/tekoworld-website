@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/lib/site";
-import { fontClasses } from "../fonts";
-import "../globals.css";
+import { fontClasses } from "./fonts";
+import "./admin.css";
 
 /*
  * The admin pages' own root layout.

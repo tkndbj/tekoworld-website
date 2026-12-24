@@ -1,8 +1,7 @@
 import { Hero } from "@/components/home/Hero";
-import { Ticker } from "@/components/home/Ticker";
-import { Games } from "@/components/home/Games";
-import { Studio } from "@/components/home/Studio";
-import { Contact } from "@/components/home/Contact";
+import { LineMap } from "@/components/home/LineMap";
+import { BeatBashPanel, GemfirePanel } from "@/components/home/Panels";
+import { Contact, Next, Studio } from "@/components/home/Studio";
 import { localeInfo, localePath } from "@/i18n/locales";
 import { getText } from "@/i18n/server";
 import { games, site } from "@/lib/site";
@@ -44,11 +43,15 @@ async function StructuredData() {
 
 export default function Home() {
   return (
-    <main>
+    <main className="relative">
       <StructuredData />
+      <LineMap />
       <Hero />
-      <Ticker />
-      <Games />
+      <div className="relative flex flex-col gap-16 sm:gap-24">
+        <GemfirePanel />
+        <BeatBashPanel />
+      </div>
+      <Next />
       <Studio />
       <Contact />
     </main>

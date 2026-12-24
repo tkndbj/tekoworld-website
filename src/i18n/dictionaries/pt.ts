@@ -8,7 +8,7 @@ import type { Dictionary } from "./en";
  */
 const pt: Dictionary = {
   site: {
-    tagline: "Jogos para celular com fogo por dentro.",
+    tagline: "Jogos que valem perder o ponto.",
     description: `A ${site.company} é um estúdio independente de jogos para celular. A casa de ${gemfire.name}, o jogo de combinar três com defesa de torres em que cada combinação dispara uma torre, e de ${beatBash.name}, o jogo arcade de ritmo neon.`,
     keywords: [
       "estúdio de jogos para celular",
@@ -18,7 +18,7 @@ const pt: Dictionary = {
       "jogos para celular",
       "estúdio indie",
     ],
-    ogAlt: `${site.company}: torres na muralha de um castelo atirando numa horda de esqueletos acima de um tabuleiro de gemas.`,
+    ogAlt: `${site.company}. Jogos que valem perder o ponto.`,
     skip: "Pular para o conteúdo",
   },
 
@@ -32,11 +32,15 @@ const pt: Dictionary = {
     terms: "Termos",
     deleteData: "Excluir seus dados",
     credits: "Créditos",
-    play: "Nossos jogos",
     menu: "Menu",
     openMenu: "Abrir o menu",
     closeMenu: "Fechar o menu",
     language: "Idioma",
+  },
+
+  clip: {
+    play: "Reproduzir",
+    pause: "Pausar",
   },
 
   footer: {
@@ -80,37 +84,17 @@ const pt: Dictionary = {
 
   notFound: {
     meta: "Página não encontrada",
-    kicker: "Erro 404",
-    title: "A muralha não tem portão aqui.",
-    body: "Não há nada neste endereço. Os invasores já procuraram, e eles são muito caprichosos com esse tipo de coisa.",
+    title: "Este não é o seu ponto.",
+    body: "Não há nada neste endereço. A linha volta no outro sentido.",
     home: "Voltar ao estúdio",
-    game: `Ver ${gemfire.name}`,
   },
 
   home: {
     hero: {
-      chip: "Estúdio independente de jogos para celular",
-      title: rich("Fazemos jogos", "\n", "com ", { hl: "fogo" }, " por dentro."),
-      body: `A ${site.company} cria jogos pequenos e honestos na mecânica para o celular no seu bolso. ${gemfire.name} é um tabuleiro de combinar três parafusado na muralha de um castelo, onde cada combinação dispara uma torre. ${beatBash.name} é o que tem batida: toque no ritmo e suba torres neon ao som da música.`,
-      explore: "Veja nossos jogos",
-      about: "Sobre o estúdio",
-      stats: ["jogos na forja", "plataformas", "fases para escalar", "esqueletos para deter"],
+      title: "Jogos que valem perder o ponto.",
+      body: `A ${site.company} é um pequeno estúdio independente que faz jogos para o celular no seu bolso. Hoje são dois: ${gemfire.name}, em que combinar gemas dispara as torres, e ${beatBash.name}, em que cada pouso toca a música.`,
     },
-    ticker: [
-      gemfire.name,
-      "Combine três e defenda",
-      beatBash.name,
-      "Arcade de ritmo neon",
-      "Android",
-      "iOS",
-      site.company,
-      "Defenda a muralha",
-      "Acerte a batida",
-    ],
     games: {
-      kicker: "Nossos jogos",
-      title: rich("Dois jogos. ", { hl: "Tudo neles." }),
-      body: "Lançamos um jogo de cada vez e continuamos trabalhando em cada um depois do lançamento. Um é um cerco, o outro é uma canção, e os dois são construídos sobre regras de verdade.",
       view: "Ver o jogo",
       gemfire: {
         alt: `Arte de ${gemfire.name}: quatro torres na muralha de um castelo atirando num exército de esqueletos acima de um tabuleiro de gemas.`,
@@ -118,15 +102,12 @@ const pt: Dictionary = {
       },
       beatBash: {
         alt: `Arte de ${beatBash.name}: o logotipo do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus.`,
-        status: "Em breve",
+        status: "Já disponível no Android",
       },
-      nextKicker: "Espaço 03",
       nextTitle: "O próximo",
       nextBody: `Tudo o que aprendemos com ${gemfire.name} e ${beatBash.name} vai para o que vier depois deles. Quando houver algo que valha a pena mostrar, vai aparecer aqui primeiro.`,
-      sealed: "Lacrado",
     },
     studio: {
-      kicker: "O estúdio",
       title: rich("Equipe pequena. ", { hl: "Explosões grandes." }),
       body: `A ${site.company} é um estúdio independente em ${placeName("pt-BR")}. Fazemos jogos para celular do jeito que gostaríamos que mais jogos fossem feitos: honestos na mecânica, generosos com quem joga e terminados.`,
       pillars: {
@@ -149,7 +130,6 @@ const pt: Dictionary = {
       },
     },
     contact: {
-      kicker: "Contato",
       title: rich("Diga oi. ", { hl: "Lemos tudo." }),
       body: "Jogadores, imprensa, plataformas e parceiros chegam todos à mesma caixa de entrada. Dúvidas de suporte recebem resposta em um ou dois dias.",
       support: "Suporte ao jogador",
@@ -159,45 +139,34 @@ const pt: Dictionary = {
   gemfire: {
     genre: "Combinar três com defesa de torres",
     pitch: "Combine gemas. Dispare torres. Defenda a muralha.",
-    description: `${gemfire.name} é um jogo de combinar três com defesa de torres. Cada combinação no tabuleiro dispara a torre da mesma cor contra a horda que marcha até o seu castelo. Vença ondas, melhore suas torres e construa seu reino.`,
+    description: `${gemfire.name} é um jogo de combinar três com defesa de torres. Cada combinação dispara a torre da mesma cor contra a horda que marcha até a sua muralha. Vença as ondas, escolha suas quatro torres e veja quanto tempo você aguenta.`,
     ogAlt: `${gemfire.name}: torres na muralha de um castelo atirando numa horda de esqueletos acima de um tabuleiro de gemas.`,
     hero: {
-      body: "Um tabuleiro de combinar três parafusado na muralha de um castelo. Junte três gemas e a torre daquela cor abre fogo contra os invasores que descem a colina. Defenda a muralha, melhore seu arsenal e construa um reino atrás dela.",
+      body: "Um tabuleiro de combinar três parafusado na muralha de um castelo. Junte três gemas e a torre daquela cor abre fogo contra os invasores que descem a colina. Defenda a muralha, melhore seu arsenal e encare o próximo capítulo.",
       chips: ["Grátis", "Android 8.0+", "iOS 15+", "Joga offline", "Sem anúncios obrigatórios"],
-      stats: ["batalhas feitas à mão", "torres para desbloquear", "companheiros para conhecer", "anúncios obrigatórios"],
-      splashAlt: `Tela de título de ${gemfire.name}: três torres sobre pedestais de pedra atirando numa horda de criaturas sombrias sob uma chuva de gemas.`,
+      stats: ["fases", "torres para desbloquear", "companheiros para conhecer", "anúncios obrigatórios"],
     },
     play: {
-      kicker: "Como se joga",
       title: rich("Combine. Melhore. ", { hl: "Defenda." }),
       body: "Um tabuleiro, uma muralha e uma colina cheia de coisas querendo descer por ela. Cada combinação que você faz é um tiro.",
       steps: {
         match: {
           title: "Combine",
           body: "Arraste uma gema até a vizinha. Junte três da mesma cor e a torre daquela cor se enche de energia. Linhas maiores, mais energia. Combine a cor que está chegando.",
-          alt: `A tela de batalha de ${gemfire.name}: quatro torres numa muralha acima de um tabuleiro de gemas, atirando em esqueletos e gosmas numa masmorra.`,
         },
         power: {
           title: "Melhore",
           body: "Gemas compram torres mais fortes, e a engrenagem que um invasor deixa cair melhora uma no meio da luta. Bombas de fogo, curas e cargas viram uma onda ruim, e uma torre cheia pode ser tocada para soltar tudo de uma vez.",
-          alt: "Uma fileira de torres melhoradas brilhando na muralha, com uma corrente de gemas vermelhas de coração acendendo no tabuleiro abaixo.",
         },
         defend: {
           title: "Defenda",
-          body: "Os invasores descem a colina em tempo real. Um tiro machuca mais quando acerta um invasor da mesma cor. Deixe-os passar e eles quebram sua muralha. Segure firme e o reino cresce.",
-          alt: "Uma ilha isométrica crescendo de um terreno cercado até um castelo completo, com um companheiro sapo de coroa observando.",
+          body: "Os invasores descem a colina em tempo real. Um tiro dói mais quando acerta um invasor da mesma cor. Se você deixar passar, eles quebram a sua muralha.",
         },
       },
     },
     arsenal: {
-      kicker: "O arsenal",
-      title: rich("Vinte torres. ", { hl: "Cinco estrelas cada." }),
-      body: "Cada torre é comprada por cor e melhorada até cinco estrelas. As dez primeiras custam moedas. As dez seguintes custam gemas, e cada uma é a versão adulta de uma que você já conhece.",
-      art: "Três torres, verde, vermelha e ciano, sobre pedestais cinza, cada uma disparando um raio de fogo.",
-      tier1: "Nível I",
-      tier1Sub: "compradas com moedas",
-      tier2: "Nível II",
-      tier2Sub: "compradas com gemas",
+      title: rich("Trinta torres. ", { hl: "Você leva quatro." }),
+      body: "Cada torre faz algo diferente: queima, desacelera, atordoa, encadeia. Compre por cor e melhore cada uma até cinco estrelas. As dez últimas são lendárias, não têm cor e atiram em tudo.",
       kit: "A mochila",
       charms: "Amuletos no tabuleiro",
       charmNotes: {
@@ -207,60 +176,14 @@ const pt: Dictionary = {
       },
     },
     campaign: {
-      kicker: "A campanha",
-      title: rich("Três frentes. ", { hl: "Depois, a longa noite." }),
-      body: "Trinta cercos feitos à mão em três capítulos, cada um com seu próprio inimigo e seu próprio chefe no portão. Ao lado deles fica A Vigília Infinita: ondas sem fim e um lugar no ranking pelo tempo que você aguentou.",
-      chapter: (n: number) => `Capítulo ${n}`,
-      sieges: (n: number) => `${n} cercos`,
-      taglines: {
-        thornwatch: "Alimente as torres. Segure a linha.",
-        broodmarch: "Algo está nascendo no lamaçal.",
-        barrowfell: "Os mortos não param na muralha.",
-      },
-      atTheGate: "No portão",
-      infinite: "Modo infinito",
-      endlessPoints: [
-        "A luta nunca para.",
-        "Os inimigos ficam mais fortes a cada onda.",
-        "Conquiste seu lugar no ranking.",
-      ],
+      title: rich("Dezesseis capítulos. ", { hl: "Depois, ondas sem fim." }),
+      body: "Cada capítulo tem seu próprio mapa, seus próprios invasores e seus próprios chefes no portão. E, quando você quiser uma partida sem linha de chegada, há mais dois jeitos de jogar.",
     },
-    kingdom: {
-      kicker: "Entre os cercos",
-      title: rich("Construa seu ", { hl: "reino." }),
-      body: "As moedas ganhas na muralha são gastas atrás dela. Compre terras, transforme um terreno cercado num castelo e distribua casas, salões, muros e jardins por um campo de quadrados do jeito que quiser. Cada peça gira para quatro lados. Não existem dois reinos iguais.",
-      art: "Construa seu reino: uma ilha que cresce de um terreno cercado vazio para uma oficina, uma torre de menagem e um castelo completo com torres de telhado vermelho.",
-      lands: "Nove terras",
-      landList: [
-        "O Lar",
-        "Prado Leste",
-        "Vale Oeste",
-        "Margem Sul",
-        "Confins do Norte",
-        "Campo da Aurora",
-        "Campo do Crepúsculo",
-        "Praia Serena",
-        "Terraço Distante",
-      ],
-      leagues: "Nove ligas",
-      leagueList: [
-        "Brotos",
-        "Moitas",
-        "Vales",
-        "Prados",
-        "Pomares",
-        "Santuários",
-        "Matas Selvagens",
-        "Pantanais",
-        "O Bosque Ancião",
-      ],
-      companions: "Companheiros",
-      companionsTitle: "Trinta e um amigos, um de cada vez.",
-      companionsBody:
-        "Monarca está com você desde o primeiro cerco. Os outros você conhece conforme seu reino cresce, e o que você escolher representa você no ranking.",
+    companions: {
+      title: "Trinta e um amigos, um de cada vez.",
+      body: "Monarch está com você desde a primeira batalha. Os outros chegam conforme você joga, e quem você escolher representa você nos rankings.",
     },
     promises: {
-      kicker: "Jogo limpo",
       title: rich("Seis coisas que ", { hl: "não vamos fazer." }),
       list: {
         ads: {
@@ -290,7 +213,6 @@ const pt: Dictionary = {
       },
     },
     faq: {
-      kicker: "Perguntas",
       title: rich("As respostas ", { hl: "curtas." }),
       body: rich(
         "As longas, e as sobre compras e contas, estão na ",
@@ -316,7 +238,7 @@ const pt: Dictionary = {
         },
         {
           q: "É seguro para crianças?",
-          a: "Não há chat, nem mensagens, nem forma de os jogadores entrarem em contato. A única coisa que outro jogador pode ver é o nome e o companheiro que você escolheu e a pontuação do seu reino, e você pode esconder tudo isso com um toque.",
+          a: "Não há chat, nem mensagens, nem como os jogadores entrarem em contato entre si. As únicas coisas que outro jogador pode ver são o nome e o companheiro que você escolheu e suas pontuações nos rankings, e dá para esconder tudo isso com um toque.",
         },
       ],
     },
@@ -333,127 +255,60 @@ const pt: Dictionary = {
     ogAlt: `${beatBash.name}: o logotipo do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus.`,
     hero: {
       body: "Uma torre gira um degrau a cada batida. Toque e o seu cubo pula, pousando exatamente uma batida depois no degrau que está à frente dele, e esse pouso toca a próxima nota da canção. Acerte o ritmo e é você quem está fazendo a música. Toda canção começa calma e acelera, fase após fase, até você estar voando.",
-      chips: ["Grátis", "Android 8.0+", "iOS 15+", "Controle com um toque", "Sem vidas", "Música original"],
+      chips: ["Grátis", "Android 8.0+", "Controle com um toque", "Sem vidas", "Música original"],
       stats: ["fases", "mundos", "BPM no topo", "vidas para perder"],
-      shotAlt: `${beatBash.name}, Starlight Spire: um cubo acertando um pulo Flawless numa torre neon, com um combo de 40 em x3 na parte de baixo.`,
-      bannerAlt: `Arte de ${beatBash.name}: o logotipo grandão amarelo e branco do jogo ao lado de uma torre neon, com um cubo brilhante pulando pelos seus degraus coloridos.`,
     },
     play: {
-      kicker: "Como se joga",
       title: rich("Toque. Pouse. ", { hl: "Faça a música." }),
       body: "Um dedo, uma batida e uma canção que só soa tão bem quanto você joga.",
       steps: {
         tap: {
           title: "Toque para pular",
           body: "Cada toque é um pulo que pousa uma batida depois no degrau que a torre girou para a sua frente. Toque de novo no ar para atravessar um buraco. Se você bater num degrau alto demais ou cair da beirada, a partida acaba.",
-          alt: "Crescendo: o cubo pulando por uma torre de luz dourada.",
         },
         beat: {
           title: "Pouse na batida",
           body: "Pouse a um fio da batida para um PERFECT, ou bem no centro dela para um FLAWLESS. Cada pouso toca a próxima nota da canção, sincronizada com precisão de amostra, então uma partida perfeita soa exatamente como a faixa.",
-          alt: "Breakneck: um pouso Flawless numa torre tesla em meio a uma tempestade elétrica.",
         },
         combo: {
           title: "Encadeie o combo",
           body: "Perfects seguidos sobem a escada de combo: OVERDRIVE, HYPERDRIVE, STARBURST e SUPERNOVA, multiplicando a sua pontuação até x5, enquanto o rastro do seu cubo cresce a cada nível. Mantenha até 250 e a barra pega fogo em arco-íris.",
-          alt: "Phantom Drift: um combo de 83 em x4, STARBURST, numa torre escura de phonk.",
         },
       },
     },
     levels: {
-      kicker: "As fases",
-      title: rich("Três mundos. ", { hl: "Uma batida." }),
-      body: "Cada fase tem a sua própria canção, a sua própria torre e os seus próprios céus, e toda canção acelera conforme você sobe: de um começo calmo até 200 BPM, depois 210 e 220 para quem continuar de pé.",
+      title: rich("Quarenta e cinco fases. ", { hl: "Aperte o play." }),
+      body: "Cada fase tem sua própria música, seu próprio visual e sua própria história, e o ritmo sobe junto com você, até 240 BPM. Toque numa capa para ouvir trinta segundos.",
       worlds: {
-        helix: "Helix Tower",
-        sunset: "Sunset Drive",
-        vertigo: "Vertigo",
+        helix: "Suba uma torre que gira com a música, um degrau por batida, até onde você aguentar.",
+        skyway: "Corra por uma estrada no céu. Deslize para desviar do que aparecer e pegue a melodia pelo caminho.",
       },
-      items: {
-        starlightSpire: {
-          body: "A escalada neon original, onde tudo começa.",
-          alt: "Starlight Spire: uma torre de cristal neon com degraus coloridos e brilhantes.",
-        },
-        phantomDrift: {
-          body: "Drift phonk sombrio com 808s gritando, e buracos por toda parte.",
-          alt: "Phantom Drift: uma torre cromada numa cidade violeta à noite.",
-        },
-        bassquake: {
-          body: "Uma torre de caixas de som cujos cones pulsam com o grave.",
-          alt: "Bassquake: uma coluna de caixas de som com degraus de cases de amplificador, brilhando em verde.",
-        },
-        breakneck: {
-          body: "Drum & bass numa tempestade elétrica. Raios caem nos drops.",
-          alt: "Breakneck: uma torre tesla atingida por um raio.",
-        },
-        crescendo: {
-          body: "Toque piano numa jornada do céu ao inferno, em treze capítulos.",
-          alt: "Crescendo: um pilar de luz dourada subindo entre as nuvens.",
-        },
-        odyssey: {
-          body: "Seja o tambor de guerra numa aventura de treze capítulos.",
-          alt: "Odyssey: uma torre de tambores de guerra sobre um campo de batalha cheio de estandartes.",
-        },
-        ironheart: {
-          body: "Um reator de engrenagens cujas rodas dentadas giram e pistões batem no ritmo.",
-          alt: "Ironheart: uma torre industrial de engrenagens e vigas sobre fogo derretido.",
-        },
-        jackpot: {
-          body: "Uma torre de cassino feita de fichas de pôquer, rolos de caça-níquel e uma roleta girando.",
-          alt: "Jackpot: uma torre de fichas de pôquer e caça-níqueis numa Las Vegas neon.",
-        },
-        jadeSerpent: {
-          body: "Drum & bass tribal da selva num templo envolto por uma serpente de pedra.",
-          alt: "Jade Serpent: uma torre de templo coberta de musgo, envolta por uma serpente de pedra ao lado de uma cachoeira.",
-        },
-        leviathan: {
-          body: "Suba da fossa até a superfície enquanto monstros marinhos avançam nos drops.",
-          alt: "Leviathan: uma torre de espinha de osso no fundo do mar, brilhando com bioluminescência.",
-        },
-        kaleidofunk: {
-          body: "Funk anos 70, em que tudo na torre dança um passo novo a cada drop.",
-          alt: "Kaleidofunk: uma torre funk com globos espelhados e caixas de som sob um globo de discoteca gigante.",
-        },
-        sunsetDrive: {
-          body: "Corra por uma estrada synthwave, pulando espinhos e buracos no ritmo.",
-          alt: "Sunset Drive: uma pista neon correndo em direção a um sol synthwave.",
-        },
-        gravityRiot: {
-          body: "Uma fase feita à mão em que você pula, voa e inverte a gravidade no ritmo.",
-          alt: "Gravity Riot: um rastro de onda brilhante serpenteando entre espinhos rosa sobre uma cidade neon.",
-        },
-      },
-      more: "Há mais fases do que estas, e as novas são baixadas conforme saem, sem precisar atualizar o app.",
+      listen: "Ouvir",
+      stop: "Parar",
     },
     mastery: {
-      kicker: "Maestria",
       title: rich("Fácil de jogar. ", { hl: "Difícil de dominar." }),
       body: "As partidas nunca terminam numa tela de FAILED, só numa pontuação para bater. E para quem vive na batida, há muita coisa para correr atrás.",
       items: [
         {
-          badge: "S++",
           title: "Notas e flow",
           body: "Cada partida recebe uma nota de D a S++ pela sua precisão. Encadeie acertos Flawless num único combo sem quebra para entrar num estado de flow, de 1 a 6.",
         },
         {
-          badge: "#1",
           title: "Rankings",
           body: "Um ranking semanal e um de todos os tempos para cada fase, além de um ranking geral com todas elas somadas. Escolha o seu próprio apelido e veja onde você está.",
         },
         {
-          badge: "119",
           title: "Conquistas",
-          body: "Insígnias em cinco raridades, títulos para exibir nos rankings, missões semanais e uma liga que paga em gemas. Algumas delas só um punhado de jogadores vai ter.",
+          body: "Insígnias em seis raridades, títulos para exibir nos rankings, missões semanais e uma liga que paga em gemas. Algumas delas só um punhado de jogadores vai ter.",
         },
         {
-          badge: "26",
           title: "Skins de cubo",
           body: "Vista o seu cubo como um dado, uma galáxia, uma tempestade numa caixa, um cubo mágico que gira de verdade, e muito mais. Toda skin funciona em todas as fases.",
         },
       ],
     },
     promises: {
-      kicker: "Jogo limpo",
       title: rich("Feito sobre ", { hl: "a batida." }),
       list: {
         lives: {
@@ -483,7 +338,6 @@ const pt: Dictionary = {
       },
     },
     faq: {
-      kicker: "Perguntas",
       title: rich("As respostas ", { hl: "curtas." }),
       body: rich(
         "As longas, e as sobre compras e contas, estão na ",
@@ -519,7 +373,7 @@ const pt: Dictionary = {
     },
     getIt: {
       kicker: "Baixe o jogo",
-      free: "Grátis para Android e iOS.",
+      free: "Grátis no Android.",
     },
   },
 };

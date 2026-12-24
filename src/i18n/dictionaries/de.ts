@@ -8,10 +8,10 @@ import type { Dictionary } from "./en";
  */
 const de: Dictionary = {
   site: {
-    tagline: "Handyspiele mit Feuer drin.",
+    tagline: "Spiele, für die man gern die Haltestelle verpasst.",
     description: `${site.company} ist ein unabhängiges Studio für Handyspiele. Die Heimat von ${gemfire.name}, dem Match-3-Tower-Defense-Spiel, in dem jede Kombination einen Turm feuern lässt, und von ${beatBash.name}, dem Neon-Rhythmus-Arcadespiel.`,
     keywords: ["Handyspiele-Studio", "Match-3", "Tower Defense", "Rhythmusspiel", "Handyspiele", "Indie-Studio"],
-    ogAlt: `${site.company}: Türme auf einer Burgmauer feuern über einem Juwelenbrett auf eine Skeletthorde.`,
+    ogAlt: `${site.company}. Spiele, für die man gern die Haltestelle verpasst.`,
     skip: "Zum Inhalt springen",
   },
 
@@ -25,11 +25,15 @@ const de: Dictionary = {
     terms: "Nutzungsbedingungen",
     deleteData: "Deine Daten löschen",
     credits: "Credits",
-    play: "Unsere Spiele",
     menu: "Menü",
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
     language: "Sprache",
+  },
+
+  clip: {
+    play: "Abspielen",
+    pause: "Pausieren",
   },
 
   footer: {
@@ -73,37 +77,17 @@ const de: Dictionary = {
 
   notFound: {
     meta: "Seite nicht gefunden",
-    kicker: "Fehler 404",
-    title: "Hier hat die Mauer kein Tor.",
-    body: "Unter dieser Adresse gibt es nichts. Die Plünderer haben nachgesehen, und bei so etwas sind sie sehr gründlich.",
+    title: "Das ist nicht deine Haltestelle.",
+    body: "Unter dieser Adresse gibt es nichts. Die Linie fährt in die andere Richtung zurück.",
     home: "Zurück zum Studio",
-    game: `${gemfire.name} ansehen`,
   },
 
   home: {
     hero: {
-      chip: "Unabhängiges Studio für Handyspiele",
-      title: rich("Wir machen Spiele", "\n", "mit ", { hl: "Feuer" }, " drin."),
-      body: `${site.company} baut kleine, mechanisch ehrliche Spiele für das Handy in deiner Tasche. ${gemfire.name} ist ein Match-3-Brett, an eine Burgmauer geschraubt, auf der jede Kombination einen Turm feuern lässt. ${beatBash.name} ist das mit dem Beat: Tippe im Takt und klettere zur Musik Neontürme hinauf.`,
-      explore: "Unsere Spiele ansehen",
-      about: "Über das Studio",
-      stats: ["Spiele in der Schmiede", "Plattformen", "Level zum Erklimmen", "Skelette aufzuhalten"],
+      title: "Spiele, für die man gern die Haltestelle verpasst.",
+      body: `${site.company} ist ein kleines unabhängiges Studio, das Spiele für das Handy in deiner Tasche macht. Zurzeit sind es zwei: ${gemfire.name}, wo kombinierte Juwelen die Türme feuern lassen, und ${beatBash.name}, wo jede Landung den Song spielt.`,
     },
-    ticker: [
-      gemfire.name,
-      "Match-3 trifft Tower Defense",
-      beatBash.name,
-      "Neon-Rhythmus-Arcade",
-      "Android",
-      "iOS",
-      site.company,
-      "Halte die Mauer",
-      "Triff den Beat",
-    ],
     games: {
-      kicker: "Unsere Spiele",
-      title: rich("Zwei Spiele. ", { hl: "Alles drin." }),
-      body: "Wir bringen ein Spiel nach dem anderen heraus und arbeiten auch nach dem Start an jedem weiter. Eins ist eine Belagerung, eins ist ein Song, und beide stehen auf echten Regeln.",
       view: "Zum Spiel",
       gemfire: {
         alt: `${gemfire.name}-Titelbild: vier Türme auf einer Burgmauer feuern über einem Juwelenbrett auf eine Skelettarmee.`,
@@ -111,15 +95,12 @@ const de: Dictionary = {
       },
       beatBash: {
         alt: `${beatBash.name}-Titelbild: das Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine Stufen hinauf.`,
-        status: "Demnächst",
+        status: "Jetzt für Android",
       },
-      nextKicker: "Platz 03",
       nextTitle: "Das nächste",
       nextBody: `Alles, was wir bei ${gemfire.name} und ${beatBash.name} lernen, fließt in das, was danach kommt. Sobald es etwas Sehenswertes gibt, taucht es zuerst hier auf.`,
-      sealed: "Versiegelt",
     },
     studio: {
-      kicker: "Das Studio",
       title: rich("Kleines Team. ", { hl: "Große Explosionen." }),
       body: `${site.company} ist ein unabhängiges Studio mit Sitz in ${placeName("de")}. Wir machen Handyspiele so, wie wir sie uns öfter wünschen würden: mechanisch ehrlich, großzügig zu den Spielenden und fertig.`,
       pillars: {
@@ -142,7 +123,6 @@ const de: Dictionary = {
       },
     },
     contact: {
-      kicker: "Kontakt",
       title: rich("Sag hallo. ", { hl: "Wir lesen alles." }),
       body: "Spielende, Presse, Plattformen und Partner landen alle im selben Postfach. Hilfeanfragen beantworten wir innerhalb von ein, zwei Tagen.",
       support: "Hilfe für Spielende",
@@ -152,45 +132,34 @@ const de: Dictionary = {
   gemfire: {
     genre: "Match-3 trifft Tower Defense",
     pitch: "Juwelen kombinieren. Türme feuern. Die Mauer halten.",
-    description: `${gemfire.name} ist ein Match-3-Tower-Defense-Spiel. Jede Kombination auf dem Brett lässt den Turm derselben Farbe auf die Horde feuern, die auf deine Burg zumarschiert. Überstehe Wellen, verbessere deine Türme und bau dein Königreich.`,
+    description: `${gemfire.name} ist ein Match-3-Tower-Defense-Spiel. Jede Kombination lässt den Turm derselben Farbe auf die Horde feuern, die auf deine Mauer zumarschiert. Überstehe die Wellen, wähle deine vier Türme und sieh, wie lange du durchhältst.`,
     ogAlt: `${gemfire.name}: Türme auf einer Burgmauer feuern über einem Juwelenbrett auf eine Skeletthorde.`,
     hero: {
-      body: "Ein Match-3-Brett, an eine Burgmauer geschraubt. Bring drei Juwelen in eine Reihe, und der Turm dieser Farbe eröffnet das Feuer auf die Plünderer, die den Hügel herunterkommen. Halte die Mauer, verbessere dein Arsenal und bau dahinter ein Königreich.",
+      body: "Ein Match-3-Brett, an eine Burgmauer geschraubt. Bring drei Juwelen in eine Reihe, und der Turm dieser Farbe eröffnet das Feuer auf die Plünderer, die den Hügel herunterkommen. Halte die Mauer, verbessere dein Arsenal und nimm dir das nächste Kapitel vor.",
       chips: ["Kostenlos", "Android 8.0+", "iOS 15+", "Offline spielbar", "Keine Zwangswerbung"],
-      stats: ["handgebaute Schlachten", "Türme zum Freischalten", "Gefährten zum Kennenlernen", "Zwangswerbung"],
-      splashAlt: `Der Titelbildschirm von ${gemfire.name}: drei Türme auf Steinsockeln feuern unter einem Juwelenregen in eine Horde von Schattenwesen.`,
+      stats: ["Level", "Türme zum Freischalten", "Gefährten zum Kennenlernen", "Zwangswerbung"],
     },
     play: {
-      kicker: "So wird gespielt",
       title: rich("Kombinieren. Aufrüsten. ", { hl: "Verteidigen." }),
       body: "Ein Brett, eine Mauer und ein Hügel voller Dinge, die herunterwollen. Jede Kombination ist ein abgefeuerter Schuss.",
       steps: {
         match: {
           title: "Kombinieren",
           body: "Zieh ein Juwel auf sein Nachbarfeld. Bring drei einer Farbe in eine Reihe, und der Turm dieser Farbe füllt sich mit Energie. Längere Reihen, mehr Energie. Kombiniere die Farbe, die gerade anrückt.",
-          alt: `Der Kampfbildschirm von ${gemfire.name}: vier Türme auf einer Mauer über einem Juwelenbrett feuern in einem Verlies auf Skelette und Schleime.`,
         },
         power: {
           title: "Aufrüsten",
           body: "Juwelen kaufen stärkere Türme, und ein Zahnrad, das ein Plünderer fallen lässt, verbessert mitten im Kampf einen davon. Feuertöpfe, Heilungen und Schübe drehen eine schlechte Welle, und einen vollen Turm kannst du antippen, um alles auf einmal abzufeuern.",
-          alt: "Eine Reihe verbesserter Türme leuchtet auf der Mauer, darunter leuchtet auf dem Brett eine Kette roter Herzjuwelen auf.",
         },
         defend: {
           title: "Verteidigen",
-          body: "Die Plünderer laufen in Echtzeit den Hügel herunter. Ein Schuss trifft am härtesten, wenn er einen Plünderer seiner eigenen Farbe erwischt. Lass sie durch, und sie brechen deine Mauer. Halte sie, und das Königreich wächst.",
-          alt: "Eine isometrische Insel wächst von einem umzäunten Grundstück zu einer ganzen Burg, und ein gekrönter Froschgefährte schaut zu.",
+          body: "Plünderer kommen in Echtzeit den Hügel herunter. Ein Schuss schmerzt am meisten, wenn er einen Plünderer seiner eigenen Farbe trifft. Lässt du sie durch, brechen sie deine Mauer.",
         },
       },
     },
     arsenal: {
-      kicker: "Das Arsenal",
-      title: rich("Zwanzig Türme. ", { hl: "Je fünf Sterne." }),
-      body: "Jeder Turm wird pro Farbe gekauft und bis zu fünf Sterne verbessert. Die ersten zehn kosten Münzen. Die zweiten zehn kosten Juwelen, und jeder davon ist die erwachsene Version eines Turms, den du schon kennst.",
-      art: "Drei Türme, grün, rot und cyan, auf grauen Sockeln, jeder feuert einen Flammenstrahl.",
-      tier1: "Stufe I",
-      tier1Sub: "mit Münzen gekauft",
-      tier2: "Stufe II",
-      tier2Sub: "mit Juwelen gekauft",
+      title: rich("Dreißig Türme. ", { hl: "Du stellst vier auf." }),
+      body: "Jeder Turm kann etwas anderes: verbrennen, bremsen, betäuben, überspringen. Du kaufst sie pro Farbe und verbesserst jeden auf fünf Sterne. Die letzten zehn sind legendär, tragen keine Farbe und feuern auf alles.",
       kit: "Die Ausrüstung",
       charms: "Talismane auf dem Brett",
       charmNotes: {
@@ -200,60 +169,14 @@ const de: Dictionary = {
       },
     },
     campaign: {
-      kicker: "Die Kampagne",
-      title: rich("Drei Fronten. ", { hl: "Dann die lange Nacht." }),
-      body: "Dreißig handgebaute Belagerungen in drei Kapiteln, jedes mit eigenem Feind und eigenem Boss am Tor. Daneben steht Die Endlose Wacht: Wellen ohne Ende und ein Platz in der Rangliste dafür, wie lange du durchgehalten hast.",
-      chapter: (n: number) => `Kapitel ${n}`,
-      sieges: (n: number) => `${n} Belagerungen`,
-      taglines: {
-        thornwatch: "Füttere die Türme. Halte die Linie.",
-        broodmarch: "Im Sumpf schlüpft etwas.",
-        barrowfell: "Die Toten machen an der Mauer nicht halt.",
-      },
-      atTheGate: "Am Tor",
-      infinite: "Endlosmodus",
-      endlessPoints: [
-        "Der Kampf hört nie auf.",
-        "Die Gegner werden mit jeder Welle härter.",
-        "Verdiene dir deinen Platz in der Rangliste.",
-      ],
+      title: rich("Sechzehn Kapitel. ", { hl: "Dann Wellen ohne Ende." }),
+      body: "Jedes Kapitel hat seine eigene Karte, seine eigenen Plünderer und seine eigenen Bosse vor dem Tor. Und wenn du eine Runde ohne Ziellinie willst, gibt es zwei weitere Spielweisen.",
     },
-    kingdom: {
-      kicker: "Zwischen den Belagerungen",
-      title: rich("Bau dein ", { hl: "Königreich." }),
-      body: "Die Münzen, die du auf der Mauer gewinnst, gibst du dahinter aus. Kauf Land, mach aus einem umzäunten Grundstück eine Burg und verteile Häuser, Hallen, Mauern und Gärten auf einem Feld aus Kacheln, ganz wie du willst. Jedes Teil lässt sich in vier Richtungen drehen. Kein Königreich gleicht dem anderen.",
-      art: "Bau dein Königreich: Eine Insel wächst von einem leeren, umzäunten Grundstück zu einer Werkstatt, einem Bergfried und einer ganzen Burg mit rot gedeckten Türmen.",
-      lands: "Neun Länder",
-      landList: [
-        "Herdstatt",
-        "Ostwiese",
-        "Westsenke",
-        "Südufer",
-        "Nordmark",
-        "Morgenfeld",
-        "Abendfeld",
-        "Stilles Ufer",
-        "Ferne Terrasse",
-      ],
-      leagues: "Neun Ligen",
-      leagueList: [
-        "Setzlinge",
-        "Dickichte",
-        "Senken",
-        "Wiesen",
-        "Obstgärten",
-        "Heiligtümer",
-        "Wildwälder",
-        "Sumpfland",
-        "Der Altwald",
-      ],
-      companions: "Gefährten",
-      companionsTitle: "Einunddreißig Freunde, einer nach dem anderen.",
-      companionsBody:
-        "Monarch ist ab der ersten Belagerung bei dir. Die anderen triffst du, während dein Königreich wächst, und wen du auswählst, der vertritt dich in der Rangliste.",
+    companions: {
+      title: "Einunddreißig Freunde, einer nach dem anderen.",
+      body: "Monarch ist seit der ersten Schlacht an deiner Seite. Die anderen kommen beim Spielen dazu, und wen du auswählst, der steht auf den Bestenlisten für dich.",
     },
     promises: {
-      kicker: "Fair Play",
       title: rich("Sechs Dinge, die wir ", { hl: "nicht tun." }),
       list: {
         ads: {
@@ -283,7 +206,6 @@ const de: Dictionary = {
       },
     },
     faq: {
-      kicker: "Fragen",
       title: rich("Die kurzen ", { hl: "Antworten." }),
       body: rich(
         "Die längeren, und die zu Käufen und Konten, stehen auf der ",
@@ -309,7 +231,7 @@ const de: Dictionary = {
         },
         {
           q: "Ist es für Kinder geeignet?",
-          a: "Es gibt keinen Chat, keine Nachrichten und keinen Weg, wie Spielende sich gegenseitig kontaktieren können. Andere sehen höchstens den Namen und den Gefährten, die du gewählt hast, und die Punkte deines Königreichs, und das alles kannst du mit einem Tippen ausblenden.",
+          a: "Es gibt keinen Chat, keine Nachrichten und keine Möglichkeit, dass Spieler einander kontaktieren. Andere Spieler sehen höchstens den Namen und den Gefährten, die du gewählt hast, und deine Punkte auf den Bestenlisten, und all das kannst du mit einem Tippen verbergen.",
         },
       ],
     },
@@ -325,127 +247,60 @@ const de: Dictionary = {
     ogAlt: `${beatBash.name}: das Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine Stufen hinauf.`,
     hero: {
       body: "Ein Turm dreht sich pro Beat um eine Stufe weiter. Tippe, und dein Würfel springt und landet genau einen Beat später auf der Stufe vor ihm, und diese Landung spielt die nächste Note des Songs. Triffst du den Rhythmus, machst du die Musik. Jeder Song beginnt ruhig und wird Abschnitt für Abschnitt schneller, bis du fliegst.",
-      chips: ["Kostenlos spielbar", "Android 8.0+", "iOS 15+", "Steuerung mit einem Tipp", "Keine Leben", "Eigene Musik"],
+      chips: ["Kostenlos spielbar", "Android 8.0+", "Steuerung mit einem Tipp", "Keine Leben", "Eigene Musik"],
       stats: ["Level", "Welten", "BPM an der Spitze", "Leben zu verlieren"],
-      shotAlt: `${beatBash.name}, Starlight Spire: ein Würfel landet einen Flawless-Sprung auf einem Neonturm, unten eine Combo von 40 bei x3.`,
-      bannerAlt: `${beatBash.name}-Artwork: das klobige gelb-weiße Logo des Spiels neben einem Neonturm, ein leuchtender Würfel springt seine bunten Stufen hinauf.`,
     },
     play: {
-      kicker: "So wird gespielt",
       title: rich("Tippen. Landen. ", { hl: "Musik machen." }),
       body: "Ein Finger, ein Beat und ein Song, der nur so gut klingt, wie du spielst.",
       steps: {
         tap: {
           title: "Tippen zum Springen",
           body: "Jeder Tipp ist ein Sprung, der einen Beat später auf der Stufe landet, die der Turm dann vor dich gedreht hat. Tippe in der Luft noch einmal, um über eine Lücke zu kommen. Läufst du gegen eine zu hohe Stufe oder fällst über die Kante, ist der Lauf vorbei.",
-          alt: "Crescendo: der Würfel springt einen Turm aus goldenem Licht hinauf.",
         },
         beat: {
           title: "Lande auf dem Beat",
           body: "Lande haarscharf auf dem Beat für ein PERFECT oder genau in seiner Mitte für ein FLAWLESS. Jede Landung spielt die nächste Note des Songs, aufs Sample genau geplant, sodass ein perfekter Lauf exakt wie der Track klingt.",
-          alt: "Breakneck: eine Flawless-Landung auf einem Teslaturm in einem elektrischen Sturm.",
         },
         combo: {
           title: "Bau die Combo auf",
           body: "Perfects in Folge klettern die Combo-Leiter hinauf: OVERDRIVE, HYPERDRIVE, STARBURST und SUPERNOVA vervielfachen deine Punkte bis zu x5, und die Spur deines Würfels wächst mit jeder Stufe. Halte sie bis 250, und die Leiste brennt in Regenbogenfarben.",
-          alt: "Phantom Drift: eine Combo von 83 bei x4, STARBURST, auf einem dunklen Phonk-Turm.",
         },
       },
     },
     levels: {
-      kicker: "Die Level",
-      title: rich("Drei Welten. ", { hl: "Ein Beat." }),
-      body: "Jedes Level hat seinen eigenen Song, seinen eigenen Turm und seine eigenen Himmel, und jeder Song wird schneller, je höher du kommst: von einem ruhigen Start bis 200 BPM, dann 210 und 220 für alle, die noch stehen.",
+      title: rich("Fünfundvierzig Level. ", { hl: "Drück auf Play." }),
+      body: "Jedes Level hat seinen eigenen Song, seinen eigenen Look und seine eigene Geschichte, und das Tempo steigt mit dir bis auf 240 BPM. Tippe auf ein Cover und hör dreißig Sekunden rein.",
       worlds: {
-        helix: "Helix Tower",
-        sunset: "Sunset Drive",
-        vertigo: "Vertigo",
+        helix: "Klettere einen Turm hinauf, der sich zur Musik dreht, eine Stufe pro Beat, so lange du durchhältst.",
+        skyway: "Lauf über eine Straße am Himmel. Wische um alles herum, was im Weg steht, und fang unterwegs die Melodie ein.",
       },
-      items: {
-        starlightSpire: {
-          body: "Der ursprüngliche Neon-Aufstieg, mit dem alles beginnt.",
-          alt: "Starlight Spire: ein Neon-Kristallturm mit leuchtenden bunten Stufen.",
-        },
-        phantomDrift: {
-          body: "Düsterer Drift-Phonk mit kreischenden 808s und Lücken überall.",
-          alt: "Phantom Drift: ein Chromturm in einer violetten Stadt bei Nacht.",
-        },
-        bassquake: {
-          body: "Ein Turm aus Lautsprechern, deren Membranen mit dem Bass ausschlagen.",
-          alt: "Bassquake: eine Lautsprechersäule mit Stufen aus Verstärkerkoffern, grün leuchtend.",
-        },
-        breakneck: {
-          body: "Drum & Bass in einem elektrischen Sturm. Auf den Drops schlagen Blitze ein.",
-          alt: "Breakneck: ein Teslaturm, in den ein Blitz einschlägt.",
-        },
-        crescendo: {
-          body: "Spiel Klavier auf einer Reise vom Himmel in die Hölle, in dreizehn Kapiteln.",
-          alt: "Crescendo: eine Säule aus goldenem Licht, die durch die Wolken aufsteigt.",
-        },
-        odyssey: {
-          body: "Sei der Kriegstrommler in einem Abenteuer aus dreizehn Kapiteln.",
-          alt: "Odyssey: ein Turm aus Kriegstrommeln über einem Schlachtfeld voller Banner.",
-        },
-        ironheart: {
-          body: "Ein Uhrwerk-Reaktor, dessen Zahnräder im Takt ticken und dessen Kolben im Takt stampfen.",
-          alt: "Ironheart: ein Fabrikturm aus Zahnrädern und Stahlträgern über glühendem Feuer.",
-        },
-        jackpot: {
-          body: "Ein Casino-Turm aus Pokerchips, Slot-Walzen und einem kreisenden Roulettekessel.",
-          alt: "Jackpot: ein Turm aus Pokerchips und Spielautomaten im Neon-Vegas.",
-        },
-        jadeSerpent: {
-          body: "Tribal-Jungle-Drum & Bass in einem Tempel, um den sich eine Steinschlange windet.",
-          alt: "Jade Serpent: ein bemooster Tempelturm, umschlungen von einer Steinschlange neben einem Wasserfall.",
-        },
-        leviathan: {
-          body: "Steig aus dem Tiefseegraben zur Oberfläche auf, während auf den Drops Seeungeheuer heranstürmen.",
-          alt: "Leviathan: ein Turm aus Wirbelknochen in der Tiefsee, biolumineszent leuchtend.",
-        },
-        kaleidofunk: {
-          body: "70er-Funk, bei dem alles am Turm auf jedem Drop einen neuen Move tanzt.",
-          alt: "Kaleidofunk: ein Funk-Turm mit Spiegelkugeln und Lautsprechern unter einer riesigen Discokugel.",
-        },
-        sunsetDrive: {
-          body: "Rase einen Synthwave-Highway entlang und spring im Takt über Stacheln und Lücken.",
-          alt: "Sunset Drive: eine Neonstrecke, die auf eine Synthwave-Sonne zuläuft.",
-        },
-        gravityRiot: {
-          body: "Ein von Hand gebautes Level, in dem du im Takt springst, fliegst und die Schwerkraft umkehrst.",
-          alt: "Gravity Riot: eine leuchtende Wellenspur schlängelt sich zwischen pinken Stacheln über einer Neonstadt.",
-        },
-      },
-      more: "Es gibt noch mehr Level als diese, und neue werden heruntergeladen, sobald sie erscheinen, ganz ohne App-Update.",
+      listen: "Anhören",
+      stop: "Stopp",
     },
     mastery: {
-      kicker: "Meisterschaft",
       title: rich("Leicht zu spielen. ", { hl: "Schwer zu meistern." }),
       body: "Ein Lauf endet nie mit einem FAILED-Bildschirm, nur mit einer Punktzahl, die es zu schlagen gilt. Und für alle, die im Takt leben, gibt es jede Menge zu jagen.",
       items: [
         {
-          badge: "S++",
           title: "Noten und Flow",
           body: "Jeder Lauf wird nach deiner Genauigkeit von D bis S++ bewertet. Reihe Flawless-Treffer in einer ununterbrochenen Combo aneinander, um in einen Flow-Zustand zu kommen, von 1 bis 6.",
         },
         {
-          badge: "#1",
           title: "Ranglisten",
           body: "Eine Wochen- und eine Allzeit-Rangliste für jedes Level, dazu eine Gesamtliste für alle zusammen. Such dir deinen eigenen Spitznamen aus und sieh, wo du stehst.",
         },
         {
-          badge: "119",
           title: "Erfolge",
-          body: "Abzeichen in fünf Seltenheitsstufen, Titel zum Tragen in den Ranglisten, wöchentliche Quests und eine Liga, die in Juwelen auszahlt. Manche davon werden nur eine Handvoll Spielender je besitzen.",
+          body: "Abzeichen in sechs Seltenheitsstufen, Titel zum Tragen in den Ranglisten, wöchentliche Quests und eine Liga, die in Juwelen auszahlt. Manche davon werden nur eine Handvoll Spielender je besitzen.",
         },
         {
-          badge: "26",
           title: "Würfel-Skins",
           body: "Verwandle deinen Würfel in einen Spielwürfel, eine Galaxie, einen Sturm in einer Kiste, einen Zauberwürfel, der sich wirklich dreht, und mehr. Jeder Skin funktioniert in jedem Level.",
         },
       ],
     },
     promises: {
-      kicker: "Fair Play",
       title: rich("Gebaut auf ", { hl: "dem Beat." }),
       list: {
         lives: {
@@ -475,7 +330,6 @@ const de: Dictionary = {
       },
     },
     faq: {
-      kicker: "Fragen",
       title: rich("Die kurzen ", { hl: "Antworten." }),
       body: rich(
         "Die längeren, und die zu Käufen und Konten, stehen auf der ",
@@ -511,7 +365,7 @@ const de: Dictionary = {
     },
     getIt: {
       kicker: "Hol dir das Spiel",
-      free: "Kostenlos für Android und iOS.",
+      free: "Kostenlos für Android.",
     },
   },
 };

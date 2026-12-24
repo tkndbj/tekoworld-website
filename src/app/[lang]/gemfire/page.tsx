@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { GameHero } from "@/components/gemfire/GameHero";
-import { HowItPlays } from "@/components/gemfire/HowItPlays";
-import { Arsenal } from "@/components/gemfire/Arsenal";
-import { Campaign } from "@/components/gemfire/Campaign";
-import { Kingdom } from "@/components/gemfire/Kingdom";
-import { Promises } from "@/components/gemfire/Promises";
-import { Faq } from "@/components/ui/GameFaq";
-import { GetIt } from "@/components/gemfire/GetIt";
+import { Faq, Promises } from "@/components/games/Shared";
+import { Hero, Play, Arsenal, Campaign, Companions, Get } from "@/components/gemfire/Sections";
 import { localeInfo, localePath } from "@/i18n/locales";
 import { pageAlternates, pageOpenGraph } from "@/i18n/metadata";
 import { getText } from "@/i18n/server";
+import { promises } from "@/lib/content";
 import { gemfire, site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -74,18 +69,21 @@ async function StructuredData() {
   );
 }
 
-export default function GemfirePage() {
+export default async function GemfirePage() {
+  const { t } = await getText();
+  const p = t.gemfire.promises;
+
   return (
     <main>
       <StructuredData />
-      <GameHero />
-      <HowItPlays />
+      <Hero />
+      <Play />
       <Arsenal />
       <Campaign />
-      <Kingdom />
-      <Promises />
-      <Faq />
-      <GetIt />
+      <Companions />
+      <Promises title={p.title} items={promises.map((id) => p.list[id])} />
+      <Faq game="gemfire" />
+      <Get />
     </main>
   );
 }

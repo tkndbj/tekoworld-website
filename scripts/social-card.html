@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  The front page's social card (public/og.jpg, #card at 1200x630) and the touch icon
+  (src/app/apple-icon.png, #icon at 180x180). Open it from a server at the repository root and
+  screenshot the two elements in any headless browser.
+-->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=block" />
+<style>
+  body { margin: 0; font-family: "Mona Sans"; }
+  #card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #0f1220; }
+  h1 { position: absolute; left: 64px; top: 118px; margin: 0; width: 700px; font-size: 82px; line-height: 0.98; font-weight: 780; font-stretch: 121%; letter-spacing: -0.035em; }
+  .word { position: absolute; left: 64px; top: 56px; height: 22px; }
+  .phone { position: absolute; width: 226px; height: 428px; box-sizing: border-box; border: 9px solid #0f1220; border-radius: 40px; object-fit: cover; background: #0f1220; }
+  svg.lines { position: absolute; inset: 0; }
+  #icon { width: 180px; height: 180px; background: #fff; }
+</style>
+<div id="card">
+  <svg class="lines" width="1200" height="630" fill="none" stroke-width="28">
+    <path d="M-20 500H962a62 62 0 0 1 62 62V660" stroke="#0b5cff" />
+    <path d="M-20 536H700a62 62 0 0 1 62 62V660" stroke="#e8106a" />
+  </svg>
+  <svg class="word" viewBox="0 0 1800 161" fill="#0f1220" fill-rule="evenodd"><path d="M0 0H160V35H97.5V161H62.5V35H0ZM193 0H341V35H228V63H319V98H228V126H341V161H193ZM379 0H414V63.5H445L498 0H534V12.5L477 80.5 534 148.5V161H498L445 98H414V161H379ZM604 0H700A32 32 0 0 1 732 32V129A32 32 0 0 1 700 161H604A32 32 0 0 1 572 129V32A32 32 0 0 1 604 0ZM607 35V126H697V35ZM768 0H804.5L840 96 874.5 0H906L942 95 976.5 0H1013L954.5 161H928L890.5 58 852.5 161H826.5ZM1083 0H1179A32 32 0 0 1 1211 32V129A32 32 0 0 1 1179 161H1083A32 32 0 0 1 1051 129V32A32 32 0 0 1 1083 0ZM1085 35V126H1176V35ZM1251 0H1379A32 32 0 0 1 1411 32V76A32 32 0 0 1 1379 108H1376.500L1411 149V161H1375L1330.5 108H1285.500V161H1251ZM1285.5 35V73.500H1376V35ZM1450 0H1485V126H1610.500V161H1450ZM1640 0H1768A32 32 0 0 1 1800 32V129A32 32 0 0 1 1768 161H1640ZM1674.5 35V126H1765V35Z" /></svg>
+  <h1>Games worth missing your stop for.</h1>
+  <img class="phone" style="left: 649px; top: 150px" src="../public/video/beatbash-tower.webp" />
+  <img class="phone" style="left: 911px; top: 62px" src="../public/video/gemfire-power.webp" />
+</div>
+<svg id="icon" viewBox="0 0 48 48" fill="none" stroke-width="8">
+  <path d="M6 14h8a6 6 0 0 1 6 6v22" stroke="#0b5cff" />
+  <path d="M42 14h-8a6 6 0 0 0-6 6v22" stroke="#e8106a" />
+</svg>

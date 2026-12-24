@@ -65,8 +65,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#06070d",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
@@ -82,10 +82,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: markScripted }} />
       </head>
-      <body className="grain flex min-h-full flex-col font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:border focus:border-line-2 focus:bg-panel-solid focus:px-4 focus:py-2 focus:font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:font-bold focus:text-white"
         >
           {t.site.skip}
         </a>

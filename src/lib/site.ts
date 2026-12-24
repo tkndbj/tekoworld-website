@@ -111,9 +111,9 @@ export const beatBash = {
   slug: "beat-bash",
   path: "/beat-bash",
 
-  /** Neither listing is public yet, so the page says "coming soon". Fill these in when they are. */
+  /** Live on Google Play. The App Store listing is not public yet; its button appears once `ios` is set. */
   stores: {
-    android: "",
+    android: "https://play.google.com/store/apps/details?id=com.balancebuddies.game",
     ios: "",
   },
 

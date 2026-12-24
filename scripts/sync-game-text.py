@@ -4,7 +4,7 @@ Copies the game's own words for everything the site names into src/i18n/game-tex
   python scripts/sync-game-text.py "C:/Users/Digikey/Desktop/GlimmerGrove/Assets/StreamingAssets/Content/loc"
   python scripts/sync-game-text.py --check "<same path>"
 
-Turret, kit, chapter, level, boss and companion names, and the in-game button labels the
+Turret, kit, chapter, boss and companion names, and the in-game button labels the
 policies quote, are read from the game's loc tables (`loc/{lang}.json`) rather than
 translated a second time here. A player who reads "Ocultarme de la clasificación" on the
 deletion page has to find exactly that on the Profile screen; two translations of one
@@ -17,23 +17,23 @@ import json, os, sys
 
 LOCALES = ["en", "es", "pt", "fr", "de", "it", "tr", "pl"]
 
-CHAPTERS = {
-    "thornwatch": ("s01_thornwatch", "mode.siege.boss",
-                   ["firstwatch", "ironward", "stonewatch", "thornhollow", "warlordsgate",
-                    "bramblerun", "ashenfield", "blackmarch", "thornsiege", "lastlight"]),
-    "broodmarch": ("s03_broodmarch", "mode.siege.blightcaller",
-                   ["firstbrood", "hollowshell", "mirewalk", "spinecrest", "blightfen",
-                    "stillmire", "thornbrood", "gloamfield", "deepmire", "broodheart"]),
-    "barrowfell": ("s04_barrowfell", "mode.siege.gravemaw",
-                   ["firstbone", "palerow", "shieldwall", "scytheway", "hollowgrave",
-                    "boneyard", "deadmarch", "lichgate", "longbarrow", "barrowheart"]),
-}
+# The campaign, in order. (s02 and s13 are the two endless tracks, named separately below.)
+CHAPTERS = ["s01_thornwatch", "s03_broodmarch", "s04_barrowfell", "s05_ashenhold", "s06_thundercrag",
+            "s07_dustcrown", "s08_bonereach", "s09_cloudkeep", "s10_cogspire", "s11_windwreck",
+            "s12_neonhaven", "s14_ironbastion", "s15_wyrmforge", "s16_rustwaste", "s17_cinderworks",
+            "s18_anchorhold"]
+
+# Boss sprite -> the name the game announces it by.
+BOSSES = {"gorgon": "gorgon", "sunlord": "sunlord", "thunder": "thunderer", "snare": "shackler",
+          "colossus": "colossus", "clad": "ironclad", "caller": "bonecaller"}
 
 TURRETS = ["bolt", "siphon", "beacon", "ember", "rime", "cleaver", "prism", "lance", "mortar",
            "spark", "leech", "lighthouse", "pyre", "glacier", "breaker", "spectrum", "harpoon",
-           "howitzer", "arcstorm", "apex"]
+           "howitzer", "arcstorm", "apex",
+           "ricochet", "tempest", "wellspring", "sunderer", "stasis", "pyroclast", "permafrost",
+           "starfall", "railgun", "eclipse"]
 
-KIT = ["firepot", "mending", "surge", "stormcall"]
+KIT = ["firepot", "mending", "surge", "stormcall", "wall", "gravityhole", "revive"]
 
 # Board charms, named by their tip's title (the game draws these in capitals).
 CHARMS = {"prism": "ui.tip.siege_prism.title", "lance": "ui.tip.siege_lance.title",
@@ -80,22 +80,21 @@ def build(tables):
     for lang in LOCALES:
         g = lambda key: get(lang, key)
         out[lang] = {
-            "chapters": {
-                cid: {
-                    "name": g(f"chapter.{chap}.name"),
-                    "boss": g(boss),
-                    "levels": [g(f"level.{chap.split('_')[0]}_{lvl}.name") for lvl in levels],
-                }
-                for cid, (chap, boss, levels) in CHAPTERS.items()
-            },
+            "chapters": {c.split("_")[1]: g(f"chapter.{c}.name") for c in CHAPTERS},
+            "bosses": {b: g(f"mode.siege.{key}") for b, key in BOSSES.items()},
             "endless": {
                 "name": g("chapter.s02_endlesswatch.name"),
                 "tagline": g("level.s02_endless.tagline"),
             },
+            "shuffle": {
+                "name": g("chapter.s13_shufflewatch.name"),
+                "tagline": g("level.s13_shuffle.tagline"),
+            },
+            "tiers": [g(f"ui.loadout.tier{n}") for n in (1, 2, 4)],
             "turrets": {t: {"name": g(f"ward.{t}.name"), "note": g(f"ward.{t}.note")} for t in TURRETS},
             "kit": {k: {"name": g(f"utility.{k}.name"), "note": g(f"utility.{k}.note")} for k in KIT},
             "charms": {c: g(key) for c, key in CHARMS.items()},
-            "companions": [g(f"ui.avatar.{c}") for c in COMPANIONS],
+            "companions": {c: g(f"ui.avatar.{c}") for c in COMPANIONS},
             "labels": {name: g(key) for name, key in LABELS.items()},
         }
 

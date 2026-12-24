@@ -26,7 +26,7 @@ Everything below lives in one file: **`src/lib/site.ts`**. Nothing else needs to
 | `site.address` | Appears in the privacy policy and terms as the controller's address. |
 | `site.jurisdiction` | Governing law in the terms. Should follow the entity, not where you happen to sit. The translated terms (`src/i18n/legal/terms/*.tsx`) name it in their own words, so a change here is a change there too. |
 | `site.updated` | The revision date on every policy, ISO (`2026-10-07`), printed in each language's own format. Bump it when the text changes. |
-| `gemfire.stores`, `beatBash.stores` | Each game's two listing URLs. A store button hides itself, and the page says "coming soon" while both are empty, so the site never shows a dead download link. **Beat Bash's are still empty**: fill them in when its listings go public. |
+| `gemfire.stores`, `beatBash.stores` | Each game's two listing URLs. A store button hides itself, and the page says "coming soon" while both are empty, so the site never shows a dead download link. **Beat Bash's App Store one is still empty**: fill it in when that listing goes public, and say so in `home.games.beatBash.status` and `beatBash.getIt.free`. |
 
 ### The domain
 
@@ -74,7 +74,7 @@ crawler must get the page it asked for. Choosing a language is remembered for th
 |---|---|
 | Site copy (header, footer, home, the Gemfire page, 404) | `src/i18n/dictionaries/{lang}.ts`. `en.ts` defines the shape; every other file is typed against it, so a missing key fails the build. |
 | Policies, support, deletion, credits | `src/i18n/legal/{page}/{lang}.tsx`, one whole document per language. English is the original; each translation says so and links to it. |
-| Names from the game (turrets, kit, chapters, levels, bosses, charms, companions, button labels) | `src/i18n/game-text.ts`, **generated**: `python scripts/sync-game-text.py "<game>/Assets/StreamingAssets/Content/loc"`. Re-run when the game's loc tables change; `--check` fails if the file is stale. |
+| Names from the game (turrets, kit, chapters, bosses, tiers, charms, companions, button labels) | `src/i18n/game-text.ts`, **generated**: `python scripts/sync-game-text.py "<game>/Assets/StreamingAssets/Content/loc"`. Re-run when the game's loc tables change; `--check` fails if the file is stale. |
 
 **Adding a language:** add it to `locales.ts`, add it to the game-text script's list, write
 `dictionaries/{lang}.ts` and the five legal documents. The build refuses until all exist.
@@ -88,46 +88,56 @@ speakers yet.
 
 ## How the site is built
 
-**The design system** lives at the top of `src/app/globals.css`. One committed dark look:
-a near-black void with the game's own colours in it - the four turret colours (ruby,
-emerald, cyan, gold), the ember of the logo and the violet of the enemy side. Depth comes
-from light rather than shadow: a surface is a hairline gradient edge over a slightly
-lighter glass, and the important thing on a page is the coloured one. Site classes sit in
-`@layer components` so a utility written at the call site still wins.
+**The idea.** The slogan is "Games worth missing your stop for", and the site is drawn like
+transit signage: white, one wide typeface, and a flat line colour per game (Gemfire's castle
+blue, Beat Bash's hot pink). On the front page two lines run in under the headline, behind each
+game's phone and down into that game's panel, which is the same colour; a dashed one goes on to
+the game that is not built yet. `components/home/LineMap.tsx` measures the routes from the page
+(`data-rail`, `data-stop`, `data-panel`), so they hold at any width and in any language. The
+studio's mark is the same two lines turning down together to make the T; the lettering is the
+one both games open with.
 
-**Artwork** in `public/gemfire/` is generated from the store renders by
-`scripts/build-images.py`, which also builds the two social cards and the touch icon:
+**The design system** lives at the top of `src/app/globals.css`: tokens, type, buttons, the
+coloured panels, the phone (`.device`), scroll reveals and the page-change animation. Site
+classes sit in `@layer components` so a utility written at the call site still wins. Opening a
+game grows its front-page panel into its page (a shared `<ViewTransition>` name in
+`home/Panels.tsx` and `games/Shared.tsx`). Every motion stops for a reader who asked for less.
+The admin pages keep their own dark sheet and fonts (`src/app/admin/`), and load neither of the
+public ones.
+
+**Pictures and songs** come from the two game repositories, which are only ever read:
 
 ```
-python scripts/build-images.py "C:/path/to/GEMFIRE-STORE"
+python scripts/build-art.py                    # everything
+python scripts/build-art.py gemfire            # turrets, bosses, companions, gems, maps, logo
+python scripts/build-art.py beatbash audio     # covers, skins, grades, level list, songs
 ```
 
-`public/beat-bash/` and `public/og-beat-bash.jpg` come from the Beat Bash key art, app
-icon and frames of real runs that the game repository writes to `Logs/Store`, through
-`scripts/build-beat-bash-images.py` (the script names the files it expects and which level
-each card shows):
+It expects them beside this one on the desktop (`../GlimmerGrove`, `../ballgame`), and needs
+Pillow and ffmpeg. Beat Bash's level list (`src/lib/beat-bash-levels.json`) is the one the game
+publishes for its store release (`LEVEL_LIST` in the script: point it at the newest one), so the
+site only shows levels a player can open. When the count changes, so does the headline that
+says it (`beatBash.levels.title`, eight languages).
+
+**Gameplay loops** (`public/video`, with a `.webp` first frame each) are cut by hand from
+recordings of real runs: about nine seconds, 540 px wide, 30 fps, no sound.
 
 ```
-python scripts/build-beat-bash-images.py "C:/Users/Digikey/Desktop/ballgame/Logs/Store"
+ffmpeg -ss START -t 9 -i run.mp4 -an -vf "scale=540:-2,fps=30" -c:v libx264 -crf 29 \
+  -maxrate 1700k -bufsize 3400k -pix_fmt yuv420p -movflags +faststart public/video/NAME.mp4
+ffmpeg -i public/video/NAME.mp4 -frames:v 1 public/video/NAME.webp
 ```
 
-The renders are 2 MB PNGs; the site serves lossy WebP at the widths the layout uses, about
-1 MB in total, through `next/image` with static imports so every image has its intrinsic
-size and never shifts the layout.
+A clip downloads only when it is about to be seen, and plays only while it is on screen.
 
-**The Gemfire page's shape** (which chapters, turrets, kit and charms, in what order and
-colour) is in `src/lib/content.ts`; their names and in-game notes come from the game through
-`src/i18n/game-text.ts`, and the site's own descriptions from the dictionaries.
+**Social cards.** `public/og.jpg` and the touch icon are drawn by `scripts/social-card.html`
+(screenshot its two elements). `og-gemfire.jpg` and `og-beat-bash.jpg` are the games' key art.
 
-**The Beat Bash page's shape** (screenshots, level cards, promises, and the numbers quoted
-from the game: level count, top tempo) is in `src/lib/beat-bash.ts`; its words are the
-`beatBash` block of each dictionary (level names are the game's and stay English). It has its
-own neon accent (hot pink, cyan, sunny yellow on indigo, the game's menu colours) and face
-(Lilita One, the game's lettering), scoped to `.font-beat` / `.text-beat` / `.stage-panel` at
-the end of `globals.css`. The game itself is English-only, so the policies quote its button
-names (*Settings*, *Delete account*, *Ad privacy choices*) in English in every language.
-Beat Bash was announced on this site as Balance Buddies (same app, same package name
-`com.balancebuddies.game`); `/balance-buddies` 308s to `/beat-bash`.
+**What each game page shows**, in what order, is in `src/lib/content.ts` (Gemfire) and
+`src/lib/beat-bash.ts`; names come from the games, the site's own words from the dictionaries.
+Beat Bash's level names are the game's and stay English. Beat Bash was announced on this site as
+Balance Buddies (same app, same package name `com.balancebuddies.game`); `/balance-buddies` 308s
+to `/beat-bash`.
 
 **The policies cover both games.** Each game has its own data table in the privacy policy
 (`#beat-bash` for the second), its own section on the deletion page and its own

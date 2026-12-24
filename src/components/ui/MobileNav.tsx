@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LanguageMenu } from "@/components/ui/LanguageMenu";
+import { Letters } from "@/components/ui/Wordmark";
 import type { Locale } from "@/i18n/locales";
 
 /**
  * The small-screen menu.
  *
- * A dialog rather than a slide-down panel, because it covers the page and
+ * A dialog that slides down over the whole page, because it covers the page and
  * should behave like it: Escape closes it, the background does not scroll under
  * it, and focus cannot wander out into the page behind. Navigating closes it,
  * which matters here because most of the links are anchors on the page you are
@@ -20,7 +21,7 @@ export function MobileNav({
   current,
   words,
 }: {
-  items: readonly { href: string; label: string }[];
+  items: readonly { href: string; label: string; minor?: boolean }[];
   current: Locale;
   words: { menu: string; open: string; close: string; language: string };
 }) {
@@ -67,9 +68,11 @@ export function MobileNav({
     document.addEventListener("keydown", onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+    // Once the menu has begun to slide in: until then it is still hidden and cannot take focus.
+    const focus = setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a")?.focus(), 80);
 
     return () => {
+      clearTimeout(focus);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
     };
@@ -83,75 +86,60 @@ export function MobileNav({
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="btn btn-sm px-3 lg:hidden"
+        className="ml-auto grid h-11 w-11 place-items-center rounded-xl bg-wash transition-colors hover:bg-line lg:hidden"
       >
         <span className="sr-only">{words.open}</span>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
-          <g fill="currentColor">
-            <rect x="2" y="4" width="16" height="2" />
-            <rect x="2" y="9" width="16" height="2" />
-            <rect x="2" y="14" width="16" height="2" />
-          </g>
+          <path d="M2 6.5h16M2 13.5h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+      {/* Always in the page, so it can slide; inert and hidden from everyone while shut. */}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={words.menu}
+        inert={!open}
+        className={`fixed inset-0 z-[60] flex h-dvh flex-col overflow-y-auto bg-ink text-white transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.22,0.8,0.24,1)] lg:hidden ${
+          open ? "visible translate-y-0" : "invisible -translate-y-full"
+        }`}
+      >
+        <div className="flex min-h-18 items-center justify-between px-5">
+          <Letters className="h-[0.86rem] w-auto" />
           <button
             type="button"
-            aria-label={words.close}
-            tabIndex={-1}
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 h-full w-full cursor-default bg-bg/80 backdrop-blur-sm"
-          />
-          <div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={words.menu}
-            className="panel panel-glow absolute inset-x-3 top-3 max-h-[calc(100svh-1.5rem)] overflow-y-auto bg-panel-solid p-3"
+            onClick={() => {
+              setOpen(false);
+              buttonRef.current?.focus();
+            }}
+            className="grid h-11 w-11 place-items-center rounded-xl bg-white/12 transition-colors hover:bg-white/25"
           >
-            <div className="flex items-center justify-between px-2 pb-2">
-              <span className="kicker">{words.menu}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  buttonRef.current?.focus();
-                }}
-                className="btn btn-sm px-3"
-              >
-                <span className="sr-only">{words.close}</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden>
-                  <path
-                    d="M3 3l10 10M13 3L3 13"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </button>
-            </div>
-            <ul className="flex flex-col gap-1">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="font-display block px-4 py-3 text-lg font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-panel-2 hover:text-cyan"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-2 border-t border-line px-0 pt-3">
-              <p className="kicker px-4 pb-1 text-ink-3">{words.language}</p>
-              <LanguageMenu current={current} label={words.language} variant="list" />
-            </div>
-          </div>
+            <span className="sr-only">{words.close}</span>
+            <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden>
+              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
-      )}
+
+        <ul className="flex flex-col px-5 pt-6">
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={item.minor ? "block py-2 text-white/75" : "title block py-2"}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto px-5 pb-8 pt-10">
+          <p className="mb-2 font-bold">{words.language}</p>
+          <LanguageMenu current={current} label={words.language} variant="list" />
+        </div>
+      </div>
     </>
   );
 }

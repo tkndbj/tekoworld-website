@@ -1,132 +1,110 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Tekoworld - design system
+   Tekoworld - the public site's design system
    --------------------------------------------------------------------------
-   One committed look: a near-black void with the game's own colours burning
-   through it. The palette is lifted from the Gemfire key art - the four turret
-   colours (ruby, emerald, cyan, gold), the ember of the FIRE half of the logo
-   and the violet of the enemy side - so the page and the art on it agree.
+   The studio's slogan is "Games worth missing your stop for", and the site is
+   drawn like the thing you would be riding: white signage, one wide typeface,
+   and a flat line colour per game. A line is a real object here. It is drawn
+   once across the front page (home/LineMap.tsx), and where it arrives it
+   becomes the game's own panel, in the same colour.
 
-   Everything glows a little and nothing is grey. Depth comes from light, not
-   from drop shadows: a surface is a thin bright edge over a slightly lighter
-   glass, and importance is a colour, not a shadow size.
+   Gemfire is the blue of its castle bricks, Beat Bash the hot pink of its
+   menus. Everything else is ink on white, so that the only loud things on a
+   page are the games: their footage, their sprites, their songs.
+
+   The admin pages do not load this sheet; they have src/app/admin/admin.css.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* the void */
-  --bg: #06070d;
-  --bg-2: #0b0d18;
-  --panel: rgba(255, 255, 255, 0.035);
-  --panel-2: rgba(255, 255, 255, 0.06);
-  --panel-solid: #11142a;
-  --line: rgba(255, 255, 255, 0.1);
-  --line-2: rgba(255, 255, 255, 0.18);
+  --paper: #ffffff;
+  --wash: #f2f4f7;
+  --ink: #0f1220;
+  --ink-2: #474d61;
+  --ink-3: #6a7086;
+  --line: #dfe2ea;
+  --line-2: #b9becc;
 
-  /* ink */
-  --ink: #f2f4ff;
-  --ink-2: #b4bbd6;
-  --ink-3: #8b93b3;
+  /* the lines */
+  --gem: #0b5cff;
+  --gem-deep: #0745c7;
+  --bash: #e8106a;
+  --bash-deep: #b80450;
+  --night: #150b2e;
+  --sun: #ffd21f;
 
-  /* the four turrets and the two armies */
-  --ruby: #ff4d5e;
-  --emerald: #3ef28a;
-  --cyan: #2ee6ff;
-  --gold: #ffc634;
-  --ember: #ff8b1f;
-  --violet: #a862ff;
-  --magenta: #ff3fa4;
-  --sky: #4f8dff;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --radius: 2.25rem;
+  /* the gap between a panel and the edge of the window */
+  --gutter: 0.625rem;
 
-  /* roles */
-  --accent: var(--ember);
-  --accent-ink: #1a0b00;
-  --ring: var(--cyan);
+  --font-body: var(--font-mona), "Mona Sans", system-ui, sans-serif;
+}
 
-  --grad-fire: linear-gradient(120deg, #ffd45c 0%, #ff8b1f 45%, #ff3d5a 100%);
-  --grad-gem: linear-gradient(120deg, #2ee6ff 0%, #4f8dff 50%, #a862ff 100%);
-  --grad-edge: linear-gradient(
-    135deg,
-    rgba(46, 230, 255, 0.55),
-    rgba(168, 98, 255, 0.35) 40%,
-    rgba(255, 139, 31, 0.55)
-  );
-
-  --font-display: var(--font-chakra), "Chakra Petch", system-ui, sans-serif;
-  --font-body: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+@media (min-width: 48rem) {
+  :root {
+    --radius: 3rem;
+    --gutter: 1.25rem;
+  }
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
-  --color-panel: var(--panel);
-  --color-panel-2: var(--panel-2);
-  --color-panel-solid: var(--panel-solid);
-  --color-line: var(--line);
-  --color-line-2: var(--line-2);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
-  --color-ruby: var(--ruby);
-  --color-emerald: var(--emerald);
-  --color-cyan: var(--cyan);
-  --color-gold: var(--gold);
-  --color-ember: var(--ember);
-  --color-violet: var(--violet);
-  --color-magenta: var(--magenta);
-  --color-sky: var(--sky);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-gem: var(--gem);
+  --color-gem-deep: var(--gem-deep);
+  --color-bash: var(--bash);
+  --color-bash-deep: var(--bash-deep);
+  --color-night: var(--night);
+  --color-sun: var(--sun);
 
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
 
   --breakpoint-xs: 30rem;
 }
 
-/* Tailwind declares `@layer theme, base, components, utilities`. Site rules sit
-   in `components` so a utility written at the call site still wins. */
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
     font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     overflow-x: clip;
   }
 
   ::selection {
-    background: var(--ember);
-    color: var(--accent-ink);
+    background: var(--sun);
+    color: var(--ink);
   }
 
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.05;
+  h3 {
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   img,
@@ -137,490 +115,375 @@
 
   button {
     font: inherit;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
-  .font-display {
-    font-family: var(--font-display);
+  /* ---------------------------------------------------------------- layout */
+
+  .wrap {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
   }
 
-  /* ------------------------------------------------------------ typography */
-
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--cyan);
+  .band {
+    padding-block: clamp(5rem, 10vw, 9rem);
   }
 
-  .kicker::before {
-    content: "";
-    width: 1.5rem;
-    height: 2px;
-    background: currentColor;
-    box-shadow: 0 0 12px currentColor;
+  @media (min-width: 48rem) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
   }
 
-  .text-fire {
-    background: var(--grad-fire);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* ------------------------------------------------------------------ type */
+
+  .display {
+    font-weight: 780;
+    font-stretch: 121%;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    font-size: clamp(2.6rem, 6.5vw, 6.4rem);
+    text-wrap: wrap;
+    /* A long German or Polish word breaks rather than pushing the page wide. */
+    overflow-wrap: break-word;
+    hyphens: manual;
   }
 
-  .text-gem {
-    background: var(--grad-gem);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .title {
+    font-weight: 760;
+    font-stretch: 118%;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    font-size: clamp(2.05rem, 4.2vw, 3.9rem);
+    overflow-wrap: break-word;
   }
 
-  .glow-cyan {
-    text-shadow: 0 0 24px rgba(46, 230, 255, 0.45);
+  .heading {
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+    font-size: 1.375rem;
   }
 
-  .glow-fire {
-    text-shadow: 0 0 28px rgba(255, 139, 31, 0.45);
+  .lede {
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+    line-height: 1.55;
   }
 
   /* --------------------------------------------------------------- buttons */
 
   .btn {
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1.5rem;
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink);
-    border: 1px solid var(--line-2);
-    background: var(--panel-2);
-    clip-path: polygon(
-      0 0,
-      calc(100% - 14px) 0,
-      100% 14px,
-      100% 100%,
-      14px 100%,
-      0 calc(100% - 14px)
-    );
-    transition:
-      transform 0.18s ease,
-      background-color 0.18s ease,
-      box-shadow 0.18s ease,
-      color 0.18s ease;
+    gap: 0.65rem;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 650;
+    font-stretch: 106%;
+    line-height: 1.2;
     text-decoration: none;
-    white-space: nowrap;
+    color: var(--ink);
+    background: var(--wash);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      transform 0.25s var(--ease);
   }
 
   .btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+    background: var(--line);
   }
 
   .btn:active {
-    transform: translateY(0);
+    transform: scale(0.975);
   }
 
+  .btn svg {
+    flex-shrink: 0;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .btn:hover .arrow {
+    transform: translateX(5px);
+  }
+
+  /* `btn-fire` is what the policy documents call their one main button. */
+  .btn-ink,
   .btn-fire {
-    color: var(--accent-ink);
-    border-color: transparent;
-    background: var(--grad-fire);
-    box-shadow:
-      0 0 0 1px rgba(255, 200, 80, 0.25) inset,
-      0 8px 30px -8px rgba(255, 139, 31, 0.7);
+    color: #fff;
+    background: var(--ink);
   }
 
+  .btn-ink:hover,
   .btn-fire:hover {
-    background: var(--grad-fire);
-    box-shadow:
-      0 0 0 1px rgba(255, 220, 120, 0.4) inset,
-      0 12px 40px -6px rgba(255, 139, 31, 0.85);
+    background: #2a2f45;
   }
 
-  .btn-gem {
-    color: #04101a;
-    border-color: transparent;
-    background: var(--grad-gem);
-    box-shadow: 0 8px 30px -8px rgba(46, 230, 255, 0.6);
+  .btn-white {
+    background: #fff;
   }
 
-  .btn-gem:hover {
-    background: var(--grad-gem);
-    box-shadow: 0 12px 40px -6px rgba(46, 230, 255, 0.8);
+  .btn-white:hover {
+    background: var(--sun);
   }
 
-  .btn-sm {
-    padding: 0.6rem 1.05rem;
-    font-size: 0.8rem;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 10px) 0,
-      100% 10px,
-      100% 100%,
-      10px 100%,
-      0 calc(100% - 10px)
-    );
+  /* On a coloured panel: the outline of a button, filled when pointed at. */
+  .btn-line {
+    color: #fff;
+    background: transparent;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.55);
   }
 
-  .btn-lg {
-    padding: 1.05rem 2rem;
-    font-size: 1.05rem;
+  .btn-line:hover {
+    color: var(--ink);
+    background: #fff;
   }
 
-  /* -------------------------------------------------------------- surfaces */
+  /* A text link whose underline draws itself. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+    transition: background-size 0.4s var(--ease);
+    padding-bottom: 0.1em;
+  }
 
-  /* A glass panel with a chamfered corner and a gradient hairline edge. The
-     edge is a second element (::before) so it can be a gradient without a
-     border-image, which would not respect the clip. */
+  .link:hover {
+    background-size: 0 2px;
+    background-position: 100% 100%;
+  }
+
+  .navlink {
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 2px no-repeat;
+    transition: background-size 0.35s var(--ease);
+    padding-block: 0.3rem;
+  }
+
+  .navlink:hover,
+  .navlink[aria-current="page"] {
+    background-size: 100% 2px;
+    background-position: 0 100%;
+  }
+
+  /* ---------------------------------------------------------------- panels */
+
+  /* Where a line arrives: a big flat block in the line's own colour. */
   .panel {
     position: relative;
     isolation: isolate;
-    background: var(--panel);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    clip-path: polygon(
-      0 0,
-      calc(100% - 22px) 0,
-      100% 22px,
-      100% 100%,
-      22px 100%,
-      0 calc(100% - 22px)
-    );
+    margin-inline: var(--gutter);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: #fff;
   }
 
-  .panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    background: linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.28),
-      rgba(255, 255, 255, 0.06) 40%,
-      rgba(255, 255, 255, 0.14)
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 1;
-    clip-path: inherit;
+  .panel-gem {
+    background: var(--gem);
   }
 
-  .panel-sm {
-    clip-path: polygon(
-      0 0,
-      calc(100% - 14px) 0,
-      100% 14px,
-      100% 100%,
-      14px 100%,
-      0 calc(100% - 14px)
-    );
+  .panel-bash {
+    background: var(--bash);
   }
 
-  .panel-glow::before {
-    background: var(--grad-edge);
-  }
+  /* ---------------------------------------------------------------- device */
 
-  /* Cards lift and light up on hover; the colour comes from --glow, set inline. */
-  .card {
-    --glow: var(--cyan);
-    transition:
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.28s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--glow) 55%, transparent);
-  }
-
-  .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      60% 50% at 50% 0%,
-      color-mix(in srgb, var(--glow) 22%, transparent),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.28s ease;
-    pointer-events: none;
-  }
-
-  .card:hover::after {
-    opacity: 1;
-  }
-
-  /* An icon tile: a glowing gem-coloured square. */
-  .tile {
-    --glow: var(--cyan);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    color: var(--glow);
-    background: color-mix(in srgb, var(--glow) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent);
-    box-shadow:
-      0 0 24px -6px color-mix(in srgb, var(--glow) 70%, transparent),
-      inset 0 0 18px -8px color-mix(in srgb, var(--glow) 60%, transparent);
-    clip-path: polygon(
-      0 0,
-      calc(100% - 10px) 0,
-      100% 10px,
-      100% 100%,
-      10px 100%,
-      0 calc(100% - 10px)
-    );
-  }
-
-  /* The chip: a small uppercase label in a glass pill. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.85rem;
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    border: 1px solid var(--line-2);
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    border-radius: 999px;
-  }
-
-  .chip-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--emerald);
-    box-shadow: 0 0 12px var(--emerald);
-    animation: pulse 2.2s ease-in-out infinite;
-  }
-
-  /* A phone frame around a portrait screenshot. */
-  .phone {
+  .device {
     position: relative;
-    aspect-ratio: 9 / 16;
-    border-radius: 2.2rem;
-    padding: 0.5rem;
-    background: linear-gradient(160deg, #2a2f4a, #0c0e1c);
+    overflow: hidden;
+    border-radius: clamp(1.9rem, 3vw, 2.9rem);
+    border: clamp(0.4rem, 0.7vw, 0.625rem) solid var(--ink);
+    background: var(--ink);
+    /* a hair of light between the case and a dark ground */
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.14),
-      0 40px 80px -30px rgba(0, 0, 0, 0.9),
-      0 0 60px -20px var(--glow, var(--cyan));
+      0 0 0 1.5px rgb(255 255 255 / 0.22),
+      0 2.5rem 4rem -2rem rgb(15 18 32 / 0.45);
   }
 
-  .phone > img {
+  .device > video,
+  .device > img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 1.75rem;
+    border-radius: clamp(1.45rem, 2.4vw, 2.3rem);
   }
 
-  .phone::after {
-    content: "";
+  .device-toggle {
     position: absolute;
-    top: 0.9rem;
-    left: 50%;
-    width: 30%;
-    height: 0.9rem;
-    transform: translateX(-50%);
-    background: #0c0e1c;
-    border-radius: 999px;
-  }
-
-  /* A card that leans toward the pointer; the angles come from Tilt.tsx. */
-  .tilt {
-    --rx: 0deg;
-    --ry: 0deg;
-    --mx: 50%;
-    --my: 50%;
-    transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-    transform-style: preserve-3d;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-  }
-
-  .tilt-light {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      40rem circle at var(--mx) var(--my),
-      rgba(255, 255, 255, 0.14),
-      transparent 40%
-    );
+    right: 0.7rem;
+    bottom: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(15 18 32 / 0.62);
     opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-    z-index: 3;
+    transition: opacity 0.25s ease;
   }
 
-  .tilt:hover .tilt-light {
+  .device:hover .device-toggle,
+  .device-toggle:focus-visible,
+  .device-toggle[data-paused="true"] {
     opacity: 1;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .tilt {
-      transform: none;
+  @media (hover: none) {
+    .device-toggle {
+      opacity: 0.85;
     }
   }
 
-  /* ------------------------------------------------------------- backdrops */
+  /* ----------------------------------------------------------------- lines */
 
-  /* A perspective floor grid that fades upwards into the void. */
-  .grid-floor {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 55%;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(46, 230, 255, 0.16) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(46, 230, 255, 0.16) 1px, transparent 1px);
-    background-size: 64px 64px;
-    transform: perspective(600px) rotateX(62deg);
-    transform-origin: 50% 100%;
-    -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%);
-    mask-image: linear-gradient(to top, #000 0%, transparent 100%);
-    opacity: 0.7;
+  .linemap path {
+    fill: none;
+    stroke-width: var(--track);
+    stroke-linejoin: round;
+    stroke-linecap: butt;
   }
 
-  /* Soft coloured light, placed with inline `--x/--y/--c`. */
-  .orb {
-    position: absolute;
-    left: var(--x, 50%);
-    top: var(--y, 50%);
-    width: var(--s, 40rem);
-    height: var(--s, 40rem);
-    transform: translate(-50%, -50%);
+  .station {
+    display: block;
+    width: 1.65rem;
+    height: 1.65rem;
     border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--c, var(--cyan)) 38%, transparent) 0%,
-      transparent 62%
-    );
-    filter: blur(20px);
-    pointer-events: none;
+    background: #fff;
+    border: 0.34rem solid var(--ink);
+    transition: transform 0.35s var(--ease);
   }
 
-  /* Film grain on top of everything, very faint. */
-  .grain::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  a:hover > .station,
+  a:hover .station {
+    transform: scale(1.22);
   }
 
-  /* A thin horizontal gradient rule. */
-  .rule {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line-2) 20%, var(--line-2) 80%, transparent);
+  /* ---------------------------------------------------------------- covers */
+
+  /* A shelf that slides a little as the page scrolls past it, and can be pushed by hand. */
+  .shelf {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
-  /* --------------------------------------------------------------- marquee */
-
-  .marquee {
-    display: flex;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  .shelf::-webkit-scrollbar {
+    display: none;
   }
 
-  .marquee-track {
-    display: flex;
-    flex-shrink: 0;
-    gap: 3rem;
-    padding-right: 3rem;
-    animation: marquee 32s linear infinite;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .shelf-track {
+        animation: shelf linear both;
+        animation-timeline: view();
+      }
+    }
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  /* ------------------------------------------------------------- animation */
-
-  .anim-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .anim-float-slow {
-    animation: float 9s ease-in-out infinite;
-  }
-
-  .anim-pulse {
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-
-  .anim-spin-slow {
-    animation: spin 40s linear infinite;
-  }
-
-  /* Sweep of light across a surface on hover. */
-  .shine {
+  .cover {
     position: relative;
+    display: block;
     overflow: hidden;
+    border-radius: 0.9rem;
+    aspect-ratio: 1;
+    background: #2a1a52;
   }
 
-  .shine::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      105deg,
-      transparent 40%,
-      rgba(255, 255, 255, 0.22) 50%,
-      transparent 60%
-    );
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-    pointer-events: none;
-    z-index: 2;
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
   }
 
-  .shine:hover::before {
-    transform: translateX(120%);
+  .cover:hover img,
+  .cover[aria-pressed="true"] img {
+    transform: scale(1.07);
   }
+
+  .hop {
+    transition: transform 0.4s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
+  .hop:hover {
+    transform: translateY(-14px);
+  }
+
+  /* ------------------------------------------------------------ disclosure */
+
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq .plus {
+    flex-shrink: 0;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .faq[open] .plus {
+    transform: rotate(45deg);
+  }
+
+  /* Opens smoothly where the browser can measure `auto`; elsewhere it simply opens. */
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.45s var(--ease),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .faq {
+      interpolate-size: allow-keywords;
+    }
+  }
+
+  /* ---------------------------------------------------------------- motion */
 
   /* Scroll reveal: opt in with `reveal`, stagger with an inline `--delay`.
      Only hidden when the document is scripted, so a browser with JavaScript
      off or an old engine still sees everything. */
-  .reveal {
-    --delay: 0ms;
-  }
-
   .js .reveal {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(28px);
     transition:
-      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay),
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay);
+      opacity 0.9s var(--ease) var(--delay, 0ms),
+      transform 0.9s var(--ease) var(--delay, 0ms);
   }
 
   .js .reveal.is-in {
@@ -635,135 +498,98 @@
       transition: none;
     }
 
-    .anim-float,
-    .anim-float-slow,
-    .anim-pulse,
-    .anim-spin-slow,
-    .marquee-track,
-    .chip-dot {
-      animation: none;
+    .hop,
+    .btn,
+    .cover img {
+      transition: none;
     }
   }
 
   /* ---------------------------------------------------------- long-form text */
 
   .prose-legal {
-    font-size: 1.02rem;
-    line-height: 1.75;
     color: var(--ink-2);
+    line-height: 1.7;
   }
 
   .prose-legal h2 {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
     margin-bottom: 1rem;
-    font-size: 1.5rem;
+    font-size: 1.65rem;
+    font-weight: 740;
+    font-stretch: 114%;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--ink);
-    scroll-margin-top: 6rem;
-  }
-
-  .prose-legal h2::before {
-    content: "";
-    display: block;
-    width: 2.5rem;
-    height: 3px;
-    margin-bottom: 0.9rem;
-    background: var(--grad-fire);
-    box-shadow: 0 0 14px rgba(255, 139, 31, 0.6);
   }
 
   .prose-legal h3 {
-    margin-top: 2rem;
+    margin-top: 2.2rem;
     margin-bottom: 0.6rem;
-    font-size: 1.15rem;
+    font-size: 1.18rem;
+    font-weight: 700;
     color: var(--ink);
   }
 
   .prose-legal p,
   .prose-legal ul,
   .prose-legal ol,
-  .prose-legal table {
-    margin-bottom: 1.1rem;
-  }
-
-  .prose-legal ul,
-  .prose-legal ol {
-    padding-left: 1.5rem;
+  .prose-legal .table-wrap {
+    margin-bottom: 1.15rem;
   }
 
   .prose-legal ul {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  .prose-legal ul li {
-    position: relative;
-    padding-left: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .prose-legal ul li::before {
-    content: "";
-    position: absolute;
-    left: 0.15rem;
-    top: 0.72em;
-    width: 0.5rem;
-    height: 0.5rem;
-    transform: rotate(45deg);
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
+    list-style: disc;
+    padding-left: 1.25rem;
   }
 
   .prose-legal ol {
     list-style: decimal;
+    padding-left: 1.4rem;
   }
 
-  .prose-legal ol li {
+  .prose-legal li {
     margin-bottom: 0.5rem;
-    padding-left: 0.25rem;
+    padding-left: 0.2rem;
   }
 
-  .prose-legal a {
-    color: var(--cyan);
+  .prose-legal li::marker {
+    color: var(--ink-3);
+  }
+
+  .prose-legal a:not(.btn) {
+    color: var(--gem);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
   }
 
-  .prose-legal a:hover {
-    text-decoration-color: var(--cyan);
-  }
-
-  .prose-legal a.btn {
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  .prose-legal a.btn-fire {
-    color: var(--accent-ink);
+  .prose-legal a:not(.btn):hover {
+    color: var(--gem-deep);
   }
 
   .prose-legal strong {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 650;
   }
 
   .prose-legal .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--line);
-    background: var(--panel);
+    border-radius: 1rem;
   }
 
   .prose-legal table {
     width: 100%;
     min-width: 40rem;
     border-collapse: collapse;
-    font-size: 0.93rem;
-    margin-bottom: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
 
   .prose-legal th,
   .prose-legal td {
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1.1rem;
     vertical-align: top;
     text-align: left;
     border-bottom: 1px solid var(--line);
@@ -774,108 +600,87 @@
   }
 
   .prose-legal th {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    background: var(--panel-2);
+    font-weight: 650;
+    color: var(--ink);
+    background: var(--wash);
   }
 
-  .not-prose {
+  .prose-legal .not-prose {
     color: var(--ink);
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes shelf {
+  from {
+    transform: translateX(0);
   }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@keyframes spin {
   to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
+    transform: translateX(-22%);
   }
 }
 
 /* --------------------------------------------------------------------------
-   Beat Bash
+   Page changes
    --------------------------------------------------------------------------
-   The second game is neon where Gemfire is fire: the toy-arcade colours of its
-   menus (hot pink, cyan, sunny yellow on navy and indigo) and its own chunky
-   face (Lilita One, the game's lettering). Scoped to the classes below, so the
-   studio's void stays the frame around it.
+   A game's panel on the front page and the top of its own page are the same
+   object (a shared <ViewTransition name>), so opening a game grows its panel
+   into the page. Everything else just crossfades, quickly.
    -------------------------------------------------------------------------- */
 
-:root {
-  --bb-pink: #ff3ea5;
-  --bb-cyan: #2ee6ff;
-  --bb-yellow: #ffd23f;
-  --bb-violet: #a46bff;
-  --bb-lime: #b6ff3b;
-  --bb-orange: #ff8a2b;
-  --bb-navy: #1b1f5e;
-  --grad-bb: linear-gradient(180deg, #fff27a 0%, #ffd23f 45%, #ffa51f 100%);
-  --grad-bb-stage: radial-gradient(120% 90% at 70% 40%, #3a1d8f 0%, #1b1450 45%, #0b0a24 100%);
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
 }
 
-@layer components {
-  .font-beat {
-    font-family: var(--font-lilita), "Lilita One", system-ui, sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
+/* The header stays put, and on top, while a panel grows beneath it. */
+.site-header {
+  view-transition-name: site-header;
+}
 
-  /* The logo treatment: sunny letters, a navy outline and a hot-pink drop, like the game's. */
-  .text-beat {
-    background: var(--grad-bb);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-stroke: 0.035em var(--bb-navy);
-    paint-order: stroke fill;
-    filter: drop-shadow(0 0.07em 0 var(--bb-pink));
-  }
+::view-transition-group(site-header) {
+  z-index: 10;
+}
 
-  .text-neon {
-    color: var(--bb-cyan);
-  }
+::view-transition-group(.panel-morph) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
 
-  /* A night-stage panel: the game's indigo, for art painted on neon. */
-  .stage-panel {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1.75rem;
-    background: var(--grad-bb-stage);
-    box-shadow:
-      0 0 0 1px rgba(255, 62, 165, 0.28),
-      0 40px 90px -40px rgba(164, 107, 255, 0.6);
-  }
+::view-transition-image-pair(.panel-morph) {
+  overflow: clip;
+  border-radius: 3rem;
+}
 
-  /* Modern phones are taller than 9:16; the game's screenshots are 9:19.5. */
-  .phone-tall {
-    aspect-ratio: 9 / 19.5;
+::view-transition-old(.panel-morph),
+::view-transition-new(.panel-morph) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* A turret stepping forward when it is picked (gemfire/TurretRack.tsx). */
+@keyframes turret-in {
+  from {
+    transform: translateY(18%) scale(0.86);
+    opacity: 0;
+  }
+}
+
+.turret-in {
+  animation: turret-in 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turret-in {
+    animation: none;
   }
 }

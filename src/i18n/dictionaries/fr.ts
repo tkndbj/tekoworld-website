@@ -8,7 +8,7 @@ import type { Dictionary } from "./en";
  */
 const fr: Dictionary = {
   site: {
-    tagline: "Des jeux mobiles avec du feu dedans.",
+    tagline: "Des jeux qui valent bien de rater son arrêt.",
     description: `${site.company} est un studio indépendant de jeux mobiles. La maison de ${gemfire.name}, le jeu de match-3 et de tower defense où chaque alignement fait tirer une tourelle, et de ${beatBash.name}, le jeu d'arcade rythmique aux couleurs néon.`,
     keywords: [
       "studio de jeux mobiles",
@@ -18,7 +18,7 @@ const fr: Dictionary = {
       "jeux mobiles",
       "studio indépendant",
     ],
-    ogAlt: `${site.company} : des tourelles sur le rempart d'un château tirent sur une horde de squelettes au-dessus d'un plateau de gemmes.`,
+    ogAlt: `${site.company}. Des jeux qui valent bien de rater son arrêt.`,
     skip: "Aller au contenu",
   },
 
@@ -32,11 +32,15 @@ const fr: Dictionary = {
     terms: "Conditions",
     deleteData: "Supprimer tes données",
     credits: "Crédits",
-    play: "Nos jeux",
     menu: "Menu",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
     language: "Langue",
+  },
+
+  clip: {
+    play: "Lire",
+    pause: "Mettre en pause",
   },
 
   footer: {
@@ -80,37 +84,17 @@ const fr: Dictionary = {
 
   notFound: {
     meta: "Page introuvable",
-    kicker: "Erreur 404",
-    title: "Le rempart n'a pas de porte ici.",
-    body: "Il n'y a rien à cette adresse. Les pillards ont regardé, et ils sont très minutieux pour ce genre de choses.",
+    title: "Ce n'est pas ton arrêt.",
+    body: "Il n'y a rien à cette adresse. La ligne repart dans l'autre sens.",
     home: "Retour au studio",
-    game: `Voir ${gemfire.name}`,
   },
 
   home: {
     hero: {
-      chip: "Studio indépendant de jeux mobiles",
-      title: rich("Nous faisons des jeux", "\n", "avec du ", { hl: "feu" }, " dedans."),
-      body: `${site.company} crée de petits jeux mécaniquement honnêtes pour le téléphone que tu as en poche. ${gemfire.name} est un plateau de match-3 boulonné au rempart d'un château, où chaque alignement fait tirer une tourelle. ${beatBash.name}, c'est celui qui a du rythme : tape en cadence et grimpe des tours néon au son de la musique.`,
-      explore: "Voir nos jeux",
-      about: "À propos du studio",
-      stats: ["jeux à la forge", "plateformes", "niveaux à gravir", "squelettes à arrêter"],
+      title: "Des jeux qui valent bien de rater son arrêt.",
+      body: `${site.company} est un petit studio indépendant qui crée des jeux pour le téléphone que tu as en poche. Il y en a deux pour l'instant : ${gemfire.name}, où aligner des gemmes fait tirer les tourelles, et ${beatBash.name}, où chaque atterrissage joue le morceau.`,
     },
-    ticker: [
-      gemfire.name,
-      "Match-3 et tower defense",
-      beatBash.name,
-      "Arcade rythmique néon",
-      "Android",
-      "iOS",
-      site.company,
-      "Tiens le rempart",
-      "Suis le rythme",
-    ],
     games: {
-      kicker: "Nos jeux",
-      title: rich("Deux jeux. ", { hl: "Tout dedans." }),
-      body: "Nous sortons un jeu à la fois et continuons à travailler sur chacun après sa sortie. L'un est un siège, l'autre une chanson, et tous deux reposent sur de vraies règles.",
       view: "Voir le jeu",
       gemfire: {
         alt: `Illustration de ${gemfire.name} : quatre tourelles sur le rempart d'un château tirent sur une armée de squelettes au-dessus d'un plateau de gemmes.`,
@@ -118,15 +102,12 @@ const fr: Dictionary = {
       },
       beatBash: {
         alt: `Illustration de ${beatBash.name} : le logo du jeu à côté d'une tour néon, un cube lumineux qui saute de marche en marche.`,
-        status: "Bientôt disponible",
+        status: "Disponible sur Android",
       },
-      nextKicker: "Emplacement 03",
       nextTitle: "Le prochain",
       nextBody: `Tout ce que nous apprenons avec ${gemfire.name} et ${beatBash.name} servira aux jeux suivants. Quand il y aura quelque chose qui vaut la peine d'être montré, il apparaîtra ici en premier.`,
-      sealed: "Scellé",
     },
     studio: {
-      kicker: "Le studio",
       title: rich("Petite équipe. ", { hl: "Grosses explosions." }),
       body: `${site.company} est un studio indépendant basé à ${placeName("fr")}. Nous faisons des jeux mobiles comme nous aimerions qu'on en fasse plus souvent : mécaniquement honnêtes, généreux envers les joueurs, et finis.`,
       pillars: {
@@ -149,7 +130,6 @@ const fr: Dictionary = {
       },
     },
     contact: {
-      kicker: "Contact",
       title: rich("Dis bonjour. ", { hl: "Nous lisons tout." }),
       body: "Joueurs, presse, plateformes et partenaires écrivent tous à la même adresse. Les questions d'aide reçoivent une réponse en un ou deux jours.",
       support: "Aide aux joueurs",
@@ -159,45 +139,34 @@ const fr: Dictionary = {
   gemfire: {
     genre: "Match-3 et tower defense",
     pitch: "Aligne des gemmes. Fais tirer les tourelles. Tiens le rempart.",
-    description: `${gemfire.name} est un jeu de match-3 et de tower defense. Chaque alignement sur le plateau fait tirer la tourelle de la même couleur sur la horde qui marche vers ton château. Repousse les vagues, améliore tes tourelles et bâtis ton royaume.`,
+    description: `${gemfire.name} est un jeu de match-3 et de tower defense. Chaque alignement fait tirer la tourelle de la même couleur sur la horde qui marche vers ton rempart. Repousse les vagues, choisis tes quatre tourelles et vois combien de temps tu tiens.`,
     ogAlt: `${gemfire.name} : des tourelles sur le rempart d'un château tirent sur une horde de squelettes au-dessus d'un plateau de gemmes.`,
     hero: {
-      body: "Un plateau de match-3 boulonné au rempart d'un château. Aligne trois gemmes et la tourelle de cette couleur ouvre le feu sur les pillards qui descendent la colline. Tiens le rempart, améliore ton arsenal et bâtis un royaume derrière.",
+      body: "Un plateau de match-3 boulonné au rempart d'un château. Aligne trois gemmes et la tourelle de cette couleur ouvre le feu sur les pillards qui descendent la colline. Tiens le rempart, améliore ton arsenal et passe au chapitre suivant.",
       chips: ["Gratuit", "Android 8.0+", "iOS 15+", "Jouable hors ligne", "Aucune pub imposée"],
-      stats: ["batailles faites main", "tourelles à débloquer", "compagnons à rencontrer", "pubs imposées"],
-      splashAlt: `L'écran titre de ${gemfire.name} : trois tourelles sur des socles de pierre tirent sur une horde de créatures d'ombre sous une pluie de gemmes.`,
+      stats: ["niveaux", "tourelles à débloquer", "compagnons à rencontrer", "pubs imposées"],
     },
     play: {
-      kicker: "Comment on joue",
       title: rich("Aligne. Renforce. ", { hl: "Défends." }),
       body: "Un plateau, un rempart, et une colline pleine de choses qui veulent la descendre. Chaque alignement est un tir.",
       steps: {
         match: {
           title: "Aligne",
           body: "Fais glisser une gemme sur sa voisine. Aligne-en trois de la même couleur et la tourelle de cette couleur se remplit d'énergie. Plus la ligne est longue, plus il y a d'énergie. Aligne la couleur qui arrive.",
-          alt: `L'écran de combat de ${gemfire.name} : quatre tourelles sur un rempart au-dessus d'un plateau de gemmes, tirant sur des squelettes et des gelées dans un donjon.`,
         },
         power: {
           title: "Renforce",
           body: "Les gemmes achètent des tourelles plus fortes, et le rouage lâché par un pillard en améliore une en plein combat. Les pots de feu, les soins et les recharges retournent une mauvaise vague, et on peut toucher une tourelle pleine pour tout lâcher d'un coup.",
-          alt: "Une rangée de tourelles améliorées qui brillent sur le rempart, avec une chaîne de gemmes cœur rouges qui s'allume sur le plateau en dessous.",
         },
         defend: {
           title: "Défends",
-          body: "Les pillards descendent la colline en temps réel. Un tir fait plus mal quand il touche un pillard de sa propre couleur. Laisse-les passer et ils briseront ton rempart. Tiens bon et le royaume grandit.",
-          alt: "Une île isométrique qui passe d'un terrain clôturé à un château complet, sous le regard d'un compagnon grenouille couronné.",
+          body: "Les pillards descendent la colline en temps réel. Un tir fait plus mal quand il touche un pillard de sa couleur. Laisse-les passer et ils brisent ton rempart.",
         },
       },
     },
     arsenal: {
-      kicker: "L'arsenal",
-      title: rich("Vingt tourelles. ", { hl: "Cinq étoiles chacune." }),
-      body: "Chaque tourelle s'achète par couleur et s'améliore jusqu'à cinq étoiles. Les dix premières coûtent des pièces. Les dix suivantes coûtent des gemmes, et chacune est la version adulte d'une tourelle que tu connais déjà.",
-      art: "Trois tourelles, verte, rouge et cyan, sur des socles gris, chacune tirant un trait de flamme.",
-      tier1: "Rang I",
-      tier1Sub: "achetées avec des pièces",
-      tier2: "Rang II",
-      tier2Sub: "achetées avec des gemmes",
+      title: rich("Trente tourelles. ", { hl: "Tu en alignes quatre." }),
+      body: "Chaque tourelle a son effet : elle brûle, ralentit, étourdit, enchaîne. Elles s'achètent par couleur et s'améliorent jusqu'à cinq étoiles. Les dix dernières sont légendaires, n'ont pas de couleur et tirent sur tout.",
       kit: "Le sac",
       charms: "Talismans du plateau",
       charmNotes: {
@@ -207,60 +176,14 @@ const fr: Dictionary = {
       },
     },
     campaign: {
-      kicker: "La campagne",
-      title: rich("Trois fronts. ", { hl: "Puis la longue nuit." }),
-      body: "Trente sièges faits main répartis en trois chapitres, chacun avec son propre ennemi et son propre boss à la porte. À côté se tient La Garde Sans Fin : des vagues sans fin, et une place au classement selon le temps que tu tiens.",
-      chapter: (n: number) => `Chapitre ${n}`,
-      sieges: (n: number) => `${n} sièges`,
-      taglines: {
-        thornwatch: "Nourris les tourelles. Tiens la ligne.",
-        broodmarch: "Quelque chose éclot dans le bourbier.",
-        barrowfell: "Les morts ne s'arrêtent pas au rempart.",
-      },
-      atTheGate: "À la porte",
-      infinite: "Mode infini",
-      endlessPoints: [
-        "Le combat ne s'arrête jamais.",
-        "Les ennemis sont plus coriaces à chaque vague.",
-        "Gagne ta place au classement.",
-      ],
+      title: rich("Seize chapitres. ", { hl: "Puis des vagues sans fin." }),
+      body: "Chaque chapitre a sa carte, ses pillards et ses boss aux portes. Et pour une partie sans ligne d'arrivée, il y a deux autres façons de jouer.",
     },
-    kingdom: {
-      kicker: "Entre les sièges",
-      title: rich("Bâtis ton ", { hl: "royaume." }),
-      body: "Les pièces gagnées sur le rempart se dépensent derrière. Achète des terres, fais passer une demeure d'un terrain clôturé à un château, et dispose maisons, halls, murs et jardins sur un champ de cases comme tu veux. Chaque pièce peut s'orienter dans quatre directions. Il n'y a pas deux royaumes pareils.",
-      art: "Bâtis ton royaume : une île qui passe d'un terrain clôturé vide à un atelier, puis à un donjon, puis à un château complet aux tours à toit rouge.",
-      lands: "Neuf terres",
-      landList: [
-        "Le Foyer",
-        "Pré de l'Est",
-        "Creux de l'Ouest",
-        "Rive Sud",
-        "Confins du Nord",
-        "Champ de l'Aube",
-        "Champ du Crépuscule",
-        "Rivage Calme",
-        "Terrasse Lointaine",
-      ],
-      leagues: "Neuf ligues",
-      leagueList: [
-        "Jeunes Pousses",
-        "Fourrés",
-        "Vallons",
-        "Prairies",
-        "Vergers",
-        "Sanctuaires",
-        "Bois Sauvages",
-        "Marais",
-        "La Forêt Ancienne",
-      ],
-      companions: "Compagnons",
-      companionsTitle: "Trente et un amis, un à la fois.",
-      companionsBody:
-        "Monarque est avec toi dès le premier siège. Tu rencontres les autres à mesure que ton royaume grandit, et celui que tu choisis te représente au classement.",
+    companions: {
+      title: "Trente et un amis, un à la fois.",
+      body: "Monarch est avec toi dès la première bataille. Les autres te rejoignent au fil du jeu, et celui que tu choisis te représente dans les classements.",
     },
     promises: {
-      kicker: "Fair-play",
       title: rich("Six choses que ", { hl: "nous ne ferons pas." }),
       list: {
         ads: {
@@ -290,7 +213,6 @@ const fr: Dictionary = {
       },
     },
     faq: {
-      kicker: "Questions",
       title: rich("Les réponses ", { hl: "courtes." }),
       body: rich(
         "Les longues, et celles sur les achats et les comptes, sont sur la ",
@@ -316,7 +238,7 @@ const fr: Dictionary = {
         },
         {
           q: "Est-ce adapté aux enfants ?",
-          a: "Il n'y a ni chat, ni messagerie, ni moyen pour les joueurs de se contacter. Les seules choses qu'un autre joueur peut voir sont le nom et le compagnon que tu as choisis et le score de ton royaume, et tu peux tout cacher d'un seul geste.",
+          a: "Il n'y a ni chat, ni messagerie, ni moyen pour les joueurs de se contacter. Les seules choses qu'un autre joueur peut voir sont le nom et le compagnon que tu as choisis et tes scores dans les classements, et tu peux tout masquer d'un geste.",
         },
       ],
     },
@@ -333,127 +255,60 @@ const fr: Dictionary = {
     ogAlt: `${beatBash.name} : le logo du jeu à côté d'une tour néon, un cube lumineux qui saute de marche en marche.`,
     hero: {
       body: "Une tour tourne d'une marche à chaque temps. Tape et ton cube saute, pour atterrir exactement un temps plus tard sur la marche qui se trouve devant lui, et cet atterrissage joue la note suivante du morceau. Trouve le rythme et c'est toi qui fais la musique. Chaque morceau commence tranquillement puis accélère, étape après étape, jusqu'à ce que tu voles.",
-      chips: ["Gratuit", "Android 8.0+", "iOS 15+", "Se joue d'un seul doigt", "Pas de vies", "Musique originale"],
+      chips: ["Gratuit", "Android 8.0+", "Se joue d'un seul doigt", "Pas de vies", "Musique originale"],
       stats: ["niveaux", "mondes", "BPM au sommet", "vies à perdre"],
-      shotAlt: `${beatBash.name}, Starlight Spire : un cube réussit un saut Flawless sur une tour néon, avec un combo de 40 en x3 en bas de l'écran.`,
-      bannerAlt: `Illustration de ${beatBash.name} : le gros logo jaune et blanc du jeu à côté d'une tour néon, un cube lumineux qui saute sur ses marches colorées.`,
     },
     play: {
-      kicker: "Comment on joue",
       title: rich("Tape. Atterris. ", { hl: "Fais la musique." }),
       body: "Un doigt, un rythme, et un morceau qui ne sonne qu'aussi bien que tu joues.",
       steps: {
         tap: {
           title: "Tape pour sauter",
           body: "Chaque tape est un saut qui atterrit un temps plus tard sur la marche que la tour a amenée devant toi. Tape encore en plein vol pour franchir un trou. Fonce dans une marche trop haute, ou tombe dans le vide, et la partie est terminée.",
-          alt: "Crescendo : le cube grimpe une tour de lumière dorée.",
         },
         beat: {
           title: "Atterris sur le temps",
           body: "Atterris à un cheveu du temps pour un PERFECT, ou pile en plein dessus pour un FLAWLESS. Chaque atterrissage joue la note suivante du morceau, calée à l'échantillon près : une partie parfaite sonne exactement comme le morceau.",
-          alt: "Breakneck : un atterrissage Flawless sur une tour Tesla au cœur d'un orage électrique.",
         },
         combo: {
           title: "Enchaîne le combo",
           body: "Les Perfect à la suite font grimper l'échelle de combo : OVERDRIVE, HYPERDRIVE, STARBURST et SUPERNOVA, qui multiplient ton score jusqu'à x5, pendant que la traînée de ton cube grandit à chaque palier. Tiens jusqu'à 250 et la barre s'embrase aux couleurs de l'arc-en-ciel.",
-          alt: "Phantom Drift : un combo de 83 en x4, STARBURST, sur une sombre tour phonk.",
         },
       },
     },
     levels: {
-      kicker: "Les niveaux",
-      title: rich("Trois mondes. ", { hl: "Un seul rythme." }),
-      body: "Chaque niveau a son propre morceau, sa propre tour et ses propres ciels, et chaque morceau accélère à mesure que tu grimpes : d'un départ tranquille jusqu'à 200 BPM, puis 210 et 220 pour ceux qui tiennent encore debout.",
+      title: rich("Quarante-cinq niveaux. ", { hl: "Appuie sur lecture." }),
+      body: "Chaque niveau a son morceau, son décor et son histoire, et le tempo grimpe avec toi jusqu'à 240 BPM. Touche une pochette pour en écouter trente secondes.",
       worlds: {
-        helix: "Helix Tower",
-        sunset: "Sunset Drive",
-        vertigo: "Vertigo",
+        helix: "Grimpe une tour qui tourne avec la musique, une marche par temps, aussi longtemps que tu tiens.",
+        skyway: "Cours sur une route en plein ciel. Glisse pour éviter les obstacles et attrape la mélodie en chemin.",
       },
-      items: {
-        starlightSpire: {
-          body: "L'ascension néon d'origine, là où tout commence.",
-          alt: "Starlight Spire : une tour de cristal néon aux marches colorées et lumineuses.",
-        },
-        phantomDrift: {
-          body: "De la drift phonk sombre aux 808 hurlantes, et des trous partout.",
-          alt: "Phantom Drift : une tour chromée dans une ville violette, la nuit.",
-        },
-        bassquake: {
-          body: "Une tour d'enceintes dont les membranes cognent au rythme des basses.",
-          alt: "Bassquake : une colonne d'enceintes aux marches en flight-cases d'ampli, toute verte et lumineuse.",
-        },
-        breakneck: {
-          body: "De la drum & bass dans un orage électrique. La foudre frappe sur les drops.",
-          alt: "Breakneck : une tour Tesla frappée par la foudre.",
-        },
-        crescendo: {
-          body: "Joue du piano au fil d'un voyage du paradis à l'enfer, en treize chapitres.",
-          alt: "Crescendo : un pilier de lumière dorée qui s'élève à travers les nuages.",
-        },
-        odyssey: {
-          body: "Sois le tambour de guerre d'une aventure en treize chapitres.",
-          alt: "Odyssey : une tour de tambours de guerre au-dessus d'un champ de bataille couvert de bannières.",
-        },
-        ironheart: {
-          body: "Un réacteur mécanique dont les engrenages cliquettent et les pistons frappent en rythme.",
-          alt: "Ironheart : une tour d'usine faite d'engrenages et de poutrelles au-dessus d'un feu en fusion.",
-        },
-        jackpot: {
-          body: "Une tour de casino en jetons de poker, rouleaux de machines à sous et roulette qui tourne.",
-          alt: "Jackpot : une tour de jetons de poker et de machines à sous dans un Las Vegas néon.",
-        },
-        jadeSerpent: {
-          body: "De la drum & bass tribale et sauvage dans un temple enlacé par un serpent de pierre.",
-          alt: "Jade Serpent : une tour de temple moussue enlacée par un serpent de pierre, à côté d'une cascade.",
-        },
-        leviathan: {
-          body: "Remonte de la fosse jusqu'à la surface pendant que des monstres marins surgissent sur les drops.",
-          alt: "Leviathan : une tour en colonne vertébrale au fond de la mer, illuminée de bioluminescence.",
-        },
-        kaleidofunk: {
-          body: "Du funk des années 70, où tout ce qui est sur la tour danse un nouveau pas à chaque drop.",
-          alt: "Kaleidofunk : une tour funk couverte de boules à facettes et d'enceintes sous une boule disco géante.",
-        },
-        sunsetDrive: {
-          body: "Fonce sur une autoroute synthwave en sautant piques et trous en rythme.",
-          alt: "Sunset Drive : une piste néon qui file vers un soleil synthwave.",
-        },
-        gravityRiot: {
-          body: "Un niveau construit à la main où tu sautes, voles et inverses la gravité en rythme.",
-          alt: "Gravity Riot : une traînée d'onde lumineuse qui serpente entre des piques roses au-dessus d'une ville néon.",
-        },
-      },
-      more: "Il y a bien plus de niveaux que ceux-là, et les nouveaux se téléchargent dès leur sortie, sans mettre l'appli à jour.",
+      listen: "Écouter",
+      stop: "Arrêter",
     },
     mastery: {
-      kicker: "Maîtrise",
       title: rich("Facile à prendre en main. ", { hl: "Dur à maîtriser." }),
       body: "Aucune partie ne finit sur un écran d'échec, juste sur un score à battre. Et pour ceux qui vivent au rythme du beat, il y a de quoi faire.",
       items: [
         {
-          badge: "S++",
           title: "Notes et flow",
           body: "Chaque partie reçoit une note de D à S++ selon ta précision. Enchaîne les coups Flawless dans un seul combo ininterrompu pour entrer dans un état de flow, de 1 à 6.",
         },
         {
-          badge: "#1",
           title: "Classements",
           body: "Un classement de la semaine et un classement de tous les temps pour chaque niveau, plus un classement général qui les réunit tous. Choisis ton pseudo et vois où tu te situes.",
         },
         {
-          badge: "119",
           title: "Succès",
-          body: "Des badges en cinq raretés, des titres à afficher dans les classements, des quêtes hebdomadaires et une ligue qui paie en gemmes. Certains, seule une poignée de joueurs les possédera un jour.",
+          body: "Des badges en six raretés, des titres à afficher dans les classements, des quêtes hebdomadaires et une ligue qui paie en gemmes. Certains, seule une poignée de joueurs les possédera un jour.",
         },
         {
-          badge: "26",
           title: "Skins de cube",
           body: "Habille ton cube en dé, en galaxie, en orage dans une boîte, en cube dont les faces tournent vraiment, et plus encore. Chaque skin fonctionne dans tous les niveaux.",
         },
       ],
     },
     promises: {
-      kicker: "Fair-play",
       title: rich("Construit sur ", { hl: "le rythme." }),
       list: {
         lives: {
@@ -483,7 +338,6 @@ const fr: Dictionary = {
       },
     },
     faq: {
-      kicker: "Questions",
       title: rich("Les réponses ", { hl: "courtes." }),
       body: rich(
         "Les longues, et celles sur les achats et les comptes, sont sur la ",
@@ -519,7 +373,7 @@ const fr: Dictionary = {
     },
     getIt: {
       kicker: "Obtenir le jeu",
-      free: "Gratuit sur Android et iOS.",
+      free: "Gratuit sur Android.",
     },
   },
 };

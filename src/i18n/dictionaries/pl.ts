@@ -6,21 +6,15 @@ import type { Dictionary } from "./en";
  * Polish (ty, as in the game), in the game's own vocabulary: wieża, najeźdźca, wzgórze, fala,
  * serca, monety, klejnoty, strażnik, ranking, podpowiedź, poziom, rozdział.
  *
- * Two rules the game learned the hard way: the player is never addressed in the past tense
- * (wygrałeś / wygrałaś is gendered), and a count takes one of three noun forms, which
- * `plural` picks rather than assuming English's two.
+ * One rule the game learned the hard way: the player is never addressed in the past tense
+ * (wygrałeś / wygrałaś is gendered).
  */
-const plural = (n: number, one: string, few: string, many: string) => {
-  const form = new Intl.PluralRules("pl").select(n);
-  return `${n} ${form === "one" ? one : form === "few" ? few : many}`;
-};
-
 const pl: Dictionary = {
   site: {
-    tagline: "Gry mobilne z ogniem w środku.",
+    tagline: "Gry, dla których warto przegapić przystanek.",
     description: `${site.company} to niezależne studio gier mobilnych. Dom gry ${gemfire.name}, łączącej układanie trójek z obroną wież, w której każde dopasowanie odpala wieżę, oraz ${beatBash.name}, neonowej gry rytmicznej w stylu arcade.`,
     keywords: ["studio gier mobilnych", "gra match-3", "tower defense", "gra rytmiczna", "gry mobilne", "niezależne studio"],
-    ogAlt: `${site.company}: wieże na murach zamku strzelają do hordy szkieletów ponad planszą z klejnotami.`,
+    ogAlt: `${site.company}. Gry, dla których warto przegapić przystanek.`,
     skip: "Przejdź do treści",
   },
 
@@ -34,11 +28,15 @@ const pl: Dictionary = {
     terms: "Regulamin",
     deleteData: "Usuń swoje dane",
     credits: "Twórcy",
-    play: "Nasze gry",
     menu: "Menu",
     openMenu: "Otwórz menu",
     closeMenu: "Zamknij menu",
     language: "Język",
+  },
+
+  clip: {
+    play: "Odtwórz",
+    pause: "Wstrzymaj",
   },
 
   footer: {
@@ -82,37 +80,17 @@ const pl: Dictionary = {
 
   notFound: {
     meta: "Nie znaleziono strony",
-    kicker: "Błąd 404",
-    title: "W tym miejscu mur nie ma bramy.",
-    body: "Pod tym adresem nic nie ma. Najeźdźcy już sprawdzili, a w takich sprawach są bardzo dokładni.",
+    title: "To nie twój przystanek.",
+    body: "Pod tym adresem nic nie ma. Linia wraca w drugą stronę.",
     home: "Wróć do studia",
-    game: `Zobacz ${gemfire.name}`,
   },
 
   home: {
     hero: {
-      chip: "Niezależne studio gier mobilnych",
-      title: rich("Robimy gry", "\n", "z ", { hl: "ogniem" }, " w środku."),
-      body: `${site.company} tworzy małe, uczciwe w mechanice gry na telefon, który nosisz w kieszeni. ${gemfire.name} to plansza do układania trójek przykręcona do murów zamku, na której każde dopasowanie odpala wieżę. ${beatBash.name} to ta z rytmem: stukasz w takt i wspinasz się po neonowych wieżach w rytm muzyki.`,
-      explore: "Zobacz nasze gry",
-      about: "O studiu",
-      stats: ["gry w kuźni", "platformy", "poziomów do zdobycia", "szkieletów do zatrzymania"],
+      title: "Gry, dla których warto przegapić przystanek.",
+      body: `${site.company} to małe niezależne studio, które robi gry na telefon w twojej kieszeni. Na razie są dwie: ${gemfire.name}, w której układanie klejnotów odpala wieże, i ${beatBash.name}, w której każde lądowanie gra utwór.`,
     },
-    ticker: [
-      gemfire.name,
-      "Trójki i obrona wież",
-      beatBash.name,
-      "Neonowy rytm arcade",
-      "Android",
-      "iOS",
-      site.company,
-      "Utrzymaj mur",
-      "Trafiaj w rytm",
-    ],
     games: {
-      kicker: "Nasze gry",
-      title: rich("Dwie gry. ", { hl: "Wszystko w nich." }),
-      body: "Wydajemy jedną grę naraz i pracujemy nad każdą także po premierze. Jedna to oblężenie, druga to piosenka, a obie stoją na prawdziwych zasadach.",
       view: "Zobacz grę",
       gemfire: {
         alt: `Grafika z gry ${gemfire.name}: cztery wieże na murach zamku strzelają do armii szkieletów ponad planszą z klejnotami.`,
@@ -120,15 +98,12 @@ const pl: Dictionary = {
       },
       beatBash: {
         alt: `Grafika z gry ${beatBash.name}: logo gry obok neonowej wieży, po której stopniach skacze świecąca kostka.`,
-        status: "Wkrótce",
+        status: "Już dostępna na Androida",
       },
-      nextKicker: "Miejsce 03",
       nextTitle: "Następna",
       nextBody: `Wszystko, czego uczymy się przy grach ${gemfire.name} i ${beatBash.name}, trafi do tego, co powstanie potem. Gdy będzie coś wartego pokazania, pojawi się najpierw tutaj.`,
-      sealed: "Zapieczętowane",
     },
     studio: {
-      kicker: "Studio",
       title: rich("Mały zespół. ", { hl: "Wielkie wybuchy." }),
       body: `${site.company} to niezależne studio. Siedziba: ${placeName("pl")}. Robimy gry mobilne tak, jak chcielibyśmy, żeby robiono ich więcej: uczciwe w mechanice, hojne dla grających i skończone.`,
       pillars: {
@@ -151,7 +126,6 @@ const pl: Dictionary = {
       },
     },
     contact: {
-      kicker: "Kontakt",
       title: rich("Napisz do nas. ", { hl: "Czytamy wszystko." }),
       body: "Gracze, prasa, platformy i partnerzy trafiają do tej samej skrzynki. Na pytania o pomoc odpowiadamy w ciągu dnia lub dwóch.",
       support: "Pomoc dla graczy",
@@ -161,45 +135,34 @@ const pl: Dictionary = {
   gemfire: {
     genre: "Trójki i obrona wież",
     pitch: "Dopasuj klejnoty. Odpal wieże. Utrzymaj mur.",
-    description: `${gemfire.name} to gra łącząca układanie trójek z obroną wież. Każde dopasowanie na planszy odpala wieżę tego samego koloru w hordę maszerującą na twój zamek. Przetrwaj fale, ulepszaj wieże i zbuduj królestwo.`,
+    description: `${gemfire.name} to gra łącząca układanie trójek z obroną wież. Każde dopasowanie na planszy odpala wieżę tego samego koloru w hordę maszerującą na twój mur. Odeprzyj fale, wybierz swoje cztery wieże i sprawdź, jak długo wytrzymasz.`,
     ogAlt: `${gemfire.name}: wieże na murach zamku strzelają do hordy szkieletów ponad planszą z klejnotami.`,
     hero: {
-      body: "Plansza do układania trójek przykręcona do murów zamku. Ułóż trzy klejnoty, a wieża tego koloru otworzy ogień do najeźdźców schodzących ze wzgórza. Utrzymaj mur, ulepsz arsenał i zbuduj za nim królestwo.",
+      body: "Plansza do układania trójek przykręcona do murów zamku. Ułóż trzy klejnoty, a wieża tego koloru otworzy ogień do najeźdźców schodzących ze wzgórza. Utrzymaj mur, ulepsz arsenał i zmierz się z kolejnym rozdziałem.",
       chips: ["Za darmo", "Android 8.0+", "iOS 15+", "Działa offline", "Bez wymuszonych reklam"],
-      stats: ["ręcznie budowanych bitew", "wież do odblokowania", "towarzyszy do poznania", "wymuszonych reklam"],
-      splashAlt: `Ekran tytułowy gry ${gemfire.name}: trzy wieże na kamiennych cokołach strzelają do hordy cienistych stworów w deszczu klejnotów.`,
+      stats: ["poziomów", "wież do odblokowania", "towarzyszy do poznania", "wymuszonych reklam"],
     },
     play: {
-      kicker: "Jak się gra",
       title: rich("Dopasuj. Wzmocnij. ", { hl: "Obroń." }),
       body: "Jedna plansza, jeden mur i wzgórze pełne stworów, które chcą z niego zejść. Każde dopasowanie to oddany strzał.",
       steps: {
         match: {
           title: "Dopasuj",
           body: "Przeciągnij klejnot na sąsiednie pole. Ułóż trzy w jednym kolorze, a wieża tego koloru napełni się energią. Dłuższy rząd, więcej energii. Dopasowuj kolor, który nadciąga.",
-          alt: `Ekran bitwy w grze ${gemfire.name}: cztery wieże na murze nad planszą z klejnotami strzelają do szkieletów i szlamów w lochu.`,
         },
         power: {
           title: "Wzmocnij",
           body: "Za klejnoty kupisz mocniejsze wieże, a zębatka upuszczona przez najeźdźcę ulepszy jedną w trakcie walki. Garnki ognia, leczenie i doładowania odwracają złą falę, a pełną wieżę można dotknąć, by wystrzelić wszystko naraz.",
-          alt: "Rząd ulepszonych wież świeci na murze, a niżej na planszy rozbłyska łańcuch czerwonych klejnotów-serc.",
         },
         defend: {
           title: "Obroń",
-          body: "Najeźdźcy schodzą ze wzgórza w czasie rzeczywistym. Strzał boli najbardziej, gdy trafi najeźdźcę we własnym kolorze. Przepuść ich, a rozbiją mur. Utrzymaj go, a królestwo urośnie.",
-          alt: "Izometryczna wyspa rośnie od ogrodzonej działki do pełnego zamku, a przygląda się temu żabi towarzysz w koronie.",
+          body: "Najeźdźcy schodzą ze wzgórza w czasie rzeczywistym. Strzał boli najbardziej, gdy trafia najeźdźcę w swoim kolorze. Przepuść ich, a zburzą twój mur.",
         },
       },
     },
     arsenal: {
-      kicker: "Arsenał",
-      title: rich("Dwadzieścia wież. ", { hl: "Każda po pięć gwiazdek." }),
-      body: "Każdą wieżę kupuje się dla danego koloru i ulepsza do pięciu gwiazdek. Pierwsze dziesięć kosztuje monety. Kolejne dziesięć kosztuje klejnoty, a każda z nich to dorosła wersja wieży, którą już znasz.",
-      art: "Trzy wieże, zielona, czerwona i cyjanowa, na szarych cokołach, każda strzela płomiennym pociskiem.",
-      tier1: "Poziom I",
-      tier1Sub: "za monety",
-      tier2: "Poziom II",
-      tier2Sub: "za klejnoty",
+      title: rich("Trzydzieści wież. ", { hl: "Wystawiasz cztery." }),
+      body: "Każda wieża robi coś innego: podpala, spowalnia, ogłusza, przeskakuje. Kupujesz je osobno dla każdego koloru i ulepszasz do pięciu gwiazdek. Ostatnie dziesięć jest legendarnych: nie mają koloru i strzelają do wszystkiego.",
       kit: "Plecak",
       charms: "Amulety na planszy",
       charmNotes: {
@@ -209,60 +172,14 @@ const pl: Dictionary = {
       },
     },
     campaign: {
-      kicker: "Kampania",
-      title: rich("Trzy fronty. ", { hl: "Potem długa noc." }),
-      body: "Trzydzieści ręcznie budowanych oblężeń w trzech rozdziałach, każdy z własnym wrogiem i własnym bossem u bram. Obok nich stoi Nieskończona Warta: fale bez końca i miejsce w rankingu za to, jak długo wytrwasz.",
-      chapter: (n: number) => `Rozdział ${n}`,
-      sieges: (n: number) => plural(n, "oblężenie", "oblężenia", "oblężeń"),
-      taglines: {
-        thornwatch: "Karm wieże. Utrzymaj linię.",
-        broodmarch: "Coś wykluwa się na bagnach.",
-        barrowfell: "Umarli nie zatrzymują się pod murem.",
-      },
-      atTheGate: "U bram",
-      infinite: "Tryb nieskończony",
-      endlessPoints: [
-        "Walka nigdy się nie kończy.",
-        "Z każdą falą wrogowie są silniejsi.",
-        "Wywalcz swoje miejsce w rankingu.",
-      ],
+      title: rich("Szesnaście rozdziałów. ", { hl: "A potem fale bez końca." }),
+      body: "Każdy rozdział ma własną mapę, własnych najeźdźców i własnych bossów u bram. A gdy masz ochotę na grę bez linii mety, czekają jeszcze dwa tryby.",
     },
-    kingdom: {
-      kicker: "Między oblężeniami",
-      title: rich("Zbuduj ", { hl: "królestwo." }),
-      body: "Monety zdobyte na murach wydaje się za nimi. Kup ziemię, zamień ogrodzoną działkę w zamek i rozstaw domy, sale, mury i ogrody na polu kafelków, jak tylko chcesz. Każdy element można obrócić w cztery strony. Nie ma dwóch takich samych królestw.",
-      art: "Zbuduj królestwo: wyspa rośnie od pustej, ogrodzonej działki przez warsztat i wieżę obronną aż do pełnego zamku z wieżami krytymi czerwoną dachówką.",
-      lands: "Dziewięć krain",
-      landList: [
-        "Ognisko",
-        "Wschodnia Łąka",
-        "Zachodnia Kotlina",
-        "Południowy Brzeg",
-        "Północne Rubieże",
-        "Pole Świtu",
-        "Pole Zmierzchu",
-        "Cichy Brzeg",
-        "Daleki Taras",
-      ],
-      leagues: "Dziewięć lig",
-      leagueList: [
-        "Sadzonki",
-        "Zarośla",
-        "Kotliny",
-        "Łąki",
-        "Sady",
-        "Sanktuaria",
-        "Dzikie Bory",
-        "Mokradła",
-        "Prastary Las",
-      ],
-      companions: "Towarzysze",
-      companionsTitle: "Trzydziestu jeden przyjaciół, po jednym naraz.",
-      companionsBody:
-        "Monarcha jest z tobą od pierwszego oblężenia. Resztę poznajesz, gdy twoje królestwo rośnie, a ten, którego wybierzesz, reprezentuje cię w rankingu.",
+    companions: {
+      title: "Trzydziestu jeden przyjaciół, po jednym naraz.",
+      body: "Monarch jest z tobą od pierwszej bitwy. Pozostali dołączają w trakcie gry, a wybrany przez ciebie towarzysz reprezentuje cię w rankingach.",
     },
     promises: {
-      kicker: "Uczciwa gra",
       title: rich("Sześć rzeczy, których ", { hl: "nie zrobimy." }),
       list: {
         ads: {
@@ -292,7 +209,6 @@ const pl: Dictionary = {
       },
     },
     faq: {
-      kicker: "Pytania",
       title: rich("Krótkie ", { hl: "odpowiedzi." }),
       body: rich(
         "Dłuższe, a także te o zakupach i kontach, są na ",
@@ -318,7 +234,7 @@ const pl: Dictionary = {
         },
         {
           q: "Czy gra jest bezpieczna dla dzieci?",
-          a: "Nie ma czatu, wiadomości ani sposobu, by gracze się ze sobą kontaktowali. Inny gracz może zobaczyć tylko wybrane przez ciebie imię i towarzysza oraz wynik twojego królestwa, a wszystko to ukryjesz jednym dotknięciem.",
+          a: "Nie ma czatu ani wiadomości i gracze nie mogą się ze sobą kontaktować. Inny gracz może zobaczyć tylko wybrane przez ciebie imię i towarzysza oraz twoje wyniki w rankingach, a wszystko to ukryjesz jednym stuknięciem.",
         },
       ],
     },
@@ -334,127 +250,60 @@ const pl: Dictionary = {
     ogAlt: `${beatBash.name}: logo gry obok neonowej wieży, po której stopniach skacze świecąca kostka.`,
     hero: {
       body: "Wieża obraca się o jeden stopień na każdy bit. Stuknij, a twoja kostka podskoczy i wyląduje dokładnie jeden bit później na stopniu, który znajdzie się przed nią, a to lądowanie zagra kolejną nutę utworu. Trafiaj w rytm, a to ty tworzysz muzykę. Każdy utwór zaczyna się spokojnie i przyspiesza etap po etapie, aż w końcu fruniesz.",
-      chips: ["Darmowa", "Android 8.0+", "iOS 15+", "Sterowanie jednym stuknięciem", "Bez żyć", "Oryginalna muzyka"],
+      chips: ["Darmowa", "Android 8.0+", "Sterowanie jednym stuknięciem", "Bez żyć", "Oryginalna muzyka"],
       stats: ["poziomów", "światy", "BPM na szczycie", "żyć do stracenia"],
-      shotAlt: `${beatBash.name}, Starlight Spire: kostka ląduje skokiem Flawless na neonowej wieży, na dole combo 40 z mnożnikiem x3.`,
-      bannerAlt: `Grafika z gry ${beatBash.name}: masywne żółto-białe logo gry obok neonowej wieży, po której kolorowych stopniach skacze świecąca kostka.`,
     },
     play: {
-      kicker: "Jak się gra",
       title: rich("Stuknij. Wyląduj. ", { hl: "Graj muzykę." }),
       body: "Jeden palec, jeden bit i utwór, który brzmi tak dobrze, jak dobrze grasz.",
       steps: {
         tap: {
           title: "Stuknij, by skoczyć",
           body: "Każde stuknięcie to skok, który ląduje jeden bit później na stopniu, jaki wieża obróciła przed tobą. Stuknij jeszcze raz w powietrzu, by przeskoczyć lukę. Wejdziesz w zbyt wysoki stopień albo spadniesz z krawędzi, a podejście się kończy.",
-          alt: "Crescendo: kostka skacze w górę wieży ze złotego światła.",
         },
         beat: {
           title: "Ląduj w rytm",
           body: "Wyląduj o włos od bitu, by zdobyć PERFECT, albo w samym jego środku, by zdobyć FLAWLESS. Każde lądowanie gra kolejną nutę utworu, zaplanowaną co do próbki, więc idealne podejście brzmi dokładnie jak nagranie.",
-          alt: "Breakneck: lądowanie Flawless na wieży Tesli w elektrycznej burzy.",
         },
         combo: {
           title: "Buduj combo",
           body: "Kolejne trafienia Perfect wspinają się po drabinie combo: OVERDRIVE, HYPERDRIVE, STARBURST i SUPERNOVA, mnożąc twój wynik aż do x5, a smuga za twoją kostką rośnie z każdym poziomem. Dociągnij do 250, a pasek zapłonie tęczą.",
-          alt: "Phantom Drift: combo 83 z mnożnikiem x4, STARBURST, na mrocznej wieży phonku.",
         },
       },
     },
     levels: {
-      kicker: "Poziomy",
-      title: rich("Trzy światy. ", { hl: "Jeden rytm." }),
-      body: "Każdy poziom ma własny utwór, własną wieżę i własne niebo, a każdy utwór przyspiesza, gdy się wspinasz: od spokojnego początku do 200 BPM, a potem do 210 i 220 dla tych, którzy wciąż stoją.",
+      title: rich("Czterdzieści pięć poziomów. ", { hl: "Wciśnij play." }),
+      body: "Każdy poziom ma własny utwór, własny wygląd i własną historię, a tempo rośnie razem z tobą aż do 240 BPM. Stuknij okładkę, żeby posłuchać trzydziestu sekund.",
       worlds: {
-        helix: "Helix Tower",
-        sunset: "Sunset Drive",
-        vertigo: "Vertigo",
+        helix: "Wspinaj się po wieży, która obraca się w rytm muzyki, stopień na bit, dopóki dasz radę.",
+        skyway: "Biegnij drogą przez niebo. Omijaj przeszkody przesunięciem palca i zbieraj po drodze melodię.",
       },
-      items: {
-        starlightSpire: {
-          body: "Pierwsza neonowa wspinaczka, od której wszystko się zaczyna.",
-          alt: "Starlight Spire: neonowa kryształowa wieża ze świecącymi kolorowymi stopniami.",
-        },
-        phantomDrift: {
-          body: "Mroczny drift phonk z wrzeszczącymi 808, a luki są wszędzie.",
-          alt: "Phantom Drift: chromowana wieża w fioletowym mieście nocą.",
-        },
-        bassquake: {
-          body: "Wieża z głośników, których membrany pulsują z basem.",
-          alt: "Bassquake: kolumna głośników ze stopniami z kufrów na wzmacniacze, świecąca na zielono.",
-        },
-        breakneck: {
-          body: "Drum & bass w elektrycznej burzy. Pioruny uderzają na dropach.",
-          alt: "Breakneck: wieża Tesli rażona piorunem.",
-        },
-        crescendo: {
-          body: "Graj na fortepianie przez podróż z nieba do piekła w trzynastu rozdziałach.",
-          alt: "Crescendo: słup złotego światła wznoszący się ponad chmury.",
-        },
-        odyssey: {
-          body: "Bądź doboszem wojennym w przygodzie złożonej z trzynastu rozdziałów.",
-          alt: "Odyssey: wieża z wojennych bębnów nad polem bitwy pełnym sztandarów.",
-        },
-        ironheart: {
-          body: "Mechaniczny reaktor, którego zębatki tykają, a tłoki uderzają w rytm.",
-          alt: "Ironheart: fabryczna wieża z zębatek i dźwigarów nad roztopionym ogniem.",
-        },
-        jackpot: {
-          body: "Kasynowa wieża z żetonów, bębnów automatów i wirującej ruletki.",
-          alt: "Jackpot: wieża z żetonów do pokera i jednorękich bandytów w neonowym Vegas.",
-        },
-        jadeSerpent: {
-          body: "Plemienny dżunglowy drum & bass w świątyni oplecionej kamiennym wężem.",
-          alt: "Jade Serpent: omszała wieża świątyni opleciona kamiennym wężem obok wodospadu.",
-        },
-        leviathan: {
-          body: "Wznieś się z rowu oceanicznego ku powierzchni, gdy na dropach napierają morskie potwory.",
-          alt: "Leviathan: wieża z kościanego kręgosłupa w głębinach, świecąca bioluminescencją.",
-        },
-        kaleidofunk: {
-          body: "Funk z lat 70., w którym wszystko na wieży tańczy nowy ruch na każdym dropie.",
-          alt: "Kaleidofunk: funkowa wieża z kulami dyskotekowymi i głośnikami pod olbrzymią kulą disco.",
-        },
-        sunsetDrive: {
-          body: "Pędź synthwave'ową autostradą, przeskakując kolce i luki w rytm.",
-          alt: "Sunset Drive: neonowy tor biegnący ku synthwave'owemu słońcu.",
-        },
-        gravityRiot: {
-          body: "Ręcznie zbudowany poziom, w którym skaczesz, latasz i odwracasz grawitację w rytm.",
-          alt: "Gravity Riot: świecąca smuga fali wijąca się między różowymi kolcami nad neonowym miastem.",
-        },
-      },
-      more: "Poziomów jest więcej niż te, a nowe pobierają się, gdy się ukazują, bez aktualizowania aplikacji.",
+      listen: "Posłuchaj",
+      stop: "Zatrzymaj",
     },
     mastery: {
-      kicker: "Mistrzostwo",
       title: rich("Łatwo zacząć. ", { hl: "Trudno opanować." }),
       body: "Podejście nigdy nie kończy się ekranem porażki, tylko wynikiem do pobicia. A dla graczy, którzy żyją rytmem, jest o co walczyć.",
       items: [
         {
-          badge: "S++",
           title: "Oceny i flow",
           body: "Każde podejście dostaje ocenę od D do S++ za celność. Łącz trafienia Flawless w jednym nieprzerwanym combo, by wejść w stan flow, od 1 aż do 6.",
         },
         {
-          badge: "#1",
           title: "Rankingi",
           body: "Tygodniowy i ogólny ranking dla każdego poziomu, a do tego ranking łączny ze wszystkich. Wybierz własny pseudonim i zobacz, gdzie jesteś.",
         },
         {
-          badge: "119",
           title: "Osiągnięcia",
-          body: "Odznaki w pięciu rzadkościach, tytuły do noszenia w rankingach, cotygodniowe zadania i liga, która płaci klejnotami. Niektóre z nich zdobędzie tylko garstka graczy.",
+          body: "Odznaki w sześciu rzadkościach, tytuły do noszenia w rankingach, cotygodniowe zadania i liga, która płaci klejnotami. Niektóre z nich zdobędzie tylko garstka graczy.",
         },
         {
-          badge: "26",
           title: "Skórki kostki",
           body: "Zmień swoją kostkę w kość do gry, galaktykę, burzę w pudełku, kostkę, której warstwy naprawdę się obracają, i nie tylko. Każda skórka działa na każdym poziomie.",
         },
       ],
     },
     promises: {
-      kicker: "Uczciwa gra",
       title: rich("Zbudowana ", { hl: "na rytmie." }),
       list: {
         lives: {
@@ -484,7 +333,6 @@ const pl: Dictionary = {
       },
     },
     faq: {
-      kicker: "Pytania",
       title: rich("Krótkie ", { hl: "odpowiedzi." }),
       body: rich(
         "Dłuższe, a także te o zakupach i kontach, znajdziesz na ",
@@ -520,7 +368,7 @@ const pl: Dictionary = {
     },
     getIt: {
       kicker: "Pobierz grę",
-      free: "Za darmo na Androida i iOS.",
+      free: "Za darmo na Androida.",
     },
   },
 };

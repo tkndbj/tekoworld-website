@@ -9,59 +9,45 @@ import type { Locale } from "@/i18n/locales";
 const gameText = {
   "en": {
     "chapters": {
-      "thornwatch": {
-        "name": "Thornwatch",
-        "boss": "THE WARLORD",
-        "levels": [
-          "First Watch",
-          "The Ironward",
-          "Stonewatch",
-          "Thornhollow",
-          "The Warlord's Gate",
-          "Bramble Run",
-          "Ashenfield",
-          "Black March",
-          "The Long Siege",
-          "Last Light"
-        ]
-      },
-      "broodmarch": {
-        "name": "Broodmarch",
-        "boss": "THE BLIGHTCALLER",
-        "levels": [
-          "First Brood",
-          "Hollowshell",
-          "Mirewalk",
-          "Spinecrest",
-          "Blightfen",
-          "Stillmire",
-          "Thornbrood",
-          "Gloamfield",
-          "Deepmire",
-          "Broodheart"
-        ]
-      },
-      "barrowfell": {
-        "name": "Barrowfell",
-        "boss": "THE GRAVEMAW",
-        "levels": [
-          "First Bone",
-          "Pale Row",
-          "Shieldwall",
-          "Scytheway",
-          "Hollow Grave",
-          "Boneyard",
-          "Dead March",
-          "Lichgate",
-          "Long Barrow",
-          "Barrowheart"
-        ]
-      }
+      "thornwatch": "Thornwatch",
+      "broodmarch": "Broodmarch",
+      "barrowfell": "Barrowfell",
+      "ashenhold": "Ashenhold",
+      "thundercrag": "Thundercrag",
+      "dustcrown": "Dustcrown",
+      "bonereach": "Bonereach",
+      "cloudkeep": "Cloudkeep",
+      "cogspire": "Cogspire",
+      "windwreck": "Windwreck",
+      "neonhaven": "Neonhaven",
+      "ironbastion": "Ironbastion",
+      "wyrmforge": "Wyrmforge",
+      "rustwaste": "Rustwaste",
+      "cinderworks": "Cinderworks",
+      "anchorhold": "Anchorhold"
+    },
+    "bosses": {
+      "gorgon": "THE GORGON",
+      "sunlord": "THE SUNLORD",
+      "thunder": "THE THUNDERER",
+      "snare": "SHACKLER",
+      "colossus": "THE COLOSSUS",
+      "clad": "IRONCLAD",
+      "caller": "THE BONECALLER"
     },
     "endless": {
       "name": "The Endless Watch",
       "tagline": "The waves never stop. Hold as long as you can."
     },
+    "shuffle": {
+      "name": "The Shuffle Watch",
+      "tagline": "Your own loadout, a new hand of upgrades every run. Hold as long as you can."
+    },
+    "tiers": [
+      "TIER I",
+      "TIER II",
+      "LEGENDARY"
+    ],
     "turrets": {
       "bolt": {
         "name": "Bolt",
@@ -69,7 +55,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Siphon",
-        "note": "Gets fuel back on every kill."
+        "note": "Each kill gives back 20% of a shot's fuel."
       },
       "beacon": {
         "name": "Beacon",
@@ -77,7 +63,7 @@ const gameText = {
       },
       "ember": {
         "name": "Ember",
-        "note": "Sets the target on fire for 3s."
+        "note": "Burns the target for 3s, 30% damage each second."
       },
       "rime": {
         "name": "Rime",
@@ -93,11 +79,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lance",
-        "note": "Every 5th shot hits the whole lane."
+        "note": "Every 5th shot hits its whole lane for 80% damage."
       },
       "mortar": {
         "name": "Mortar",
-        "note": "Hits everything next to the target."
+        "note": "Also hits raiders next to the target for 40% damage."
       },
       "spark": {
         "name": "Spark",
@@ -105,15 +91,15 @@ const gameText = {
       },
       "leech": {
         "name": "Leech",
-        "note": "Gets double fuel back on every kill."
+        "note": "Each kill gives back 40% of a shot's fuel."
       },
       "lighthouse": {
         "name": "Lighthouse",
-        "note": "Hits 2 more raiders."
+        "note": "Jumps to 2 more raiders for 60% damage."
       },
       "pyre": {
         "name": "Pyre",
-        "note": "Sets the target on fire for 4s. Burns twice as hot."
+        "note": "Burns the target for 4s, 60% damage each second."
       },
       "glacier": {
         "name": "Glacier",
@@ -121,7 +107,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Breaker",
-        "note": "Ignores armour. Double damage to armoured raiders."
+        "note": "Ignores armour. +100% damage to armoured raiders."
       },
       "spectrum": {
         "name": "Spectrum",
@@ -129,19 +115,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Harpoon",
-        "note": "Every 4th shot hits the whole lane, at full power."
+        "note": "Every 4th shot hits its whole lane for 100% damage."
       },
       "howitzer": {
         "name": "Howitzer",
-        "note": "Hits everything next to the target, harder."
+        "note": "Also hits raiders next to the target for 70% damage."
       },
       "arcstorm": {
         "name": "Arcstorm",
-        "note": "Hits 3 more raiders, harder."
+        "note": "Jumps to 3 more raiders for 80% damage."
       },
       "apex": {
         "name": "Apex",
-        "note": "Hits 3 more raiders at full power."
+        "note": "Jumps to 3 more raiders for 100% damage."
+      },
+      "ricochet": {
+        "name": "Ricochet",
+        "note": "Jumps to 5 more raiders for 140% damage."
+      },
+      "tempest": {
+        "name": "Tempest",
+        "note": "Jumps to 4 more raiders for 120% damage."
+      },
+      "wellspring": {
+        "name": "Wellspring",
+        "note": "Each kill gives back 70% of a shot's fuel."
+      },
+      "sunderer": {
+        "name": "Sunderer",
+        "note": "Ignores armour. +160% damage to armoured raiders."
+      },
+      "stasis": {
+        "name": "Stasis",
+        "note": "Stops the target dead for 1.4s."
+      },
+      "pyroclast": {
+        "name": "Pyroclast",
+        "note": "Burns the target for 6s, 120% damage each second."
+      },
+      "permafrost": {
+        "name": "Permafrost",
+        "note": "Slows the target by 80% for 4s."
+      },
+      "starfall": {
+        "name": "Starfall",
+        "note": "Also hits raiders within 2 squares for 120% damage."
+      },
+      "railgun": {
+        "name": "Railgun",
+        "note": "Every 3rd shot hits its whole lane for 160% damage."
+      },
+      "eclipse": {
+        "name": "Eclipse",
+        "note": "Jumps to 6 more raiders for 160% damage."
       }
     },
     "kit": {
@@ -159,7 +185,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Stormcall",
-        "note": "Lightning strikes every raider on the hill. It will not fell a boss."
+        "note": "Hits up to 5 enemies, or 60% if higher. Always includes bosses, but cannot kill them."
+      },
+      "wall": {
+        "name": "Wall",
+        "note": "Raises a wall across the hill for a few seconds. Raiders behind it cannot pass. A boss walks on."
+      },
+      "gravityhole": {
+        "name": "Gravity Hole",
+        "note": "Drags every raider on the hill into one spot, holds them there, then lets them go slowed. A boss will not budge."
+      },
+      "revive": {
+        "name": "Revive",
+        "note": "Brings a fallen turret back at full health, shielded from every hit for a few seconds."
       }
     },
     "charms": {
@@ -167,39 +205,39 @@ const gameText = {
       "lance": "THE LANCE",
       "stormglass": "THE STORMGLASS"
     },
-    "companions": [
-      "Monarch",
-      "Cinder",
-      "Timber",
-      "Sorrel",
-      "Sprocket",
-      "Peep",
-      "Thistle",
-      "Gourd",
-      "Puff",
-      "Clementine",
-      "Plum",
-      "Frond",
-      "Button",
-      "Shell",
-      "Dewdrop",
-      "Flit",
-      "Toadstool",
-      "Quill",
-      "Olive",
-      "Indigo",
-      "Tadpole",
-      "Pebble",
-      "Saffron",
-      "Coral",
-      "Rust",
-      "Fizz",
-      "Marrow",
-      "Bramble",
-      "Wisp",
-      "Boulder",
-      "Thorn"
-    ],
+    "companions": {
+      "monarch": "Monarch",
+      "cinder": "Cinder",
+      "timber": "Timber",
+      "sorrel": "Sorrel",
+      "sprocket": "Sprocket",
+      "peep": "Peep",
+      "thistle": "Thistle",
+      "gourd": "Gourd",
+      "puff": "Puff",
+      "clementine": "Clementine",
+      "plum": "Plum",
+      "frond": "Frond",
+      "button": "Button",
+      "shell": "Shell",
+      "dewdrop": "Dewdrop",
+      "flit": "Flit",
+      "toadstool": "Toadstool",
+      "quill": "Quill",
+      "olive": "Olive",
+      "indigo": "Indigo",
+      "tadpole": "Tadpole",
+      "pebble": "Pebble",
+      "saffron": "Saffron",
+      "coral": "Coral",
+      "rust": "Rust",
+      "fizz": "Fizz",
+      "marrow": "Marrow",
+      "bramble": "Bramble",
+      "wisp": "Wisp",
+      "boulder": "Boulder",
+      "thorn": "Thorn"
+    },
     "labels": {
       "deleteAccount": "Delete account",
       "deleteEverything": "Delete everything",
@@ -211,59 +249,45 @@ const gameText = {
   },
   "es": {
     "chapters": {
-      "thornwatch": {
-        "name": "Guardia de Espinas",
-        "boss": "EL CAUDILLO",
-        "levels": [
-          "Primera guardia",
-          "La guardia de hierro",
-          "Guardia de piedra",
-          "Hondonada de espinas",
-          "La puerta del caudillo",
-          "Carrera de zarzas",
-          "Campo de ceniza",
-          "Marcha negra",
-          "El largo asedio",
-          "Última luz"
-        ]
-      },
-      "broodmarch": {
-        "name": "Marcha de la camada",
-        "boss": "EL INVOCADOR DE PLAGAS",
-        "levels": [
-          "Primera camada",
-          "Caparazón hueco",
-          "Paso de la ciénaga",
-          "Cresta de púas",
-          "Pantano marchito",
-          "Ciénaga quieta",
-          "Camada de espinas",
-          "Campo del crepúsculo",
-          "Ciénaga profunda",
-          "Corazón de la camada"
-        ]
-      },
-      "barrowfell": {
-        "name": "Colina de túmulos",
-        "boss": "LA FAUCE DE LA TUMBA",
-        "levels": [
-          "Primer hueso",
-          "Fila pálida",
-          "Muro de escudos",
-          "Senda de la guadaña",
-          "Tumba hueca",
-          "Osario",
-          "Marcha de los muertos",
-          "Puerta del liche",
-          "Túmulo largo",
-          "Corazón del túmulo"
-        ]
-      }
+      "thornwatch": "Guardia de Espinas",
+      "broodmarch": "Marcha de la camada",
+      "barrowfell": "Colina de túmulos",
+      "ashenhold": "Fortaleza de ceniza",
+      "thundercrag": "Risco del trueno",
+      "dustcrown": "Corona de polvo",
+      "bonereach": "Tierra de huesos",
+      "cloudkeep": "Fortaleza de nubes",
+      "cogspire": "Aguja de engranajes",
+      "windwreck": "Naufragio del viento",
+      "neonhaven": "Refugio de neón",
+      "ironbastion": "Bastión de hierro",
+      "wyrmforge": "Forja del dragón",
+      "rustwaste": "Páramo oxidado",
+      "cinderworks": "Fundición de ceniza",
+      "anchorhold": "Bastión del ancla"
+    },
+    "bosses": {
+      "gorgon": "LA GORGONA",
+      "sunlord": "EL SEÑOR DEL SOL",
+      "thunder": "EL TRONADOR",
+      "snare": "ENCADENADOR",
+      "colossus": "EL COLOSO",
+      "clad": "ACORAZADO",
+      "caller": "EL INVOCADOR DE HUESOS"
     },
     "endless": {
       "name": "La Guardia Infinita",
       "tagline": "Las oleadas nunca paran. Aguanta todo lo que puedas."
     },
+    "shuffle": {
+      "name": "La Guardia Barajada",
+      "tagline": "Tu propio equipo y una mano de mejoras nueva en cada partida. Resiste todo lo que puedas."
+    },
+    "tiers": [
+      "NIVEL I",
+      "NIVEL II",
+      "LEGENDARIA"
+    ],
     "turrets": {
       "bolt": {
         "name": "Rayo",
@@ -271,7 +295,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Sifón",
-        "note": "Recupera energía con cada baja."
+        "note": "Cada baja devuelve el 20% de la energía de un disparo."
       },
       "beacon": {
         "name": "Faro",
@@ -279,7 +303,7 @@ const gameText = {
       },
       "ember": {
         "name": "Brasa",
-        "note": "Prende fuego al objetivo durante 3 s."
+        "note": "Quema al objetivo durante 3 s: 30% de daño por segundo."
       },
       "rime": {
         "name": "Escarcha",
@@ -295,11 +319,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lanza",
-        "note": "Cada 5.º disparo alcanza todo el carril."
+        "note": "Cada 5.º disparo barre el carril con un 80% de daño."
       },
       "mortar": {
         "name": "Mortero",
-        "note": "Alcanza todo lo que rodea al objetivo."
+        "note": "También golpea a los invasores junto al objetivo con un 40% de daño."
       },
       "spark": {
         "name": "Chispa",
@@ -307,15 +331,15 @@ const gameText = {
       },
       "leech": {
         "name": "Sanguijuela",
-        "note": "Recupera el doble de energía con cada baja."
+        "note": "Cada baja devuelve el 40% de la energía de un disparo."
       },
       "lighthouse": {
         "name": "Faro mayor",
-        "note": "Alcanza a 2 invasores más."
+        "note": "Salta a 2 invasores más con un 60% de daño."
       },
       "pyre": {
         "name": "Hoguera",
-        "note": "Prende fuego al objetivo durante 4 s. Quema el doble."
+        "note": "Quema al objetivo durante 4 s: 60% de daño por segundo."
       },
       "glacier": {
         "name": "Glaciar",
@@ -323,7 +347,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Rompedor",
-        "note": "Ignora la armadura. Doble daño a invasores con armadura."
+        "note": "Ignora la armadura. +100% de daño a invasores con armadura."
       },
       "spectrum": {
         "name": "Espectro",
@@ -331,19 +355,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Arpón",
-        "note": "Cada 4.º disparo alcanza todo el carril, con toda su potencia."
+        "note": "Cada 4.º disparo barre el carril con un 100% de daño."
       },
       "howitzer": {
         "name": "Obús",
-        "note": "Alcanza todo lo que rodea al objetivo, con más fuerza."
+        "note": "También golpea a los invasores junto al objetivo con un 70% de daño."
       },
       "arcstorm": {
         "name": "Tormenta de arcos",
-        "note": "Alcanza a 3 invasores más, con más fuerza."
+        "note": "Salta a 3 invasores más con un 80% de daño."
       },
       "apex": {
         "name": "Cima",
-        "note": "Alcanza a 3 invasores más con toda su potencia."
+        "note": "Salta a 3 invasores más con un 100% de daño."
+      },
+      "ricochet": {
+        "name": "Rebote",
+        "note": "Salta a 5 invasores más con un 140% de daño."
+      },
+      "tempest": {
+        "name": "Tempestad",
+        "note": "Salta a 4 invasores más con un 120% de daño."
+      },
+      "wellspring": {
+        "name": "Manantial",
+        "note": "Cada baja devuelve el 70% de la energía de un disparo."
+      },
+      "sunderer": {
+        "name": "Destrozador",
+        "note": "Ignora la armadura. +160% de daño a invasores con armadura."
+      },
+      "stasis": {
+        "name": "Estasis",
+        "note": "Detiene en seco al objetivo durante 1,4 s."
+      },
+      "pyroclast": {
+        "name": "Piroclasto",
+        "note": "Quema al objetivo durante 6 s: 120% de daño por segundo."
+      },
+      "permafrost": {
+        "name": "Permahielo",
+        "note": "Ralentiza al objetivo un 80% durante 4 s."
+      },
+      "starfall": {
+        "name": "Lluvia de estrellas",
+        "note": "Golpea también a 2 casillas a la redonda: 120% de daño."
+      },
+      "railgun": {
+        "name": "Cañón de riel",
+        "note": "Cada 3.º disparo barre el carril con un 160% de daño."
+      },
+      "eclipse": {
+        "name": "Eclipse",
+        "note": "Salta a 6 invasores más con un 160% de daño."
       }
     },
     "kit": {
@@ -361,7 +425,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Llamada de tormenta",
-        "note": "Un rayo golpea a todos los invasores de la colina. No derriba a un jefe."
+        "note": "Golpea hasta a 5 enemigos, o al 60 % si son más. Siempre incluye a los jefes, sin matarlos."
+      },
+      "wall": {
+        "name": "Muro",
+        "note": "Levanta un muro a lo ancho de la colina durante unos segundos. Los invasores de detrás no pueden pasar. Un jefe sigue andando."
+      },
+      "gravityhole": {
+        "name": "Agujero de gravedad",
+        "note": "Atrae a todos los invasores de la colina a un punto, los retiene y luego los suelta más lentos. Un jefe no se mueve."
+      },
+      "revive": {
+        "name": "Revivir",
+        "note": "Devuelve una torre caída con toda su vida, protegida de todo golpe durante unos segundos."
       }
     },
     "charms": {
@@ -369,39 +445,39 @@ const gameText = {
       "lance": "LA LANZA",
       "stormglass": "EL VIDRIO DE TORMENTA"
     },
-    "companions": [
-      "Monarca",
-      "Ceniza",
-      "Madero",
-      "Acedera",
-      "Piñón",
-      "Pío",
-      "Cardo",
-      "Calabaza",
-      "Pompón",
-      "Clementina",
-      "Ciruela",
-      "Fronda",
-      "Botón",
-      "Concha",
-      "Rocío",
-      "Revoloteo",
-      "Seta",
-      "Pluma",
-      "Oliva",
-      "Índigo",
-      "Renacuajo",
-      "Guijarro",
-      "Azafrán",
-      "Coral",
-      "Óxido",
-      "Burbuja",
-      "Calabacín",
-      "Zarza",
-      "Chispita",
-      "Peñasco",
-      "Espina"
-    ],
+    "companions": {
+      "monarch": "Monarca",
+      "cinder": "Ceniza",
+      "timber": "Madero",
+      "sorrel": "Acedera",
+      "sprocket": "Piñón",
+      "peep": "Pío",
+      "thistle": "Cardo",
+      "gourd": "Calabaza",
+      "puff": "Pompón",
+      "clementine": "Clementina",
+      "plum": "Ciruela",
+      "frond": "Fronda",
+      "button": "Botón",
+      "shell": "Concha",
+      "dewdrop": "Rocío",
+      "flit": "Revoloteo",
+      "toadstool": "Seta",
+      "quill": "Pluma",
+      "olive": "Oliva",
+      "indigo": "Índigo",
+      "tadpole": "Renacuajo",
+      "pebble": "Guijarro",
+      "saffron": "Azafrán",
+      "coral": "Coral",
+      "rust": "Óxido",
+      "fizz": "Burbuja",
+      "marrow": "Calabacín",
+      "bramble": "Zarza",
+      "wisp": "Chispita",
+      "boulder": "Peñasco",
+      "thorn": "Espina"
+    },
     "labels": {
       "deleteAccount": "Eliminar cuenta",
       "deleteEverything": "Eliminarlo todo",
@@ -413,59 +489,45 @@ const gameText = {
   },
   "pt": {
     "chapters": {
-      "thornwatch": {
-        "name": "Vigia dos Espinhos",
-        "boss": "O SENHOR DA GUERRA",
-        "levels": [
-          "Primeira vigia",
-          "A guarda de ferro",
-          "Vigia de pedra",
-          "Vale dos espinhos",
-          "O portão do senhor da guerra",
-          "Corrida dos espinhos",
-          "Campo de cinzas",
-          "Marcha negra",
-          "O longo cerco",
-          "Última luz"
-        ]
-      },
-      "broodmarch": {
-        "name": "Marcha da ninhada",
-        "boss": "O INVOCADOR DA PRAGA",
-        "levels": [
-          "Primeira ninhada",
-          "Casca oca",
-          "Trilha do lamaçal",
-          "Crista de espinhos",
-          "Pântano da praga",
-          "Lamaçal parado",
-          "Ninhada de espinhos",
-          "Campo do crepúsculo",
-          "Lamaçal fundo",
-          "Coração da ninhada"
-        ]
-      },
-      "barrowfell": {
-        "name": "Colina dos túmulos",
-        "boss": "A BOCA DA COVA",
-        "levels": [
-          "Primeiro osso",
-          "Fileira pálida",
-          "Muralha de escudos",
-          "Caminho da foice",
-          "Cova oca",
-          "Ossário",
-          "Marcha dos mortos",
-          "Portão do lich",
-          "Túmulo comprido",
-          "Coração do túmulo"
-        ]
-      }
+      "thornwatch": "Vigia dos Espinhos",
+      "broodmarch": "Marcha da ninhada",
+      "barrowfell": "Colina dos túmulos",
+      "ashenhold": "Fortaleza de cinzas",
+      "thundercrag": "Penhasco do trovão",
+      "dustcrown": "Coroa de poeira",
+      "bonereach": "Terra dos ossos",
+      "cloudkeep": "Fortaleza das nuvens",
+      "cogspire": "Torre das engrenagens",
+      "windwreck": "Naufrágio do vento",
+      "neonhaven": "Refúgio neon",
+      "ironbastion": "Bastião de Ferro",
+      "wyrmforge": "Forja do Dragão",
+      "rustwaste": "Ermo Enferrujado",
+      "cinderworks": "Fundição das Cinzas",
+      "anchorhold": "Bastião da Âncora"
+    },
+    "bosses": {
+      "gorgon": "A GÓRGONA",
+      "sunlord": "O SENHOR DO SOL",
+      "thunder": "O TROVEJANTE",
+      "snare": "ACORRENTADOR",
+      "colossus": "O COLOSSO",
+      "clad": "ENCOURAÇADO",
+      "caller": "O INVOCADOR DE OSSOS"
     },
     "endless": {
       "name": "A Vigília Infinita",
       "tagline": "As ondas nunca param. Aguente o máximo que puder."
     },
+    "shuffle": {
+      "name": "A Vigília Embaralhada",
+      "tagline": "Seu próprio equipamento e uma mão de melhorias nova a cada partida. Resista o máximo que puder."
+    },
+    "tiers": [
+      "NÍVEL I",
+      "NÍVEL II",
+      "LENDÁRIA"
+    ],
     "turrets": {
       "bolt": {
         "name": "Raio",
@@ -473,7 +535,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Sifão",
-        "note": "Recupera energia a cada abate."
+        "note": "Cada abate devolve 20% da energia de um tiro."
       },
       "beacon": {
         "name": "Farol",
@@ -481,7 +543,7 @@ const gameText = {
       },
       "ember": {
         "name": "Brasa",
-        "note": "Põe fogo no alvo por 3 s."
+        "note": "Queima o alvo por 3 s: 30% de dano por segundo."
       },
       "rime": {
         "name": "Geada",
@@ -497,11 +559,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lança",
-        "note": "A cada 5 tiros, um atinge a pista toda."
+        "note": "A cada 5 tiros, um atinge a pista toda com 80% de dano."
       },
       "mortar": {
         "name": "Morteiro",
-        "note": "Atinge tudo em volta do alvo."
+        "note": "Também atinge os invasores ao lado do alvo com 40% de dano."
       },
       "spark": {
         "name": "Faísca",
@@ -509,15 +571,15 @@ const gameText = {
       },
       "leech": {
         "name": "Sanguessuga",
-        "note": "Recupera o dobro de energia a cada abate."
+        "note": "Cada abate devolve 40% da energia de um tiro."
       },
       "lighthouse": {
         "name": "Grande farol",
-        "note": "Atinge mais 2 invasores."
+        "note": "Salta para mais 2 invasores com 60% de dano."
       },
       "pyre": {
         "name": "Fogueira",
-        "note": "Põe fogo no alvo por 4 s. Queima duas vezes mais forte."
+        "note": "Queima o alvo por 4 s: 60% de dano por segundo."
       },
       "glacier": {
         "name": "Geleira",
@@ -525,7 +587,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Quebrador",
-        "note": "Ignora armadura. Dano dobrado em invasores com armadura."
+        "note": "Ignora armadura. +100% de dano em invasores com armadura."
       },
       "spectrum": {
         "name": "Espectro",
@@ -533,19 +595,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Arpão",
-        "note": "A cada 4 tiros, um atinge a pista toda com força total."
+        "note": "A cada 4 tiros, um atinge a pista toda com 100% de dano."
       },
       "howitzer": {
         "name": "Obus",
-        "note": "Atinge tudo em volta do alvo, com mais força."
+        "note": "Também atinge os invasores ao lado do alvo com 70% de dano."
       },
       "arcstorm": {
         "name": "Tempestade de arcos",
-        "note": "Atinge mais 3 invasores, com mais força."
+        "note": "Salta para mais 3 invasores com 80% de dano."
       },
       "apex": {
         "name": "Ápice",
-        "note": "Atinge mais 3 invasores com força total."
+        "note": "Salta para mais 3 invasores com 100% de dano."
+      },
+      "ricochet": {
+        "name": "Ricochete",
+        "note": "Salta para mais 5 invasores com 140% de dano."
+      },
+      "tempest": {
+        "name": "Tormenta",
+        "note": "Salta para mais 4 invasores com 120% de dano."
+      },
+      "wellspring": {
+        "name": "Nascente",
+        "note": "Cada abate devolve 70% da energia de um tiro."
+      },
+      "sunderer": {
+        "name": "Destruidor",
+        "note": "Ignora armadura. +160% de dano em invasores com armadura."
+      },
+      "stasis": {
+        "name": "Estase",
+        "note": "Paralisa o alvo por 1,4 s."
+      },
+      "pyroclast": {
+        "name": "Piroclasto",
+        "note": "Queima o alvo por 6 s: 120% de dano por segundo."
+      },
+      "permafrost": {
+        "name": "Pergelissolo",
+        "note": "Deixa o alvo 80% mais lento por 4 s."
+      },
+      "starfall": {
+        "name": "Chuva de estrelas",
+        "note": "Também atinge invasores a até 2 casas com 120% de dano."
+      },
+      "railgun": {
+        "name": "Canhão elétrico",
+        "note": "A cada 3 tiros, um atinge a pista toda com 160% de dano."
+      },
+      "eclipse": {
+        "name": "Eclipse",
+        "note": "Salta para mais 6 invasores com 160% de dano."
       }
     },
     "kit": {
@@ -563,7 +665,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Chamado da tempestade",
-        "note": "Um raio atinge todos os invasores da colina. Não derruba um chefe."
+        "note": "Atinge até 5 inimigos, ou 60% se for mais. Sempre inclui os chefes, sem matá-los."
+      },
+      "wall": {
+        "name": "Muralha",
+        "note": "Ergue uma muralha de lado a lado da colina por alguns segundos. Os invasores atrás dela não passam. Um chefe segue em frente."
+      },
+      "gravityhole": {
+        "name": "Buraco gravitacional",
+        "note": "Puxa todos os invasores da colina para um ponto, segura lá e depois solta mais lentos. Um chefe não se mexe."
+      },
+      "revive": {
+        "name": "Reviver",
+        "note": "Traz de volta uma torre caída com a vida cheia, protegida de todo golpe por alguns segundos."
       }
     },
     "charms": {
@@ -571,39 +685,39 @@ const gameText = {
       "lance": "A LANÇA",
       "stormglass": "O VIDRO DA TEMPESTADE"
     },
-    "companions": [
-      "Monarca",
-      "Cinza",
-      "Tora",
-      "Azedinha",
-      "Pinhão",
-      "Piu",
-      "Cardo",
-      "Cabaça",
-      "Pompom",
-      "Clementina",
-      "Ameixa",
-      "Folhinha",
-      "Botão",
-      "Concha",
-      "Orvalho",
-      "Voo",
-      "Cogumelo",
-      "Pena",
-      "Oliva",
-      "Índigo",
-      "Girino",
-      "Pedrinha",
-      "Açafrão",
-      "Coral",
-      "Ferrugem",
-      "Bolha",
-      "Abobrinha",
-      "Espinho",
-      "Faísca",
-      "Pedregulho",
-      "Espinho-agudo"
-    ],
+    "companions": {
+      "monarch": "Monarca",
+      "cinder": "Cinza",
+      "timber": "Tora",
+      "sorrel": "Azedinha",
+      "sprocket": "Pinhão",
+      "peep": "Piu",
+      "thistle": "Cardo",
+      "gourd": "Cabaça",
+      "puff": "Pompom",
+      "clementine": "Clementina",
+      "plum": "Ameixa",
+      "frond": "Folhinha",
+      "button": "Botão",
+      "shell": "Concha",
+      "dewdrop": "Orvalho",
+      "flit": "Voo",
+      "toadstool": "Cogumelo",
+      "quill": "Pena",
+      "olive": "Oliva",
+      "indigo": "Índigo",
+      "tadpole": "Girino",
+      "pebble": "Pedrinha",
+      "saffron": "Açafrão",
+      "coral": "Coral",
+      "rust": "Ferrugem",
+      "fizz": "Bolha",
+      "marrow": "Abobrinha",
+      "bramble": "Espinho",
+      "wisp": "Faísca",
+      "boulder": "Pedregulho",
+      "thorn": "Espinho-agudo"
+    },
     "labels": {
       "deleteAccount": "Excluir conta",
       "deleteEverything": "Excluir tudo",
@@ -615,59 +729,45 @@ const gameText = {
   },
   "fr": {
     "chapters": {
-      "thornwatch": {
-        "name": "Garde-Épine",
-        "boss": "LE CHEF DE GUERRE",
-        "levels": [
-          "Première garde",
-          "La garde de fer",
-          "Garde de pierre",
-          "Creux des épines",
-          "La porte du chef de guerre",
-          "Course des ronces",
-          "Champ de cendres",
-          "Marche noire",
-          "Le long siège",
-          "Dernière lueur"
-        ]
-      },
-      "broodmarch": {
-        "name": "Marche de la couvée",
-        "boss": "L'INVOCATEUR DE FLÉAUX",
-        "levels": [
-          "Première couvée",
-          "Carapace creuse",
-          "Sentier du bourbier",
-          "Crête épineuse",
-          "Marais maudit",
-          "Bourbier immobile",
-          "Couvée d'épines",
-          "Champ du crépuscule",
-          "Bourbier profond",
-          "Cœur de la couvée"
-        ]
-      },
-      "barrowfell": {
-        "name": "Colline des tertres",
-        "boss": "LA GUEULE DU TOMBEAU",
-        "levels": [
-          "Premier os",
-          "Rangée pâle",
-          "Mur de boucliers",
-          "Chemin de la faux",
-          "Tombe creuse",
-          "Ossuaire",
-          "Marche des morts",
-          "Porte de la liche",
-          "Long tertre",
-          "Cœur du tertre"
-        ]
-      }
+      "thornwatch": "Garde-Épine",
+      "broodmarch": "Marche de la couvée",
+      "barrowfell": "Colline des tertres",
+      "ashenhold": "Fort des cendres",
+      "thundercrag": "Pic du tonnerre",
+      "dustcrown": "Couronne de poussière",
+      "bonereach": "Terre des os",
+      "cloudkeep": "Fort des nuages",
+      "cogspire": "Flèche des rouages",
+      "windwreck": "Épave du vent",
+      "neonhaven": "Havre de néon",
+      "ironbastion": "Bastion de fer",
+      "wyrmforge": "Forge du dragon",
+      "rustwaste": "Friche rouillée",
+      "cinderworks": "Fonderie des cendres",
+      "anchorhold": "Fort de l'ancre"
+    },
+    "bosses": {
+      "gorgon": "LA GORGONE",
+      "sunlord": "LE SEIGNEUR SOLEIL",
+      "thunder": "LE TONNANT",
+      "snare": "L'ENCHAÎNEUR",
+      "colossus": "LE COLOSSE",
+      "clad": "LE CUIRASSÉ",
+      "caller": "L'INVOCATEUR D'OS"
     },
     "endless": {
       "name": "La Garde Sans Fin",
       "tagline": "Les vagues ne s'arrêtent jamais. Tiens le plus longtemps possible."
     },
+    "shuffle": {
+      "name": "La Garde Mêlée",
+      "tagline": "Ton propre équipement et une nouvelle main d'améliorations à chaque partie. Tiens aussi longtemps que possible."
+    },
+    "tiers": [
+      "RANG I",
+      "RANG II",
+      "LÉGENDAIRE"
+    ],
     "turrets": {
       "bolt": {
         "name": "Carreau",
@@ -675,7 +775,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Siphon",
-        "note": "Récupère de l'énergie à chaque ennemi abattu."
+        "note": "Chaque ennemi abattu rend 20 % de l'énergie d'un tir."
       },
       "beacon": {
         "name": "Balise",
@@ -683,7 +783,7 @@ const gameText = {
       },
       "ember": {
         "name": "Braise",
-        "note": "Met le feu à la cible pendant 3 s."
+        "note": "Brûle la cible pendant 3 s : 30 % des dégâts par seconde."
       },
       "rime": {
         "name": "Givre",
@@ -699,11 +799,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lance",
-        "note": "Un tir sur 5 touche toute la voie."
+        "note": "Un tir sur 5 touche toute la voie, à 80 % des dégâts."
       },
       "mortar": {
         "name": "Mortier",
-        "note": "Touche tout ce qui entoure la cible."
+        "note": "Touche aussi les pillards à côté de la cible, à 40 % des dégâts."
       },
       "spark": {
         "name": "Étincelle",
@@ -711,15 +811,15 @@ const gameText = {
       },
       "leech": {
         "name": "Sangsue",
-        "note": "Récupère le double d'énergie à chaque ennemi abattu."
+        "note": "Chaque ennemi abattu rend 40 % de l'énergie d'un tir."
       },
       "lighthouse": {
         "name": "Phare",
-        "note": "Touche 2 pillards de plus."
+        "note": "Saute sur 2 pillards de plus, à 60 % des dégâts."
       },
       "pyre": {
         "name": "Bûcher",
-        "note": "Met le feu à la cible pendant 4 s. Brûle deux fois plus fort."
+        "note": "Brûle la cible pendant 4 s : 60 % des dégâts par seconde."
       },
       "glacier": {
         "name": "Glacier",
@@ -727,7 +827,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Briseur",
-        "note": "Ignore l'armure. Dégâts doublés sur les pillards en armure."
+        "note": "Ignore l'armure. +100 % de dégâts sur les pillards en armure."
       },
       "spectrum": {
         "name": "Spectre",
@@ -735,19 +835,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Harpon",
-        "note": "Un tir sur 4 touche toute la voie, à pleine puissance."
+        "note": "Un tir sur 4 touche toute la voie, à 100 % des dégâts."
       },
       "howitzer": {
         "name": "Obusier",
-        "note": "Touche tout ce qui entoure la cible, plus fort."
+        "note": "Touche aussi les pillards à côté de la cible, à 70 % des dégâts."
       },
       "arcstorm": {
         "name": "Tempête d'arcs",
-        "note": "Touche 3 pillards de plus, plus fort."
+        "note": "Saute sur 3 pillards de plus, à 80 % des dégâts."
       },
       "apex": {
         "name": "Apogée",
-        "note": "Touche 3 pillards de plus à pleine puissance."
+        "note": "Saute sur 3 pillards de plus, à 100 % des dégâts."
+      },
+      "ricochet": {
+        "name": "Ricochet",
+        "note": "Saute sur 5 pillards de plus, à 140 % des dégâts."
+      },
+      "tempest": {
+        "name": "Tempête",
+        "note": "Saute sur 4 pillards de plus, à 120 % des dégâts."
+      },
+      "wellspring": {
+        "name": "Source",
+        "note": "Chaque ennemi abattu rend 70 % de l'énergie d'un tir."
+      },
+      "sunderer": {
+        "name": "Pourfendeur",
+        "note": "Ignore l'armure. +160 % de dégâts sur les pillards en armure."
+      },
+      "stasis": {
+        "name": "Stase",
+        "note": "Fige la cible pendant 1,4 s."
+      },
+      "pyroclast": {
+        "name": "Pyroclaste",
+        "note": "Brûle la cible pendant 6 s : 120 % des dégâts par seconde."
+      },
+      "permafrost": {
+        "name": "Permafrost",
+        "note": "Ralentit la cible de 80 % pendant 4 s."
+      },
+      "starfall": {
+        "name": "Pluie d'étoiles",
+        "note": "Touche aussi les pillards à 2 cases, à 120 % des dégâts."
+      },
+      "railgun": {
+        "name": "Canon électrique",
+        "note": "Un tir sur 3 touche toute la voie, à 160 % des dégâts."
+      },
+      "eclipse": {
+        "name": "Éclipse",
+        "note": "Saute sur 6 pillards de plus, à 160 % des dégâts."
       }
     },
     "kit": {
@@ -765,7 +905,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Appel de l'orage",
-        "note": "La foudre frappe tous les pillards de la colline. Elle n'abat pas un boss."
+        "note": "Frappe jusqu'à 5 ennemis, ou 60 % si ce nombre est supérieur. Inclut toujours les boss sans les tuer."
+      },
+      "wall": {
+        "name": "Rempart",
+        "note": "Dresse un rempart sur toute la largeur de la colline pendant quelques secondes. Les pillards derrière ne passent pas. Un boss avance quand même."
+      },
+      "gravityhole": {
+        "name": "Trou gravitationnel",
+        "note": "Attire tous les pillards de la colline en un point, les y retient, puis les relâche ralentis. Un boss ne bouge pas."
+      },
+      "revive": {
+        "name": "Résurrection",
+        "note": "Relève une tourelle tombée avec toute sa vie, protégée de chaque coup pendant quelques secondes."
       }
     },
     "charms": {
@@ -773,39 +925,39 @@ const gameText = {
       "lance": "LA LANCE",
       "stormglass": "LE VERRE D'ORAGE"
     },
-    "companions": [
-      "Monarque",
-      "Cendre",
-      "Rondin",
-      "Oseille",
-      "Pignon",
-      "Piou",
-      "Chardon",
-      "Gourde",
-      "Pompon",
-      "Clémentine",
-      "Prune",
-      "Fougère",
-      "Bouton",
-      "Coquille",
-      "Rosée",
-      "Vif",
-      "Champignon",
-      "Plume",
-      "Olive",
-      "Indigo",
-      "Têtard",
-      "Caillou",
-      "Safran",
-      "Corail",
-      "Rouille",
-      "Bulle",
-      "Courgette",
-      "Ronce",
-      "Lueur",
-      "Rocher",
-      "Épine"
-    ],
+    "companions": {
+      "monarch": "Monarque",
+      "cinder": "Cendre",
+      "timber": "Rondin",
+      "sorrel": "Oseille",
+      "sprocket": "Pignon",
+      "peep": "Piou",
+      "thistle": "Chardon",
+      "gourd": "Gourde",
+      "puff": "Pompon",
+      "clementine": "Clémentine",
+      "plum": "Prune",
+      "frond": "Fougère",
+      "button": "Bouton",
+      "shell": "Coquille",
+      "dewdrop": "Rosée",
+      "flit": "Vif",
+      "toadstool": "Champignon",
+      "quill": "Plume",
+      "olive": "Olive",
+      "indigo": "Indigo",
+      "tadpole": "Têtard",
+      "pebble": "Caillou",
+      "saffron": "Safran",
+      "coral": "Corail",
+      "rust": "Rouille",
+      "fizz": "Bulle",
+      "marrow": "Courgette",
+      "bramble": "Ronce",
+      "wisp": "Lueur",
+      "boulder": "Rocher",
+      "thorn": "Épine"
+    },
     "labels": {
       "deleteAccount": "Supprimer le compte",
       "deleteEverything": "Tout supprimer",
@@ -817,59 +969,45 @@ const gameText = {
   },
   "de": {
     "chapters": {
-      "thornwatch": {
-        "name": "Dornenwacht",
-        "boss": "DER KRIEGSHERR",
-        "levels": [
-          "Erste Wacht",
-          "Die Eisenwacht",
-          "Steinwacht",
-          "Dornensenke",
-          "Das Tor des Kriegsherrn",
-          "Dornenlauf",
-          "Aschenfeld",
-          "Schwarzer Marsch",
-          "Die lange Belagerung",
-          "Letztes Licht"
-        ]
-      },
-      "broodmarch": {
-        "name": "Brutmarsch",
-        "boss": "DER FÄULNISRUFER",
-        "levels": [
-          "Erste Brut",
-          "Hohle Schale",
-          "Sumpfpfad",
-          "Stachelkamm",
-          "Fäulnismoor",
-          "Stiller Sumpf",
-          "Dornenbrut",
-          "Dämmerfeld",
-          "Tiefer Sumpf",
-          "Brutherz"
-        ]
-      },
-      "barrowfell": {
-        "name": "Hügelgrab",
-        "boss": "DER GRABSCHLUND",
-        "levels": [
-          "Erster Knochen",
-          "Bleiche Reihe",
-          "Schildwall",
-          "Sensenweg",
-          "Hohles Grab",
-          "Knochenhof",
-          "Totenmarsch",
-          "Lichtor",
-          "Langgrab",
-          "Grabherz"
-        ]
-      }
+      "thornwatch": "Dornenwacht",
+      "broodmarch": "Brutmarsch",
+      "barrowfell": "Hügelgrab",
+      "ashenhold": "Aschenfeste",
+      "thundercrag": "Donnerklippe",
+      "dustcrown": "Staubkrone",
+      "bonereach": "Knochenland",
+      "cloudkeep": "Wolkenfeste",
+      "cogspire": "Zahnradturm",
+      "windwreck": "Windwrack",
+      "neonhaven": "Neonhafen",
+      "ironbastion": "Eisenbastion",
+      "wyrmforge": "Drachenschmiede",
+      "rustwaste": "Rostödnis",
+      "cinderworks": "Aschenhütte",
+      "anchorhold": "Ankerfeste"
+    },
+    "bosses": {
+      "gorgon": "DIE GORGONE",
+      "sunlord": "DER SONNENFÜRST",
+      "thunder": "DER DONNERER",
+      "snare": "DER FESSLER",
+      "colossus": "DER KOLOSS",
+      "clad": "DER GEPANZERTE",
+      "caller": "DER KNOCHENRUFER"
     },
     "endless": {
       "name": "Die Endlose Wacht",
       "tagline": "Die Wellen hören nie auf. Halte durch, so lange du kannst."
     },
+    "shuffle": {
+      "name": "Die Gemischte Wacht",
+      "tagline": "Deine eigene Aufstellung und bei jedem Lauf eine neue Hand an Verbesserungen. Halte so lange du kannst."
+    },
+    "tiers": [
+      "STUFE I",
+      "STUFE II",
+      "LEGENDÄR"
+    ],
     "turrets": {
       "bolt": {
         "name": "Bolzen",
@@ -877,7 +1015,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Siphon",
-        "note": "Bekommt bei jedem Besiegten Energie zurück."
+        "note": "Pro Besiegtem kommen 20 % Schussenergie zurück."
       },
       "beacon": {
         "name": "Leuchtfeuer",
@@ -885,7 +1023,7 @@ const gameText = {
       },
       "ember": {
         "name": "Glut",
-        "note": "Setzt das Ziel 3 s lang in Brand."
+        "note": "Verbrennt das Ziel 3 s lang: 30 % Schaden pro Sekunde."
       },
       "rime": {
         "name": "Raureif",
@@ -901,11 +1039,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lanze",
-        "note": "Jeder 5. Schuss trifft die ganze Bahn."
+        "note": "Jeder 5. Schuss trifft die ganze Bahn mit 80 % Schaden."
       },
       "mortar": {
         "name": "Mörser",
-        "note": "Trifft alles rund ums Ziel."
+        "note": "Trifft auch Plünderer neben dem Ziel mit 40 % Schaden."
       },
       "spark": {
         "name": "Funke",
@@ -913,15 +1051,15 @@ const gameText = {
       },
       "leech": {
         "name": "Egel",
-        "note": "Bekommt bei jedem Besiegten doppelte Energie zurück."
+        "note": "Pro Besiegtem kommen 40 % Schussenergie zurück."
       },
       "lighthouse": {
         "name": "Leuchtturm",
-        "note": "Trifft 2 weitere Plünderer."
+        "note": "Springt auf 2 weitere Plünderer über, mit 60 % Schaden."
       },
       "pyre": {
         "name": "Scheiterhaufen",
-        "note": "Setzt das Ziel 4 s lang in Brand. Brennt doppelt so heiß."
+        "note": "Verbrennt das Ziel 4 s lang: 60 % Schaden pro Sekunde."
       },
       "glacier": {
         "name": "Gletscher",
@@ -929,7 +1067,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Brecher",
-        "note": "Ignoriert Rüstung. Doppelter Schaden an gepanzerten Plünderern."
+        "note": "Ignoriert Rüstung. +100 % Schaden an gepanzerten Plünderern."
       },
       "spectrum": {
         "name": "Spektrum",
@@ -937,19 +1075,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Harpune",
-        "note": "Jeder 4. Schuss trifft die ganze Bahn mit voller Kraft."
+        "note": "Jeder 4. Schuss trifft die ganze Bahn mit 100 % Schaden."
       },
       "howitzer": {
         "name": "Haubitze",
-        "note": "Trifft alles rund ums Ziel, stärker."
+        "note": "Trifft auch Plünderer neben dem Ziel mit 70 % Schaden."
       },
       "arcstorm": {
         "name": "Bogensturm",
-        "note": "Trifft 3 weitere Plünderer, stärker."
+        "note": "Springt auf 3 weitere Plünderer über, mit 80 % Schaden."
       },
       "apex": {
         "name": "Gipfel",
-        "note": "Trifft 3 weitere Plünderer mit voller Kraft."
+        "note": "Springt auf 3 weitere Plünderer über, mit 100 % Schaden."
+      },
+      "ricochet": {
+        "name": "Abpraller",
+        "note": "Springt auf 5 weitere Plünderer über, mit 140 % Schaden."
+      },
+      "tempest": {
+        "name": "Unwetter",
+        "note": "Springt auf 4 weitere Plünderer über, mit 120 % Schaden."
+      },
+      "wellspring": {
+        "name": "Born",
+        "note": "Pro Besiegtem kommen 70 % Schussenergie zurück."
+      },
+      "sunderer": {
+        "name": "Zertrümmerer",
+        "note": "Ignoriert Rüstung. +160 % Schaden an gepanzerten Plünderern."
+      },
+      "stasis": {
+        "name": "Stase",
+        "note": "Hält das Ziel 1,4 s lang komplett an."
+      },
+      "pyroclast": {
+        "name": "Pyroklast",
+        "note": "Verbrennt das Ziel 6 s lang: 120 % Schaden pro Sekunde."
+      },
+      "permafrost": {
+        "name": "Permafrost",
+        "note": "Verlangsamt das Ziel 4 s lang um 80 %."
+      },
+      "starfall": {
+        "name": "Sternenfall",
+        "note": "Trifft auch Plünderer bis 2 Felder weit mit 120 % Schaden."
+      },
+      "railgun": {
+        "name": "Schienenkanone",
+        "note": "Jeder 3. Schuss trifft die ganze Bahn mit 160 % Schaden."
+      },
+      "eclipse": {
+        "name": "Finsternis",
+        "note": "Springt auf 6 weitere Plünderer über, mit 160 % Schaden."
       }
     },
     "kit": {
@@ -967,7 +1145,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Sturmruf",
-        "note": "Ein Blitz trifft jeden Plünderer auf dem Hügel. Einen Boss fällt er nicht."
+        "note": "Trifft bis zu 5 Gegner oder 60 %, falls höher. Bosse sind immer dabei und überleben."
+      },
+      "wall": {
+        "name": "Mauer",
+        "note": "Errichtet für ein paar Sekunden eine Mauer quer über den Hügel. Plünderer dahinter kommen nicht vorbei. Ein Boss läuft weiter."
+      },
+      "gravityhole": {
+        "name": "Schwerkraftloch",
+        "note": "Zieht alle Plünderer auf dem Hügel an einen Punkt, hält sie dort fest und lässt sie dann verlangsamt frei. Ein Boss rührt sich nicht."
+      },
+      "revive": {
+        "name": "Wiederbeleben",
+        "note": "Holt einen gefallenen Turm mit voller Gesundheit zurück, ein paar Sekunden lang vor jedem Treffer geschützt."
       }
     },
     "charms": {
@@ -975,39 +1165,39 @@ const gameText = {
       "lance": "DIE LANZE",
       "stormglass": "DAS STURMGLAS"
     },
-    "companions": [
-      "Monarch",
-      "Glut",
-      "Holzklotz",
-      "Sauerampfer",
-      "Zahnrädchen",
-      "Piep",
-      "Distel",
-      "Kürbis",
-      "Puschel",
-      "Clementine",
-      "Pflaume",
-      "Farn",
-      "Knopf",
-      "Muschel",
-      "Tautropfen",
-      "Flitzer",
-      "Fliegenpilz",
-      "Feder",
-      "Olive",
-      "Indigo",
-      "Kaulquappe",
-      "Kiesel",
-      "Safran",
-      "Koralle",
-      "Rost",
-      "Sprudel",
-      "Zucchini",
-      "Brombeere",
-      "Irrlicht",
-      "Brocken",
-      "Dorn"
-    ],
+    "companions": {
+      "monarch": "Monarch",
+      "cinder": "Glut",
+      "timber": "Holzklotz",
+      "sorrel": "Sauerampfer",
+      "sprocket": "Zahnrädchen",
+      "peep": "Piep",
+      "thistle": "Distel",
+      "gourd": "Kürbis",
+      "puff": "Puschel",
+      "clementine": "Clementine",
+      "plum": "Pflaume",
+      "frond": "Farn",
+      "button": "Knopf",
+      "shell": "Muschel",
+      "dewdrop": "Tautropfen",
+      "flit": "Flitzer",
+      "toadstool": "Fliegenpilz",
+      "quill": "Feder",
+      "olive": "Olive",
+      "indigo": "Indigo",
+      "tadpole": "Kaulquappe",
+      "pebble": "Kiesel",
+      "saffron": "Safran",
+      "coral": "Koralle",
+      "rust": "Rost",
+      "fizz": "Sprudel",
+      "marrow": "Zucchini",
+      "bramble": "Brombeere",
+      "wisp": "Irrlicht",
+      "boulder": "Brocken",
+      "thorn": "Dorn"
+    },
     "labels": {
       "deleteAccount": "Konto löschen",
       "deleteEverything": "Alles löschen",
@@ -1019,59 +1209,45 @@ const gameText = {
   },
   "it": {
     "chapters": {
-      "thornwatch": {
-        "name": "Guardia di Spine",
-        "boss": "IL CONDOTTIERO",
-        "levels": [
-          "Prima guardia",
-          "La guardia di ferro",
-          "Guardia di pietra",
-          "Conca delle spine",
-          "La porta del condottiero",
-          "Corsa dei rovi",
-          "Campo di cenere",
-          "Marcia nera",
-          "Il lungo assedio",
-          "Ultima luce"
-        ]
-      },
-      "broodmarch": {
-        "name": "Marcia della covata",
-        "boss": "L'EVOCATORE DELLA PIAGA",
-        "levels": [
-          "Prima covata",
-          "Guscio vuoto",
-          "Sentiero del pantano",
-          "Cresta di aculei",
-          "Palude della piaga",
-          "Pantano immobile",
-          "Covata di spine",
-          "Campo del crepuscolo",
-          "Pantano profondo",
-          "Cuore della covata"
-        ]
-      },
-      "barrowfell": {
-        "name": "Colle dei tumuli",
-        "boss": "LE FAUCI DELLA TOMBA",
-        "levels": [
-          "Primo osso",
-          "Fila pallida",
-          "Muro di scudi",
-          "Via della falce",
-          "Tomba vuota",
-          "Ossario",
-          "Marcia dei morti",
-          "Porta del lich",
-          "Tumulo lungo",
-          "Cuore del tumulo"
-        ]
-      }
+      "thornwatch": "Guardia di Spine",
+      "broodmarch": "Marcia della covata",
+      "barrowfell": "Colle dei tumuli",
+      "ashenhold": "Rocca di cenere",
+      "thundercrag": "Rupe del tuono",
+      "dustcrown": "Corona di polvere",
+      "bonereach": "Terra delle ossa",
+      "cloudkeep": "Rocca delle nuvole",
+      "cogspire": "Guglia degli ingranaggi",
+      "windwreck": "Relitto del vento",
+      "neonhaven": "Rifugio al neon",
+      "ironbastion": "Bastione di ferro",
+      "wyrmforge": "Fucina del drago",
+      "rustwaste": "Landa arrugginita",
+      "cinderworks": "Fonderia di cenere",
+      "anchorhold": "Rocca dell'ancora"
+    },
+    "bosses": {
+      "gorgon": "LA GORGONE",
+      "sunlord": "IL SIGNORE DEL SOLE",
+      "thunder": "IL TONANTE",
+      "snare": "L'INCATENATORE",
+      "colossus": "IL COLOSSO",
+      "clad": "IL CORAZZATO",
+      "caller": "L'EVOCATORE DI OSSA"
     },
     "endless": {
       "name": "La Veglia Infinita",
       "tagline": "Le ondate non finiscono mai. Resisti più che puoi."
     },
+    "shuffle": {
+      "name": "La Veglia Mescolata",
+      "tagline": "Il tuo schieramento e una mano di potenziamenti nuova a ogni partita. Resisti più che puoi."
+    },
+    "tiers": [
+      "GRADO I",
+      "GRADO II",
+      "LEGGENDARIA"
+    ],
     "turrets": {
       "bolt": {
         "name": "Dardo",
@@ -1079,7 +1255,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Sifone",
-        "note": "Recupera energia a ogni nemico abbattuto."
+        "note": "Ogni abbattuto rende il 20% dell'energia di un colpo."
       },
       "beacon": {
         "name": "Segnale",
@@ -1087,7 +1263,7 @@ const gameText = {
       },
       "ember": {
         "name": "Brace",
-        "note": "Dà fuoco al bersaglio per 3 s."
+        "note": "Brucia il bersaglio per 3 s: 30% dei danni al secondo."
       },
       "rime": {
         "name": "Brina",
@@ -1103,11 +1279,11 @@ const gameText = {
       },
       "lance": {
         "name": "Lancia",
-        "note": "Un colpo su 5 colpisce tutta la corsia."
+        "note": "Un colpo su 5 colpisce tutta la corsia con il 80% dei danni."
       },
       "mortar": {
         "name": "Mortaio",
-        "note": "Colpisce tutto intorno al bersaglio."
+        "note": "Colpisce anche i predoni accanto al bersaglio con il 40% dei danni."
       },
       "spark": {
         "name": "Scintilla",
@@ -1115,15 +1291,15 @@ const gameText = {
       },
       "leech": {
         "name": "Sanguisuga",
-        "note": "Recupera il doppio dell'energia a ogni nemico abbattuto."
+        "note": "Ogni abbattuto rende il 40% dell'energia di un colpo."
       },
       "lighthouse": {
         "name": "Faro",
-        "note": "Colpisce altri 2 predoni."
+        "note": "Salta su altri 2 predoni con il 60% dei danni."
       },
       "pyre": {
         "name": "Rogo",
-        "note": "Dà fuoco al bersaglio per 4 s. Brucia il doppio."
+        "note": "Brucia il bersaglio per 4 s: 60% dei danni al secondo."
       },
       "glacier": {
         "name": "Ghiacciaio",
@@ -1131,7 +1307,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Spaccatore",
-        "note": "Ignora l'armatura. Danni doppi ai predoni corazzati."
+        "note": "Ignora l'armatura. +100% di danni ai predoni corazzati."
       },
       "spectrum": {
         "name": "Spettro",
@@ -1139,19 +1315,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Arpione",
-        "note": "Un colpo su 4 colpisce tutta la corsia, a piena potenza."
+        "note": "Un colpo su 4 colpisce tutta la corsia con il 100% dei danni."
       },
       "howitzer": {
         "name": "Obice",
-        "note": "Colpisce tutto intorno al bersaglio, più forte."
+        "note": "Colpisce anche i predoni accanto al bersaglio con il 70% dei danni."
       },
       "arcstorm": {
         "name": "Tempesta d'archi",
-        "note": "Colpisce altri 3 predoni, più forte."
+        "note": "Salta su altri 3 predoni con il 80% dei danni."
       },
       "apex": {
         "name": "Apice",
-        "note": "Colpisce altri 3 predoni a piena potenza."
+        "note": "Salta su altri 3 predoni con il 100% dei danni."
+      },
+      "ricochet": {
+        "name": "Rimbalzo",
+        "note": "Salta su altri 5 predoni con il 140% dei danni."
+      },
+      "tempest": {
+        "name": "Burrasca",
+        "note": "Salta su altri 4 predoni con il 120% dei danni."
+      },
+      "wellspring": {
+        "name": "Sorgente",
+        "note": "Ogni abbattuto rende il 70% dell'energia di un colpo."
+      },
+      "sunderer": {
+        "name": "Frantumatore",
+        "note": "Ignora l'armatura. +160% di danni ai predoni corazzati."
+      },
+      "stasis": {
+        "name": "Stasi",
+        "note": "Blocca del tutto il bersaglio per 1,4 s."
+      },
+      "pyroclast": {
+        "name": "Piroclasto",
+        "note": "Brucia il bersaglio per 6 s: 120% dei danni al secondo."
+      },
+      "permafrost": {
+        "name": "Permafrost",
+        "note": "Rallenta il bersaglio dell'80% per 4 s."
+      },
+      "starfall": {
+        "name": "Pioggia di stelle",
+        "note": "Colpisce anche entro 2 caselle con il 120% dei danni."
+      },
+      "railgun": {
+        "name": "Cannone a rotaia",
+        "note": "Un colpo su 3 colpisce tutta la corsia con il 160% dei danni."
+      },
+      "eclipse": {
+        "name": "Eclissi",
+        "note": "Salta su altri 6 predoni con il 160% dei danni."
       }
     },
     "kit": {
@@ -1169,7 +1385,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Richiamo della tempesta",
-        "note": "Un fulmine colpisce ogni predone sulla collina. Non abbatte un boss."
+        "note": "Colpisce fino a 5 nemici, o il 60% se maggiore. Include sempre i boss, senza ucciderli."
+      },
+      "wall": {
+        "name": "Muro",
+        "note": "Alza un muro per tutta la larghezza della collina per qualche secondo. I predoni dietro non passano. Un boss avanza comunque."
+      },
+      "gravityhole": {
+        "name": "Buco gravitazionale",
+        "note": "Trascina tutti i predoni della collina in un punto, li trattiene, poi li lascia andare rallentati. Un boss non si muove."
+      },
+      "revive": {
+        "name": "Rianima",
+        "note": "Rimette in piedi una torretta caduta con tutta la vita, protetta da ogni colpo per qualche secondo."
       }
     },
     "charms": {
@@ -1177,39 +1405,39 @@ const gameText = {
       "lance": "LA LANCIA",
       "stormglass": "IL VETRO DELLA TEMPESTA"
     },
-    "companions": [
-      "Monarca",
-      "Cenere",
-      "Ceppo",
-      "Acetosa",
-      "Pignone",
-      "Pio",
-      "Cardo",
-      "Zucca",
-      "Pompon",
-      "Clementina",
-      "Prugna",
-      "Fronda",
-      "Bottone",
-      "Conchiglia",
-      "Rugiada",
-      "Svolazzo",
-      "Fungo",
-      "Piuma",
-      "Oliva",
-      "Indaco",
-      "Girino",
-      "Sassolino",
-      "Zafferano",
-      "Corallo",
-      "Ruggine",
-      "Bollicina",
-      "Zucchina",
-      "Rovo",
-      "Fuocherello",
-      "Masso",
-      "Spina"
-    ],
+    "companions": {
+      "monarch": "Monarca",
+      "cinder": "Cenere",
+      "timber": "Ceppo",
+      "sorrel": "Acetosa",
+      "sprocket": "Pignone",
+      "peep": "Pio",
+      "thistle": "Cardo",
+      "gourd": "Zucca",
+      "puff": "Pompon",
+      "clementine": "Clementina",
+      "plum": "Prugna",
+      "frond": "Fronda",
+      "button": "Bottone",
+      "shell": "Conchiglia",
+      "dewdrop": "Rugiada",
+      "flit": "Svolazzo",
+      "toadstool": "Fungo",
+      "quill": "Piuma",
+      "olive": "Oliva",
+      "indigo": "Indaco",
+      "tadpole": "Girino",
+      "pebble": "Sassolino",
+      "saffron": "Zafferano",
+      "coral": "Corallo",
+      "rust": "Ruggine",
+      "fizz": "Bollicina",
+      "marrow": "Zucchina",
+      "bramble": "Rovo",
+      "wisp": "Fuocherello",
+      "boulder": "Masso",
+      "thorn": "Spina"
+    },
     "labels": {
       "deleteAccount": "Elimina account",
       "deleteEverything": "Elimina tutto",
@@ -1221,59 +1449,45 @@ const gameText = {
   },
   "tr": {
     "chapters": {
-      "thornwatch": {
-        "name": "Diken Nöbeti",
-        "boss": "SAVAŞ BEYİ",
-        "levels": [
-          "İlk Nöbet",
-          "Demir Nöbet",
-          "Taş Nöbet",
-          "Diken Çukuru",
-          "Savaş Beyinin Kapısı",
-          "Böğürtlen Koşusu",
-          "Kül Tarlası",
-          "Kara Yürüyüş",
-          "Uzun Kuşatma",
-          "Son Işık"
-        ]
-      },
-      "broodmarch": {
-        "name": "Sürü Yürüyüşü",
-        "boss": "ÇÜRÜME ÇAĞIRICISI",
-        "levels": [
-          "İlk Sürü",
-          "Boş Kabuk",
-          "Bataklık Yolu",
-          "Dikenli Sırt",
-          "Çürük Bataklık",
-          "Durgun Bataklık",
-          "Diken Sürüsü",
-          "Akşam Tarlası",
-          "Derin Bataklık",
-          "Sürü Kalbi"
-        ]
-      },
-      "barrowfell": {
-        "name": "Höyük Tepesi",
-        "boss": "MEZAR AĞZI",
-        "levels": [
-          "İlk Kemik",
-          "Solgun Sıra",
-          "Kalkan Duvarı",
-          "Tırpan Yolu",
-          "Boş Mezar",
-          "Kemik Bahçesi",
-          "Ölüler Yürüyüşü",
-          "Lich Kapısı",
-          "Uzun Höyük",
-          "Höyük Kalbi"
-        ]
-      }
+      "thornwatch": "Diken Nöbeti",
+      "broodmarch": "Sürü Yürüyüşü",
+      "barrowfell": "Höyük Tepesi",
+      "ashenhold": "Kül Kalesi",
+      "thundercrag": "Gök Gürültüsü Kayalığı",
+      "dustcrown": "Toz Tacı",
+      "bonereach": "Kemik Diyarı",
+      "cloudkeep": "Bulut Kalesi",
+      "cogspire": "Dişli Kulesi",
+      "windwreck": "Rüzgâr Enkazı",
+      "neonhaven": "Neon Liman",
+      "ironbastion": "Demir Kale",
+      "wyrmforge": "Ejder Ocağı",
+      "rustwaste": "Pas Çorağı",
+      "cinderworks": "Kor Dökümhanesi",
+      "anchorhold": "Çapa Kalesi"
+    },
+    "bosses": {
+      "gorgon": "GORGON",
+      "sunlord": "GÜNEŞ EFENDİSİ",
+      "thunder": "GÖK GÜRLEYEN",
+      "snare": "ZİNCİRCİ",
+      "colossus": "DEV HEYKEL",
+      "clad": "ZIRHLI",
+      "caller": "KEMİK ÇAĞIRICISI"
     },
     "endless": {
       "name": "Sonsuz Nöbet",
       "tagline": "Aşamalar hiç bitmez. Dayanabildiğin kadar dayan."
     },
+    "shuffle": {
+      "name": "Karışık Nöbet",
+      "tagline": "Kendi teçhizatın ve her oyunda yeni bir geliştirme eli. Dayanabildiğin kadar dayan."
+    },
+    "tiers": [
+      "KADEME I",
+      "KADEME II",
+      "EFSANEVİ"
+    ],
     "turrets": {
       "bolt": {
         "name": "Cıvata",
@@ -1281,7 +1495,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Sifon",
-        "note": "Her öldürmede enerji geri alır."
+        "note": "Her öldürmede bir atışlık enerjinin %20 kadarını geri alır."
       },
       "beacon": {
         "name": "İşaret Ateşi",
@@ -1289,7 +1503,7 @@ const gameText = {
       },
       "ember": {
         "name": "Köz",
-        "note": "Hedefi 3 sn boyunca tutuşturur."
+        "note": "Hedefi 3 sn yakar, saniyede %30 hasar verir."
       },
       "rime": {
         "name": "Kırağı",
@@ -1305,11 +1519,11 @@ const gameText = {
       },
       "lance": {
         "name": "Mızrak",
-        "note": "Her 5. atış bütün şeridi vurur."
+        "note": "Her 5. atış bütün şeridi vurur, %80 hasar verir."
       },
       "mortar": {
         "name": "Havan",
-        "note": "Hedefin çevresindeki her şeyi vurur."
+        "note": "Hedefin yanındaki akıncılara da %40 hasar verir."
       },
       "spark": {
         "name": "Kıvılcım",
@@ -1317,15 +1531,15 @@ const gameText = {
       },
       "leech": {
         "name": "Sülük",
-        "note": "Her öldürmede iki kat enerji geri alır."
+        "note": "Her öldürmede bir atışlık enerjinin %40 kadarını geri alır."
       },
       "lighthouse": {
         "name": "Deniz Feneri",
-        "note": "2 akıncıyı daha vurur."
+        "note": "2 akıncıya daha sıçrar, %60 hasar verir."
       },
       "pyre": {
         "name": "Odun Yığını",
-        "note": "Hedefi 4 sn boyunca tutuşturur. İki kat sıcak yakar."
+        "note": "Hedefi 4 sn yakar, saniyede %60 hasar verir."
       },
       "glacier": {
         "name": "Buzul",
@@ -1333,7 +1547,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Kırıcı",
-        "note": "Zırhı yok sayar. Zırhlı akıncılara iki kat hasar."
+        "note": "Zırhı yok sayar. Zırhlı akıncılara +%100 hasar."
       },
       "spectrum": {
         "name": "Tayf",
@@ -1341,19 +1555,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Zıpkın",
-        "note": "Her 4. atış tam güçle bütün şeridi vurur."
+        "note": "Her 4. atış bütün şeridi vurur, %100 hasar verir."
       },
       "howitzer": {
         "name": "Obüs",
-        "note": "Hedefin çevresindeki her şeyi daha sert vurur."
+        "note": "Hedefin yanındaki akıncılara da %70 hasar verir."
       },
       "arcstorm": {
         "name": "Ark Fırtınası",
-        "note": "3 akıncıyı daha, daha sert vurur."
+        "note": "3 akıncıya daha sıçrar, %80 hasar verir."
       },
       "apex": {
         "name": "Doruk",
-        "note": "Tam güçle 3 akıncıyı daha vurur."
+        "note": "3 akıncıya daha sıçrar, %100 hasar verir."
+      },
+      "ricochet": {
+        "name": "Seken Atış",
+        "note": "5 akıncıya daha sıçrar, %140 hasar verir."
+      },
+      "tempest": {
+        "name": "Kasırga",
+        "note": "4 akıncıya daha sıçrar, %120 hasar verir."
+      },
+      "wellspring": {
+        "name": "Kaynak",
+        "note": "Her öldürmede bir atışlık enerjinin %70 kadarını geri alır."
+      },
+      "sunderer": {
+        "name": "Parçalayıcı",
+        "note": "Zırhı yok sayar. Zırhlı akıncılara +%160 hasar."
+      },
+      "stasis": {
+        "name": "Durağanlık",
+        "note": "Hedefi 1,4 sn boyunca olduğu yerde durdurur."
+      },
+      "pyroclast": {
+        "name": "Volkan Ateşi",
+        "note": "Hedefi 6 sn yakar, saniyede %120 hasar verir."
+      },
+      "permafrost": {
+        "name": "Donmuş Toprak",
+        "note": "Hedefi 4 sn boyunca %80 yavaşlatır."
+      },
+      "starfall": {
+        "name": "Yıldız Yağmuru",
+        "note": "2 kare çevredeki akıncılara da %120 hasar verir."
+      },
+      "railgun": {
+        "name": "Ray Topu",
+        "note": "Her 3. atış bütün şeridi vurur, %160 hasar verir."
+      },
+      "eclipse": {
+        "name": "Tutulma",
+        "note": "6 akıncıya daha sıçrar, %160 hasar verir."
       }
     },
     "kit": {
@@ -1371,7 +1625,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Fırtına Çağrısı",
-        "note": "Şimşek tepedeki her akıncıyı vurur. Boss'u yıkamaz."
+        "note": "En fazla 5 düşmanı veya daha fazlaysa %60'ını vurur. Boss'ları her zaman kapsar ama öldüremez."
+      },
+      "wall": {
+        "name": "Duvar",
+        "note": "Birkaç saniyeliğine tepe boyunca bir duvar örer. Arkasındaki akıncılar geçemez. Boss yürümeye devam eder."
+      },
+      "gravityhole": {
+        "name": "Çekim Deliği",
+        "note": "Tepedeki bütün akıncıları bir noktaya çeker, orada tutar, sonra yavaşlamış hâlde bırakır. Boss yerinden kıpırdamaz."
+      },
+      "revive": {
+        "name": "Dirilt",
+        "note": "Düşen bir kuleyi tam canla geri getirir; kule birkaç saniye her darbeden korunur."
       }
     },
     "charms": {
@@ -1379,39 +1645,39 @@ const gameText = {
       "lance": "MIZRAK",
       "stormglass": "FIRTINA CAMI"
     },
-    "companions": [
-      "Hükümdar",
-      "Kor",
-      "Kütük",
-      "Kuzukulağı",
-      "Dişlicik",
-      "Cik",
-      "Devedikeni",
-      "Su Kabağı",
-      "Ponpon",
-      "Mandalina",
-      "Erik",
-      "Yaprak",
-      "Düğme",
-      "Deniz Kabuğu",
-      "Çiy",
-      "Pırpır",
-      "Mantar",
-      "Tüy",
-      "Zeytin",
-      "Çivit",
-      "İribaş",
-      "Çakıl",
-      "Safran",
-      "Mercan",
-      "Pas",
-      "Köpük",
-      "Kabak",
-      "Böğürtlen",
-      "Işıltı",
-      "Kaya",
-      "Diken"
-    ],
+    "companions": {
+      "monarch": "Hükümdar",
+      "cinder": "Kor",
+      "timber": "Kütük",
+      "sorrel": "Kuzukulağı",
+      "sprocket": "Dişlicik",
+      "peep": "Cik",
+      "thistle": "Devedikeni",
+      "gourd": "Su Kabağı",
+      "puff": "Ponpon",
+      "clementine": "Mandalina",
+      "plum": "Erik",
+      "frond": "Yaprak",
+      "button": "Düğme",
+      "shell": "Deniz Kabuğu",
+      "dewdrop": "Çiy",
+      "flit": "Pırpır",
+      "toadstool": "Mantar",
+      "quill": "Tüy",
+      "olive": "Zeytin",
+      "indigo": "Çivit",
+      "tadpole": "İribaş",
+      "pebble": "Çakıl",
+      "saffron": "Safran",
+      "coral": "Mercan",
+      "rust": "Pas",
+      "fizz": "Köpük",
+      "marrow": "Kabak",
+      "bramble": "Böğürtlen",
+      "wisp": "Işıltı",
+      "boulder": "Kaya",
+      "thorn": "Diken"
+    },
     "labels": {
       "deleteAccount": "Hesabı sil",
       "deleteEverything": "Her şeyi sil",
@@ -1423,59 +1689,45 @@ const gameText = {
   },
   "pl": {
     "chapters": {
-      "thornwatch": {
-        "name": "Cierniowa Warta",
-        "boss": "WÓDZ",
-        "levels": [
-          "Pierwsza warta",
-          "Żelazna straż",
-          "Kamienna warta",
-          "Cierniowa kotlina",
-          "Brama wodza",
-          "Jeżynowy bieg",
-          "Popielne pole",
-          "Czarny marsz",
-          "Długie oblężenie",
-          "Ostatnie światło"
-        ]
-      },
-      "broodmarch": {
-        "name": "Marsz roju",
-        "boss": "PRZYWOŁYWACZ ZARAZY",
-        "levels": [
-          "Pierwszy rój",
-          "Pusta skorupa",
-          "Bagienna ścieżka",
-          "Kolczasty grzbiet",
-          "Zgniłe bagno",
-          "Ciche trzęsawisko",
-          "Cierniowy rój",
-          "Pole zmierzchu",
-          "Głębokie trzęsawisko",
-          "Serce roju"
-        ]
-      },
-      "barrowfell": {
-        "name": "Wzgórze kurhanów",
-        "boss": "PASZCZA GROBU",
-        "levels": [
-          "Pierwsza kość",
-          "Blady rząd",
-          "Mur tarcz",
-          "Droga kosy",
-          "Pusty grób",
-          "Cmentarzysko kości",
-          "Marsz umarłych",
-          "Brama licza",
-          "Długi kurhan",
-          "Serce kurhanu"
-        ]
-      }
+      "thornwatch": "Cierniowa Warta",
+      "broodmarch": "Marsz roju",
+      "barrowfell": "Wzgórze kurhanów",
+      "ashenhold": "Popielna twierdza",
+      "thundercrag": "Grzmiąca turnia",
+      "dustcrown": "Korona pyłu",
+      "bonereach": "Kraina kości",
+      "cloudkeep": "Twierdza chmur",
+      "cogspire": "Iglica zębatek",
+      "windwreck": "Wrak wiatru",
+      "neonhaven": "Neonowa przystań",
+      "ironbastion": "Żelazny bastion",
+      "wyrmforge": "Smocza kuźnia",
+      "rustwaste": "Rdzawe pustkowie",
+      "cinderworks": "Popielna huta",
+      "anchorhold": "Kotwiczna twierdza"
+    },
+    "bosses": {
+      "gorgon": "GORGONA",
+      "sunlord": "PAN SŁOŃCA",
+      "thunder": "GROMOWŁADNY",
+      "snare": "SKUWACZ",
+      "colossus": "KOLOS",
+      "clad": "OPANCERZONY",
+      "caller": "PRZYWOŁYWACZ KOŚCI"
     },
     "endless": {
       "name": "Nieskończona Warta",
       "tagline": "Fale nigdy nie ustają. Wytrzymaj jak najdłużej."
     },
+    "shuffle": {
+      "name": "Warta Losowa",
+      "tagline": "Twój własny ekwipunek i nowa ręka ulepszeń w każdej grze. Wytrzymaj jak najdłużej."
+    },
+    "tiers": [
+      "STOPIEŃ I",
+      "STOPIEŃ II",
+      "LEGENDARNA"
+    ],
     "turrets": {
       "bolt": {
         "name": "Bełt",
@@ -1483,7 +1735,7 @@ const gameText = {
       },
       "siphon": {
         "name": "Syfon",
-        "note": "Odzyskuje energię za każde pokonanie."
+        "note": "Każde pokonanie zwraca 20% energii strzału."
       },
       "beacon": {
         "name": "Sygnał",
@@ -1491,7 +1743,7 @@ const gameText = {
       },
       "ember": {
         "name": "Żar",
-        "note": "Podpala cel na 3 s."
+        "note": "Pali cel przez 3 s: 30% obrażeń na sekundę."
       },
       "rime": {
         "name": "Szron",
@@ -1507,11 +1759,11 @@ const gameText = {
       },
       "lance": {
         "name": "Włócznia",
-        "note": "Co 5. strzał trafia cały tor."
+        "note": "Co 5. strzał trafia cały tor za 80% obrażeń."
       },
       "mortar": {
         "name": "Moździerz",
-        "note": "Trafia wszystko wokół celu."
+        "note": "Trafia też najeźdźców obok celu za 40% obrażeń."
       },
       "spark": {
         "name": "Iskra",
@@ -1519,15 +1771,15 @@ const gameText = {
       },
       "leech": {
         "name": "Pijawka",
-        "note": "Odzyskuje podwójną energię za każde pokonanie."
+        "note": "Każde pokonanie zwraca 40% energii strzału."
       },
       "lighthouse": {
         "name": "Latarnia morska",
-        "note": "Trafia 2 kolejnych najeźdźców."
+        "note": "Przeskakuje na 2 kolejnych najeźdźców za 60% obrażeń."
       },
       "pyre": {
         "name": "Stos",
-        "note": "Podpala cel na 4 s. Pali dwa razy mocniej."
+        "note": "Pali cel przez 4 s: 60% obrażeń na sekundę."
       },
       "glacier": {
         "name": "Lodowiec",
@@ -1535,7 +1787,7 @@ const gameText = {
       },
       "breaker": {
         "name": "Łamacz",
-        "note": "Ignoruje pancerz. Podwójne obrażenia opancerzonym najeźdźcom."
+        "note": "Ignoruje pancerz. +100% obrażeń opancerzonym najeźdźcom."
       },
       "spectrum": {
         "name": "Widmo",
@@ -1543,19 +1795,59 @@ const gameText = {
       },
       "harpoon": {
         "name": "Harpun",
-        "note": "Co 4. strzał trafia cały tor z pełną siłą."
+        "note": "Co 4. strzał trafia cały tor za 100% obrażeń."
       },
       "howitzer": {
         "name": "Haubica",
-        "note": "Trafia wszystko wokół celu, mocniej."
+        "note": "Trafia też najeźdźców obok celu za 70% obrażeń."
       },
       "arcstorm": {
         "name": "Burza łuków",
-        "note": "Trafia 3 kolejnych najeźdźców, mocniej."
+        "note": "Przeskakuje na 3 kolejnych najeźdźców za 80% obrażeń."
       },
       "apex": {
         "name": "Szczyt",
-        "note": "Trafia 3 kolejnych najeźdźców z pełną siłą."
+        "note": "Przeskakuje na 3 kolejnych najeźdźców za 100% obrażeń."
+      },
+      "ricochet": {
+        "name": "Rykoszet",
+        "note": "Przeskakuje na 5 kolejnych najeźdźców za 140% obrażeń."
+      },
+      "tempest": {
+        "name": "Nawałnica",
+        "note": "Przeskakuje na 4 kolejnych najeźdźców za 120% obrażeń."
+      },
+      "wellspring": {
+        "name": "Zdrój",
+        "note": "Każde pokonanie zwraca 70% energii strzału."
+      },
+      "sunderer": {
+        "name": "Rozłupywacz",
+        "note": "Ignoruje pancerz. +160% obrażeń opancerzonym najeźdźcom."
+      },
+      "stasis": {
+        "name": "Zastój",
+        "note": "Zatrzymuje cel w miejscu na 1,4 s."
+      },
+      "pyroclast": {
+        "name": "Piroklast",
+        "note": "Pali cel przez 6 s: 120% obrażeń na sekundę."
+      },
+      "permafrost": {
+        "name": "Wieczna zmarzlina",
+        "note": "Spowalnia cel o 80% na 4 s."
+      },
+      "starfall": {
+        "name": "Deszcz gwiazd",
+        "note": "Trafia też najeźdźców do 2 pól dalej za 120% obrażeń."
+      },
+      "railgun": {
+        "name": "Działo szynowe",
+        "note": "Co 3. strzał trafia cały tor za 160% obrażeń."
+      },
+      "eclipse": {
+        "name": "Zaćmienie",
+        "note": "Przeskakuje na 6 kolejnych najeźdźców za 160% obrażeń."
       }
     },
     "kit": {
@@ -1573,7 +1865,19 @@ const gameText = {
       },
       "stormcall": {
         "name": "Wezwanie burzy",
-        "note": "Piorun uderza w każdego najeźdźcę na wzgórzu. Bossa nie powali."
+        "note": "Trafia do 5 wrogów lub 60%, jeśli to więcej. Zawsze obejmuje bossów, ale ich nie zabija."
+      },
+      "wall": {
+        "name": "Mur",
+        "note": "Wznosi mur w poprzek wzgórza na kilka sekund. Najeźdźcy za nim nie przejdą. Boss idzie dalej."
+      },
+      "gravityhole": {
+        "name": "Dziura grawitacyjna",
+        "note": "Ściąga wszystkich najeźdźców ze wzgórza w jedno miejsce, trzyma ich tam, a potem puszcza spowolnionych. Boss ani drgnie."
+      },
+      "revive": {
+        "name": "Wskrzeszenie",
+        "note": "Przywraca poległą wieżę z pełnym zdrowiem, chronioną przed każdym ciosem przez kilka sekund."
       }
     },
     "charms": {
@@ -1581,39 +1885,39 @@ const gameText = {
       "lance": "LANCA",
       "stormglass": "SZKŁO BURZY"
     },
-    "companions": [
-      "Monarcha",
-      "Popiołek",
-      "Kloc",
-      "Szczaw",
-      "Trybik",
-      "Pip",
-      "Oset",
-      "Tykwa",
-      "Pompon",
-      "Klementynka",
-      "Śliwka",
-      "Liść",
-      "Guzik",
-      "Muszelka",
-      "Rosa",
-      "Furkot",
-      "Muchomor",
-      "Piórko",
-      "Oliwka",
-      "Indygo",
-      "Kijanka",
-      "Kamyczek",
-      "Szafran",
-      "Koral",
-      "Rdza",
-      "Bąbelek",
-      "Cukinia",
-      "Jeżynka",
-      "Ognik",
-      "Głaz",
-      "Kolec"
-    ],
+    "companions": {
+      "monarch": "Monarcha",
+      "cinder": "Popiołek",
+      "timber": "Kloc",
+      "sorrel": "Szczaw",
+      "sprocket": "Trybik",
+      "peep": "Pip",
+      "thistle": "Oset",
+      "gourd": "Tykwa",
+      "puff": "Pompon",
+      "clementine": "Klementynka",
+      "plum": "Śliwka",
+      "frond": "Liść",
+      "button": "Guzik",
+      "shell": "Muszelka",
+      "dewdrop": "Rosa",
+      "flit": "Furkot",
+      "toadstool": "Muchomor",
+      "quill": "Piórko",
+      "olive": "Oliwka",
+      "indigo": "Indygo",
+      "tadpole": "Kijanka",
+      "pebble": "Kamyczek",
+      "saffron": "Szafran",
+      "coral": "Koral",
+      "rust": "Rdza",
+      "fizz": "Bąbelek",
+      "marrow": "Cukinia",
+      "bramble": "Jeżynka",
+      "wisp": "Ognik",
+      "boulder": "Głaz",
+      "thorn": "Kolec"
+    },
     "labels": {
       "deleteAccount": "Usuń konto",
       "deleteEverything": "Usuń wszystko",
