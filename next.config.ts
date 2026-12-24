@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/", destination: `/${defaultLocale}` },
+      // Vercel asks for the home page's prefetch and navigation data as files named "index".
+      // Without these two the rule below sends them to /en/index..., which does not exist, and
+      // every link home falls back to a full page load.
+      { source: "/index.rsc", destination: `/${defaultLocale}.rsc` },
+      { source: "/index.segments/:path*", destination: `/${defaultLocale}.segments/:path*` },
       {
         source: `/:path((?!(?:${others}|${defaultLocale})(?:/|$)).+)`,
         destination: `/${defaultLocale}/:path`,
